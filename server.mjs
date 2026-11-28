@@ -1,0 +1,86 @@
+const activities = new Set(['shelter','water','waste','health','crisis','energy']);
+const json = (data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
+export default {async fetch(request,env){
+  const url=new URL(request.url), path=url.pathname;
+  if(Object.hasOwn(binaryAssets,path)){
+    if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
+    const pdf=path.endsWith('.pdf');
+    const lang=path.split('/').length===4?path.split('/')[2]:'ar';
+    const mime={pdf:'application/pdf',jpg:'image/jpeg',ico:'image/x-icon',png:'image/png'};
+    const headers={'Content-Type':mime[path.split('.').pop()],'Cache-Control':'public, max-age=3600'};
+    if(path.startsWith('/experiment-report/'))headers['Content-Language']=lang;
+    if(pdf){
+      const names={ar:'تجارب المنصة الستة بالصور.pdf',en:'City Learning Lab - Experiment Report.pdf',uk:'Міська лабораторія - Звіт про випробування.pdf'};
+      headers['Content-Disposition']='attachment; filename="experiments-'+lang+'.pdf"; filename*=UTF-8\'\''+encodeURIComponent(names[lang]);
+    }
+    const body=request.method==='HEAD'?null:Uint8Array.from(atob(binaryAssets[path]),char=>char.charCodeAt(0));
+    return new Response(body,{headers});
+  }
+  if(['/api/transport','/api/transport/key','/api/education/events'].includes(path))return cityService(request,url,env);
+  if(path==='/api/transport-example' && request.method==='GET')return json({data_mode:'demo',period:{from:'2026-11-01',to:'2026-11-07'},stops:[
+    {stop_id:'STOP-01',avg_daily_waiting_people:95,avg_wait_minutes:9},
+    {stop_id:'STOP-02',avg_daily_waiting_people:140,avg_wait_minutes:15}
+  ]});
+  if(path==='/api/recall')return recallRequest(request,url,env.BUCKET);
+  if(path==='/api/practice')return practiceRequest(request,url,env.BUCKET);
+  if(!path.startsWith('/api/')){
+    const filename=path==='/'?'/index.html':path;
+    if(!Object.hasOwn(assets,filename))return new Response(null,{status:404});
+    const mime=filename.endsWith('.html')?'text/html':filename.endsWith('.js')?'text/javascript':'text/css';
+    return new Response(assets[filename],{headers:{'Content-Type':mime+'; charset=utf-8','Cache-Control':'no-cache'}});
+  }
+  if(path==='/api/attempt' && request.method==='POST'){
+    if(request.headers.get('Origin')!==url.origin)return json({},403);
+    const token=request.headers.get('X-Learner-Key')||'';
+    if(!/^[a-f0-9-]{36}$/.test(token))return json({},403);
+    const raw=await request.text();
+    if(raw.length>90000)return json({},413);
+    let body;try{body=JSON.parse(raw)}catch{return json({},400)}
+    if(!body || !activities.has(body.activity)||typeof body.name!=='string'||!body.name.trim()||body.name.length>60||!Array.isArray(body.rows)||body.rows.length>13||body.rows.some(r=>!Array.isArray(r)||r.length!==2||r.some(s=>typeof s!=='string')))return json({},400);
+    const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
+    const student=Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
+    const name=body.name.trim(), activity=body.activity;
+    const recordKey='class/'+student+'/'+activity;
+    const record={name,activity,rows:body.rows},options={customMetadata:{name:encodeURIComponent(name)}};
+    if(activity==='shelter'){
+      const previous=await env.BUCKET.get(recordKey);
+      if(previous){
+        const old=await previous.json();
+        if(Object.fromEntries(old.rows)['المسألة الجديدة دون تلميح']===Object.fromEntries(record.rows)['المسألة الجديدة دون تلميح'])record.grade=old.grade;
+        options.onlyIf={etagMatches:previous.etag};
+      }else options.onlyIf={etagDoesNotMatch:'*'};
+    }
+    if(!await env.BUCKET.put(recordKey,JSON.stringify(record),options))return json({},409);
+    await env.BUCKET.put('city/latest/'+activity,JSON.stringify({module:'education',agent:'assessment',event:'evidence.received',activity,time:new Date().toISOString()}));
+    return json({saved:true});
+  }
+  if(path==='/api/class' && ['GET','PATCH'].includes(request.method)){
+    const email=request.headers.get('oai-authenticated-user-email');
+    if(!email)return json({},401);
+    if(email.toLowerCase()!==teacherOwnerEmail)return json({},403);
+    const key=url.searchParams.get('key');
+    if(request.method==='PATCH'){
+      if(request.headers.get('Origin')!==url.origin||!/^class\/[0-9a-f]{64}\/shelter$/.test(key))return json({},403);
+      const body=await request.json();
+      if(!['pass','practice',''].includes(body.grade))return json({},400);
+      const item=await env.BUCKET.get(key);
+      if(!item||body.version!==item.version)return json({},409);
+      const record=await item.json();
+      if(Object.fromEntries(record.rows)['نتيجة المتابعة']==='بانتظار المحاولة المستقلة')return json({},400);
+      record.grade=body.grade;
+      const saved=await env.BUCKET.put(key,JSON.stringify(record),{customMetadata:item.customMetadata,onlyIf:{etagMatches:item.etag}});
+      return json({},saved?200:409);
+    }
+    if(key){
+      if(!/^class\/[0-9a-f]{64}\/\w+$/.test(key))return json({},400);
+      const item=await env.BUCKET.get(key);return item?json(await item.json()):json({},404);
+    }
+    let cursor;const list=[];
+    do{const page=await env.BUCKET.list({prefix:'class/',cursor,include:['customMetadata']});
+      for(const o of page.objects)list.push({key:o.key,name:decodeURIComponent(o.customMetadata.name),version:o.version});
+      cursor=page.truncated?page.cursor:undefined;
+    }while(cursor);
+    return json(list);
+  }
+  return json({},404);
+}};
