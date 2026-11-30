@@ -23,7 +23,7 @@ function classRetention(parent,onSelect){
   return async records=>{
     const rows=await recallApi('?class&summary');if(!parent.isConnected)return;
     const signature=JSON.stringify([records.map(r=>r.key+r.version),rows,rows.filter(r=>r.status==='pending'&&r.due<=Date.now()).length,rows.filter(r=>r.recheck==='pending'&&r.recheckDue<=Date.now()).length]);
-    if(last===signature)return;last=signature;data=records;lookup=new Map(rows.map(r=>[r.student+'/'+r.activity,r]));draw();
+    if(last===signature)return rows;last=signature;data=records;lookup=new Map(rows.map(r=>[r.student+'/'+r.activity,r]));draw();return rows;
   };
 }
 async function recallApi(query,method='GET',body){

@@ -89,7 +89,7 @@ addEventListener('online',flushEvidence);
 flushEvidence();
 function renderOverview(host,records,onError){
   host.replaceChildren();
-  make(host,'h3','شو أشرح بالحصة الجاية؟');
+  make(host,'h3','تفاصيل النتائج حسب النشاط');
   make(host,'p','الأخطاء من المحاولة الأولى. يُحسب كل طالب مرة لكل نوع خطأ في النشاط.');
   const wrap=make(host,'div');wrap.style.overflowX='auto';
   const table=make(wrap,'table'),header=table.createTHead().insertRow();
@@ -128,6 +128,9 @@ function classroom(){
   for(const [node,label] of groups)make(nav,'button',label).onclick=()=>choose(node);
   choose(summary);
   const practice=teacherPractice(overview,filters);
+  const upcoming=document.createElement('section');
+  upcoming.className='next-lesson';upcoming.hidden=true;overview.before(upcoming);
+  const lessonPlan=nextLessonCard(upcoming,(id,error,rows)=>practice.preview(id,error,rows));
   // Error-specific drills open from the class overview. Keep their responses beside it.
   while(individual.firstElementChild!==filters){
     const section=individual.firstElementChild;
@@ -204,7 +207,7 @@ function classroom(){
     try{
       const response=await fetch('/api/class');if(!active())return;
       if(response.status===401||response.status===403){
-        overview.replaceChildren();retention.replaceChildren();practice.clear();filters.hidden=true;detail.replaceChildren();
+        lessonPlan.clear();overview.replaceChildren();retention.replaceChildren();practice.clear();filters.hidden=true;detail.replaceChildren();
         status.textContent='نتائج الصف متاحة لحساب مالك الموقع.';
         if(response.status===401){const a=el('a','دخول المعلّم');a.href='/signin-with-chatgpt?return_to=%2F%3Fview%3Dclass';a.target='_top'}return;
       }
@@ -228,7 +231,10 @@ function classroom(){
         later.prepend(energy);
       }
       status.textContent='تحديث تلقائي كل ٥ ثوانٍ'+(next.size?'':' · بانتظار أول تسليم');
-      await updateRecall?.();await practice.refresh();await refreshRetention([...cache.values()]);
+      await updateRecall?.();await practice.refresh();const rows=[...cache.values()];
+      const [recalls,energy]=await Promise.all([refreshRetention(rows),fetch('/api/hebron-energy')]);
+      if(!energy.ok)throw Error();
+      const submissions=await energy.json();if(active())lessonPlan.update(rows,submissions,recalls||[]);
     }catch{if(active())status.textContent='تعذّر التحديث. سنحاول مجددًا خلال ٥ ثوانٍ.'}
     if(active())timer=setTimeout(poll,5000);
   }
