@@ -21,6 +21,22 @@ export default {async fetch(request,env){
     {stop_id:'STOP-01',avg_daily_waiting_people:95,avg_wait_minutes:9},
     {stop_id:'STOP-02',avg_daily_waiting_people:140,avg_wait_minutes:15}
   ]});
+  if(path==='/api/hebron-notice'){
+    const email=request.headers.get('oai-authenticated-user-email');
+    const owner=Boolean(email && email.toLowerCase()===teacherOwnerEmail);
+    const key='education/hebron/current-notice';
+    if(request.method==='GET'){
+      const item=await env.BUCKET.get(key);
+      return json({owner,input:item?await item.json():null});
+    }
+    if(request.method!=='POST')return json({},405);
+    if(!owner||request.headers.get('Origin')!==url.origin)return json({},403);
+    let input;try{input=await request.json()}catch{return json({},400)}
+    if(!validHebronInputs(input))return json({},400);
+    const {place,alerts,slot}=input;
+    await env.BUCKET.put(key,JSON.stringify({place,alerts,slot}));
+    return json({saved:true});
+  }
   if(path==='/api/recall')return recallRequest(request,url,env.BUCKET);
   if(path==='/api/practice')return practiceRequest(request,url,env.BUCKET);
   if(!path.startsWith('/api/')){

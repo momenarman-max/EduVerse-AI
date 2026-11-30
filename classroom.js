@@ -115,6 +115,7 @@ function renderOverview(host,records,onError){
 function classroom(){
   show('شاشة المعلّم');
   action('استوديو الحصة',lessonStudio);
+  action('استمرارية التعليم',()=>{modal.close();location.hash='hebron';document.querySelector('#hebron').scrollIntoView()});
   addExperimentReportButton(()=>openExperimentReport(activity));
   const status=el('p','جارٍ تحميل المحاولات…'), overview=el('section',''),filters=el('section',''), detail=el('section','');
   const practice=teacherPractice(overview,filters);
@@ -148,6 +149,12 @@ function classroom(){
     updateRecall=recallTeacher(detail,r);
     const e=Object.fromEntries(r.rows),s=learningSignals(r);
     make(detail,'h3',!s.submitted?'بانتظار حلّ المسألة الجديدة':s.ungraded?'الحجّة المستقلة بانتظار تقييمك':s.passed?'حلّ المسألة الجديدة لحاله':'يحتاج تدريبًا إضافيًا');
+    const support=make(detail,'section');make(support,'h3','وكيل أداء الطالب');
+    const skills=group.filter(rec=>{const x=learningSignals(rec);return x.submitted&&!x.ungraded&&!x.passed});
+    make(support,'p',skills.length?'مهارات تحتاج متابعة بعد محاولة مستقلة':'لا توجد مهارة مسجّلة بإجابة مستقلة غير موفّقة');
+    for(const rec of skills)make(support,'p',cases[rec.activity]?.skill||'بناء حجّة بالدليل');
+    make(support,'h4','وكيل التعلّم المخصّص');
+    make(support,'p',s.passed?'اشرح طريقتك لزميل ثم اختبرها في مثال جديد.':cases[activity]?.hint||'راجع ارتباط الرقم بالموقع وسبب الأولوية.');
     const photoLabels=['الصورة قبل الإجابة الأولى','الصورة بعد التلميح','الصورة في المسألة المستقلة'];
     if(photoLabels.some(label=>e[label])){
       const trace=make(detail,'section');make(trace,'h3','من استكشاف الصورة إلى الإجابة');

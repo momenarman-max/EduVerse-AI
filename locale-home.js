@@ -1,4 +1,11 @@
 registerCityTranslations([
+  ["استمرارية التعليم","Teaching continuity","Безперервність навчання"],
+  ["رحلة الدرس","Lesson workflow","Перебіг уроку"],
+  ["مدينتي مختبر · الخليل، فلسطين","City Learning Lab · Hebron, Palestine","Міська навчальна лабораторія · Хеврон, Палестина"],
+  ["كيف يستمرّ التعليم في الخليل؟","How can teaching continue in Hebron?","Як продовжувати навчання у Хевроні?"],
+  ["محاكاة تربوية في الخليل، فلسطين. حدّد البلاغات التي وصلت إلى المدرسة أو الجامعة، ثم راجع أثرها على الحصّة وخطة الطالب. البلاغات والمواعيد تجريبية.","A learning simulation in Hebron, Palestine. Select school or university alerts to see how sample reports and schedules affect each lesson and learning plan.","Освітня симуляція у Хевроні, Палестина. Оберіть сигнали для школи чи університету й перевірте їхній вплив на заняття та план учня. Дані та розклад навчальні."],
+  ["مهارات تحتاج متابعة بعد محاولة مستقلة","Skills needing follow-up after independent work","Навички, що потребують уваги після самостійної спроби"],
+  ["لا توجد مهارة مسجّلة بإجابة مستقلة غير موفّقة","No unsuccessful independent answer recorded","Невдалих самостійних відповідей не зафіксовано"],
   ["مدينتي مختبر | مساحة التعلّم", "City Learning Lab — Learning space", "Міська навчальна лабораторія"],
   ["تخطّ إلى المحتوى", "Skip to content", "Перейти до вмісту"],
   ["مدينتي مختبر", "City Learning Lab", "Міська лабораторія"],
