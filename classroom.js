@@ -209,6 +209,10 @@ function classroom(){
       if(initial||cache.size!==next.size||[...next].some(([k,v])=>cache.get(k)!==v)){
         cache=next;initial=false;renderOverview(overview,[...cache.values()],(id,error)=>practice.preview(id,error,[...cache.values()]));renderStudent();
       }
+      if(!modal.querySelector('[data-energy-results]')){
+        const energy=make(filters,'button','إجابات مهمّة الطاقة التعويضية');energy.dataset.energyResults='true';energy.onclick=openEnergySubmissions;
+        status.after(energy);
+      }
       status.textContent='تحديث تلقائي كل ٥ ثوانٍ'+(next.size?'':' · بانتظار أول تسليم');
       await updateRecall?.();await practice.refresh();await refreshRetention([...cache.values()]);
     }catch{if(active())status.textContent='تعذّر التحديث. سنحاول مجددًا خلال ٥ ثوانٍ.'}

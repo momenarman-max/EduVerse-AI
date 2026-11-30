@@ -21,9 +21,38 @@ export default {async fetch(request,env){
     {stop_id:'STOP-01',avg_daily_waiting_people:95,avg_wait_minutes:9},
     {stop_id:'STOP-02',avg_daily_waiting_people:140,avg_wait_minutes:15}
   ]});
-  if(path==='/api/hebron-notice'){
+  if(path==='/api/hebron-notice'||path==='/api/hebron-energy'){
     const email=request.headers.get('oai-authenticated-user-email');
     const owner=Boolean(email && email.toLowerCase()===teacherOwnerEmail);
+    if(path==='/api/hebron-energy'){
+      const prefix='education/hebron/energy-v1/';
+      if(request.method==='GET'){
+        if(!owner)return json({},403);
+        const result=[];let cursor;
+        do{
+          const page=await env.BUCKET.list({prefix,cursor});
+          for(const entry of page.objects){const item=await env.BUCKET.get(entry.key);if(item)result.push(await item.json())}
+          cursor=page.truncated?page.cursor:undefined;
+        }while(cursor);
+        return json(result.sort((a,b)=>b.received-a.received));
+      }
+      if(request.method!=='POST')return json({},405);
+      const token=request.headers.get('X-Learner-Key')||'';
+      const uuid=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
+      if(request.headers.get('Origin')!==url.origin||!uuid.test(token))return json({},403);
+      const raw=await request.text();if(raw.length>4000)return json({},413);
+      let a;try{a=JSON.parse(raw)}catch{return json({},400)}
+      if(!a||!uuid.test(a.id)||typeof a.name!=='string'||!a.name.trim()||a.name.length>60||
+        typeof a.reason!=='string'||!a.reason.trim()||a.reason.length>500||
+        !['kw','kwh'].includes(a.unit)||!['science','arts'].includes(a.choice)||
+        ![a.science,a.arts].every(n=>Number.isFinite(n)&&n>=0))return json({},400);
+      const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
+      const student=Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('');
+      const {name,reason,science,arts,unit,choice}=a;
+      const correct=science===12&&arts===10&&unit==='kwh'&&choice==='science';
+      await env.BUCKET.put(prefix+student+'/'+a.id,JSON.stringify({name,reason,science,arts,unit,choice,correct,received:Date.now()}),{onlyIf:{etagDoesNotMatch:'*'}});
+      return json({saved:true});
+    }
     const key='education/hebron/current-notice';
     if(request.method==='GET'){
       const item=await env.BUCKET.get(key);

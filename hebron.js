@@ -105,7 +105,17 @@
   async function readNotice(){try{
     const res=await fetch('/api/hebron-notice');if(!res.ok)return;
     const data=await res.json();if(data.owner!==owner){owner=data.owner;draw()}
-    if(data.input&&validHebronInputs(data.input)){notices.hidden=false;notice(notices,data.input,txt.shared)}
+    if(data.input&&validHebronInputs(data.input)){notices.hidden=false;notice(notices,data.input,txt.shared);
+      if(hebronDecision(data.input).mode==='offline'){
+        const link=el(notices,'a','افتح مهمّة الطاقة التعويضية');link.href='/energy-task.html';
+        const note=el(notices,'p','جارٍ تجهيز المهمّة للاستخدام دون اتصال…');
+        try{
+          await navigator.serviceWorker.register('/energy-offline-sw.js');
+          await navigator.serviceWorker.ready;
+          note.textContent='المهمّة جاهزة للفتح والحلّ دون اتصال على هذا الجهاز.';
+        }catch{note.textContent='افتح المهمّة الآن واتركها مفتوحة قبل انقطاع الاتصال.'}
+      }
+    }
   }catch{}}
   readNotice();window.addEventListener('focus',readNotice);
   document.querySelector('dialog')?.addEventListener('close',draw);
