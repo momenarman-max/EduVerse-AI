@@ -114,11 +114,25 @@ function renderOverview(host,records,onError){
 }
 function classroom(){
   show('شاشة المعلّم');
+  const toolsStart=panel.lastElementChild;
   action('استوديو الحصة',lessonStudio);
   action('استمرارية التعليم',()=>{modal.close();location.hash='hebron';document.querySelector('#hebron').scrollIntoView()});
   addExperimentReportButton(()=>openExperimentReport(activity));
   const status=el('p','جارٍ تحميل المحاولات…'), overview=el('section',''),filters=el('section',''), detail=el('section','');
+  const nav=document.createElement('div');nav.className='teacher-sections';
+  const tools=el('div',''),summary=el('div',''),individual=el('div',''),later=el('div','');
+  while(toolsStart.nextElementSibling!==status)tools.append(toolsStart.nextElementSibling);
+  status.after(nav);summary.append(overview);individual.append(filters,detail);
+  const groups=[[summary,'ملخّص الصف'],[individual,'سجلّ الطالب'],[later,'المتابعة والتعويض'],[tools,'أدوات المعلّم']];
+  const choose=target=>groups.forEach(([node],i)=>{node.hidden=node!==target;nav.children[i].setAttribute('aria-pressed',String(node===target))});
+  for(const [node,label] of groups)make(nav,'button',label).onclick=()=>choose(node);
+  choose(summary);
   const practice=teacherPractice(overview,filters);
+  // Error-specific drills open from the class overview. Keep their responses beside it.
+  while(individual.firstElementChild!==filters){
+    const section=individual.firstElementChild;
+    (section.tagName==='DETAILS'?later:summary).append(section);
+  }
   let cache=new Map(),timer,student='',activity='',shown='',initial=true;
   const active=()=>modal.open&&status.isConnected;
   const select=make(make(filters,'label','الطالب'),'select'), task=make(make(filters,'label','النشاط'),'select');
@@ -132,8 +146,8 @@ function classroom(){
     if(pairs.some(([v])=>v===value))node.value=value;
     return node.value;
   }
-  const retention=el('section','');filters.before(retention);
-  const refreshRetention=classRetention(retention,(who,id)=>{student=who;activity=id;renderStudent();detail.scrollIntoView({block:'start'})});
+  const retention=el('section','');later.append(retention);
+  const refreshRetention=classRetention(retention,(who,id)=>{student=who;activity=id;choose(individual);renderStudent();detail.scrollIntoView({block:'start'})});
   let updateRecall;
   function renderStudent(){
     const records=[...cache.values()],students=new Map();
@@ -210,8 +224,8 @@ function classroom(){
         cache=next;initial=false;renderOverview(overview,[...cache.values()],(id,error)=>practice.preview(id,error,[...cache.values()]));renderStudent();
       }
       if(!modal.querySelector('[data-energy-results]')){
-        const energy=make(filters,'button','إجابات مهمّة الطاقة التعويضية');energy.dataset.energyResults='true';energy.onclick=openEnergySubmissions;
-        status.after(energy);
+        const energy=make(later,'button','إجابات مهمّة الطاقة التعويضية');energy.dataset.energyResults='true';energy.onclick=openEnergySubmissions;
+        later.prepend(energy);
       }
       status.textContent='تحديث تلقائي كل ٥ ثوانٍ'+(next.size?'':' · بانتظار أول تسليم');
       await updateRecall?.();await practice.refresh();await refreshRetention([...cache.values()]);

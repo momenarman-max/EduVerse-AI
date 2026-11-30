@@ -132,3 +132,23 @@ dialog [translate=no], textarea { unicode-bidi:plaintext; }
 #hebron fieldset{border:1px solid #c6d4c8;border-radius:.75rem;padding:1rem;margin:1rem 0}#hebron fieldset label{background:white;border-radius:.5rem;padding:.65rem;align-items:flex-start;cursor:pointer}#hebron input{width:1.1rem;height:1.1rem;flex:none}#hebron small{display:block;font-size:.9rem}
 .hebron-output{margin-top:1rem}.hebron-output article{background:white;padding:1rem;border-inline-start:3px solid #587862;border-radius:.5rem}.hebron-output h3{margin-top:0}.hebron-output button{margin:.3rem 0}
 #hebron-notice:not([hidden]){display:block;border:1px solid #aabd9a;background:#ecf4e1;padding:1rem;border-radius:.75rem}
+
+#student-space[hidden],#city-space[hidden],#map-work[hidden],#hebron[hidden],#agents[hidden],#panel>div[hidden]{display:none}
+.workspace-nav,.city-sections,.teacher-sections{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.workspace-nav a,.workspace-nav .teacher,.city-sections a,.teacher-sections button{font:inherit;font-weight:650;padding:.45rem .9rem;border-radius:.5rem;white-space:normal;text-decoration:none}
+.workspace-nav .teacher{margin:0;background:transparent;border:1px solid #77988a;color:white}
+.workspace-nav a[aria-current],.workspace-nav a:hover{background:#dcecac;color:#153e32}
+header .workspace-nav{margin-inline-start:auto}
+.student-cover{display:grid;grid-template-columns:1.35fr 1fr;overflow:hidden;border-radius:1rem;background:#173f35;color:white;margin-bottom:1.4rem}
+.student-cover>div{padding:clamp(1.3rem,3.8vw,3.5rem);align-self:center}.student-cover h1{font-size:clamp(2rem,4vw,3.8rem);line-height:1.2;margin-bottom:.7rem}
+.student-cover p{max-width:36em;color:#eef1dc}.student-cover>img{display:block;width:100%;height:100%;max-height:255px;min-height:195px;object-fit:cover}
+#student-actions{margin-top:1rem;display:flex;gap:.65rem;flex-wrap:wrap}#student-actions .outline{border:1px solid #c7dc9c;background:#e3edb7;color:#183e33;margin:0}
+#hebron-notice:not([hidden]){margin:1rem 0;padding:.9rem 1.2rem}#hebron-notice p{margin:.15rem 0}#hebron-notice a{display:inline-block;color:#154b39;text-decoration:underline;font-weight:bold;margin-inline:.9rem}
+.city-heading h1{font-size:clamp(2rem,4vw,3.3rem)}.city-heading p{color:#476455}.city-sections,.teacher-sections{margin:1rem 0 1.4rem;border-bottom:1px solid #bccdbc;padding-bottom:.6rem}
+.city-sections a,.teacher-sections button{color:#285140;background:transparent;border:1px solid transparent;margin:0}
+.city-sections a[aria-current],.teacher-sections button[aria-pressed=true]{color:white;background:#1a4a3b}
+#agents .lina-entry{margin-block:0 1.5rem}#lessons{margin-top:1.8rem}
+@media(max-width:750px){header .workspace-nav{order:3;width:100%;margin:0}.student-cover{grid-template-columns:1fr}.student-cover>img{max-height:120px;min-height:0;height:120px}.workspace-nav a,.workspace-nav .teacher,.city-sections a,.teacher-sections button{padding:.4rem .65rem;font-size:.96rem}.teacher-sections{gap:.25rem}}
+
+#student-actions{align-items:center}.choose-activity{font-weight:700;background:#deeda6;color:#123d32;padding:.48rem 1rem;border-radius:.5rem}.choose-activity:hover{text-decoration:underline}
+#student-actions .outline{background:transparent;color:#f6fae9;border-color:#96ae91}
