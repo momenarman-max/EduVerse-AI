@@ -202,6 +202,7 @@ function studentResult(id,c,log){
   show('ماذا تعلّمت؟');
   el('h3',c.skill);
   el('p',log.transfer.passed?'طبّقت المهارة على بيانات جديدة دون تلميح.':'هذه الخطوة تحتاج مراجعة في المسألة الجديدة.');
+  if(log.transfer.reasonIssue)el('p',log.transfer.reasonIssue);
   if(!log.transfer.passed)el('p',log.transfer.issues.join(' '));
   if(log.prediction){
     el('p','اختيارك بعد فحص الجدول الأول');el('strong',c.names[(log.guided||log.first).choice]);
@@ -215,7 +216,7 @@ function startCase(id){
   log.rounds ||= structuredClone(log.first?cases[id].rounds:activeCase(id).rounds);
   const c={...cases[id],rounds:log.rounds};
   if(log.transfer){teacherView(id);return}
-  const following=Boolean(log.guided||log.first?.passed);
+  const following=Boolean(log.guided||(log.first?.passed&&!log.first.reasonIssue));
   const retry=Boolean(log.first&&!following);
   if(following && log.guided && !log.guided.passed && !log.workedSeen){
     show('راجع مثالًا من المحاولة الأولى');el('p',c.hint);roundTable(c,c.rounds[0]);
@@ -243,6 +244,7 @@ function startCase(id){
   make(select,'option','اختر من القائمة').value='';
   c.names.forEach((n,i)=>make(select,'option',n).value=i);
   if(retry)select.value=String(log.first.choice);
+  const basis=reasoningField(form,id);
   const explanation=(following||id==='energy')?make(make(form,'label','كيف توصّلت إلى اختيارك؟'),'textarea'):null;
   if(explanation){explanation.required=true;explanation.maxLength=500;explanation.oninput=()=>explanation.setCustomValidity('')}
   make(form,'button',following?'تسليم المحاولة المستقلة':'تسليم الإجابة');
@@ -251,9 +253,11 @@ function startCase(id){
     const values=inputs.map(n=>Number(n.value.replace('٫','.').replace(/[٠-٩]/g,ch=>'٠١٢٣٤٥٦٧٨٩'.indexOf(ch))));
     const answer=assess(c,r,values,Number(select.value));
     if(explanation){if(!explanation.value.trim()){explanation.setCustomValidity(cityLanguage.translated('كيف توصّلت إلى اختيارك؟'));explanation.reportValidity();return}answer.explanation=explanation.value.trim()}
+    answer.basis=basis.value;
+    answer.reasonIssue=rationaleIssue(id,answer);
     if(following)log.transfer=answer;
     else if(retry)log.guided=answer;
-    else{log.first=answer;if(!answer.passed)log.hint=targetedHint(id,c,r,answer)}
+    else{log.first=answer;if(answer.reasonIssue&&answer.passed)log.hint=answer.reasonIssue+" "+c.hint;else if(!answer.passed)log.hint=targetedHint(id,c,r,answer)}
     save();queueEvidence(id);if(following)studentResult(id,c,log);else startCase(id);
   };
 }

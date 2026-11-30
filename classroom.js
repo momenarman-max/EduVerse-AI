@@ -59,7 +59,8 @@ function evidenceRows(id){
   }
   const c=cases[id], log=state.lessons[id];
   const result=a=>a.passed?'القيم والاختيار صحيحان.':a.issues.join(' ');
-  return [...photoRows(log),...(log.workedSeen?[['الدعم الإضافي','راجع مثالًا محلولًا قبل المسألة الجديدة.']]:[]),...(log.prediction?[['توقّعي قبل الحلّ',[log.prediction.name,log.prediction.reason].filter(Boolean).join(' · ')]]:[]),...(log.transfer?.explanation?[['تفسيري للمسألة الجديدة',log.transfer.explanation]]:[]),['المحاولة الأولى',answerText(c,log.first)],['مراجعة المحاولة الأولى',result(log.first)],['التلميح الذي أخذه',log.hint||'لم يحتج إلى تلميح'],['بعد التلميح',log.guided?answerText(c,log.guided)+' — '+result(log.guided):log.hint?'بانتظار المحاولة التالية':'حلّها من أول مرة'],['المسألة الجديدة دون تلميح',log.transfer?answerText(c,log.transfer):'لم تُسلّم بعد'],['نتيجة المتابعة',log.transfer?(log.transfer.passed?'حلّ المسألة الجديدة باستقلالية.':result(log.transfer)):'بانتظار المحاولة المستقلة'],['اقتراح للحصة القادمة',log.transfer?.passed?'اطلب من الطالب شرح طريقته في مثال ثالث.':log.transfer?c.teach:'تابع المحاولة المستقلة قبل اختيار التمرين القادم.']];
+  const reasonRows=[['طريقة المقارنة في المحاولة الأولى',log.first],['طريقة المقارنة بعد التلميح',log.guided],['طريقة المقارنة في المسألة الجديدة',log.transfer]].filter(([,a])=>a?.basis).map(([label,a])=>[label,[a.passed?'القيم والاختيار صحيحان.':result(a),a.basis,a.reasonIssue].filter(Boolean).join(' · ')]);
+  return [...reasonRows,...photoRows(log),...(log.workedSeen?[['الدعم الإضافي','راجع مثالًا محلولًا قبل المسألة الجديدة.']]:[]),...(log.prediction?[['توقّعي قبل الحلّ',[log.prediction.name,log.prediction.reason].filter(Boolean).join(' · ')]]:[]),...(log.transfer?.explanation?[['تفسيري للمسألة الجديدة',log.transfer.explanation]]:[]),['المحاولة الأولى',answerText(c,log.first)],['مراجعة المحاولة الأولى',result(log.first)],['التلميح الذي أخذه',log.hint||'لم يحتج إلى تلميح'],['بعد التلميح',log.guided?answerText(c,log.guided)+' — '+result(log.guided):log.hint?'بانتظار المحاولة التالية':'حلّها من أول مرة'],['المسألة الجديدة دون تلميح',log.transfer?answerText(c,log.transfer):'لم تُسلّم بعد'],['نتيجة المتابعة',log.transfer?(log.transfer.passed?'حلّ المسألة الجديدة باستقلالية.':result(log.transfer)):'بانتظار المحاولة المستقلة'],['اقتراح للحصة القادمة',log.transfer?.passed?'اطلب من الطالب شرح طريقته في مثال ثالث.':log.transfer?c.teach:'تابع المحاولة المستقلة قبل اختيار التمرين القادم.']];
 }
 const readQueue=()=>JSON.parse(localStorage.getItem(outboxKey)||'{}');
 function queueEvidence(activity){
@@ -127,6 +128,7 @@ function classroom(){
   const choose=target=>groups.forEach(([node],i)=>{node.hidden=node!==target;nav.children[i].setAttribute('aria-pressed',String(node===target))});
   for(const [node,label] of groups)make(nav,'button',label).onclick=()=>choose(node);
   choose(summary);
+  worksheet(tools);
   const practice=teacherPractice(overview,filters);
   const upcoming=document.createElement('section');
   upcoming.className='next-lesson';upcoming.hidden=true;overview.before(upcoming);
@@ -166,6 +168,7 @@ function classroom(){
     updateRecall=recallTeacher(detail,r);
     const e=Object.fromEntries(r.rows),s=learningSignals(r);
     make(detail,'h3',!s.submitted?'بانتظار حلّ المسألة الجديدة':s.ungraded?'الحجّة المستقلة بانتظار تقييمك':s.passed?'حلّ المسألة الجديدة لحاله':'يحتاج تدريبًا إضافيًا');
+    for(const title of ['طريقة المقارنة في المحاولة الأولى','طريقة المقارنة بعد التلميح','طريقة المقارنة في المسألة الجديدة'])if(e[title]){make(detail,'h4',title);make(detail,'p',e[title])}
     const support=make(detail,'section');make(support,'h3','وكيل أداء الطالب');
     const skills=group.filter(rec=>{const x=learningSignals(rec);return x.submitted&&!x.ungraded&&!x.passed});
     make(support,'p',skills.length?'مهارات تحتاج متابعة بعد محاولة مستقلة':'لا توجد مهارة مسجّلة بإجابة مستقلة غير موفّقة');

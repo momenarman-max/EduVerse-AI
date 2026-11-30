@@ -16,7 +16,7 @@ export default {async fetch(request,env){
     const body=request.method==='HEAD'?null:Uint8Array.from(atob(binaryAssets[path]),char=>char.charCodeAt(0));
     return new Response(body,{headers});
   }
-  if(['/api/transport','/api/transport/key','/api/education/events'].includes(path))return cityService(request,url,env);
+  if(['/api/sector-inbox','/api/transport','/api/transport/key','/api/education/events'].includes(path))return cityService(request,url,env);
   if(path==='/api/transport-example' && request.method==='GET')return json({data_mode:'demo',period:{from:'2026-11-01',to:'2026-11-07'},stops:[
     {stop_id:'STOP-01',avg_daily_waiting_people:95,avg_wait_minutes:9},
     {stop_id:'STOP-02',avg_daily_waiting_people:140,avg_wait_minutes:15}
@@ -82,7 +82,7 @@ export default {async fetch(request,env){
     const raw=await request.text();
     if(raw.length>90000)return json({},413);
     let body;try{body=JSON.parse(raw)}catch{return json({},400)}
-    if(!body || !activities.has(body.activity)||typeof body.name!=='string'||!body.name.trim()||body.name.length>60||!Array.isArray(body.rows)||body.rows.length>13||body.rows.some(r=>!Array.isArray(r)||r.length!==2||r.some(s=>typeof s!=='string')))return json({},400);
+    if(!body || !activities.has(body.activity)||typeof body.name!=='string'||!body.name.trim()||body.name.length>60||!Array.isArray(body.rows)||body.rows.length>18||body.rows.some(r=>!Array.isArray(r)||r.length!==2||r.some(s=>typeof s!=='string')))return json({},400);
     const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
     const student=Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
     const name=body.name.trim(), activity=body.activity;

@@ -1,6 +1,7 @@
 async function cityService(request,url,env){
   const owner=request.headers.get('oai-authenticated-user-email')?.toLowerCase()===teacherOwnerEmail;
   const bucket=env.BUCKET, key='city/transport';
+  if(url.pathname==='/api/sector-inbox')return sectorInbox(request,url,bucket,owner);
   if(url.pathname==='/api/education/events'){
     if(request.method!=='GET')return json({},405);
     const items=await Promise.all(['transport',...activities].map(async id=>(await bucket.get('city/latest/'+id))?.json()));

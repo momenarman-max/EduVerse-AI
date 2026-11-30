@@ -68,6 +68,11 @@
     }catch{receipt.textContent=badReport}
     upload.value='';
   };
+  teamInbox(exchange.parentElement,sectors,places,r=>{
+    if(place.value!==r.place){place.value=r.place;for(const k of hebronSectors)checks[k].checked=false}
+    checks[r.sector].checked=r.active;draw();out.scrollIntoView({block:'start'});
+  });
+  worksheet(host);
   const values=()=>({place:place.value,slot:Number(slot.value),alerts:hebronSectors.filter(k=>checks[k].checked)});
   function notice(node,input,label){
     node.replaceChildren();el(node,'strong',label);el(node,'p',places[input.place]);const d=hebronDecision(input);

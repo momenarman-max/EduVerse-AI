@@ -14,4 +14,4 @@ for(const folder of ['activity-images','experiment-report','experiment-report/en
 rmSync('dist',{recursive:true,force:true});
 mkdirSync('dist/server',{recursive:true});
 cpSync('.openai','dist/.openai',{recursive:true});
-writeFileSync('dist/server/index.js','const teacherOwnerEmail = '+JSON.stringify((process.env.TEACHER_OWNER_EMAIL||'').trim().toLowerCase())+';\nconst assets = '+JSON.stringify(assets)+';\nconst binaryAssets = '+JSON.stringify(binaryAssets)+';\n'+['hebron-rules.js','energy-follow-server.js','signals.js','practice-server.js','city-service.js','recall-server.js','server.mjs'].map(read).join('\n'));
+writeFileSync('dist/server/index.js','const teacherOwnerEmail = '+JSON.stringify((process.env.TEACHER_OWNER_EMAIL||'').trim().toLowerCase())+';\nconst assets = '+JSON.stringify(assets)+';\nconst binaryAssets = '+JSON.stringify(binaryAssets)+';\n'+['hebron-rules.js','energy-follow-server.js','signals.js','practice-server.js','sector-inbox-server.js','city-service.js','recall-server.js','server.mjs'].map(read).join('\n'));
