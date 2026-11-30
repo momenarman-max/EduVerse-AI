@@ -94,6 +94,12 @@ async function recallRequest(req,url,bucket){
     const saved=await bucket.put(key,JSON.stringify(next),{onlyIf:{etagMatches:item.etag},customMetadata:{stages:'1',status:next.status,due:String(next.due),repair:next.repair?.status||'',recheck:next.recheck?.status||'',recheckDue:String(next.recheck?.due||0)}});
     return json(repair,saved?200:409);
   }
+  if(teacher&&method==='PATCH'&&id==='energy'&&url.searchParams.has('reason')){
+    if(!record?.answer)return json({},409);
+    const {reasonReview}=await req.json();if(!['grounded','revise'].includes(reasonReview))return json({},400);
+    const saved=await bucket.put(key,JSON.stringify({...record,reasonReview}),{onlyIf:{etagMatches:item.etag},customMetadata:item.customMetadata});
+    return json({reasonReview},saved?200:409);
+  }
   if(teacher&&method==='GET')return json(record?{...record,stagePrompts:followTasks[id].map(t=>t.prompt),prompt:recallTasks[id].prompt,expected:record.answer?recallTasks[id].values:undefined}:null);
   if(teacher&&method==='POST'){
     if(record)return json(record);

@@ -14,7 +14,7 @@ function classRetention(parent,onSelect){
       const student=r.key.split('/')[1],s=learningSignals(r),later=lookup.get(student+'/'+r.activity),tr=body.insertRow();
       make(tr.insertCell(),'button',r.name+' · '+student.slice(0,4)).onclick=()=>onSelect(student,r.activity);
       tr.insertCell().textContent=!s.submitted?'بانتظار تسليم المسألة الجديدة.':s.ungraded?'بانتظار مراجعة الحجّة':s.passed?'حلّ المسألة الجديدة لحاله':'يحتاج شرحًا إضافيًا';
-      tr.insertCell().textContent=!later?'لم تُجدول بعد':later.status==='pending'&&later.due>Date.now()?'مجدولة':recallLabels[later.status];
+      tr.insertCell().textContent=!later?'لم تُجدول بعد':later.status==='pending'&&later.due>Date.now()?'مجدولة':r.activity==='energy'&&later.status==='retained'?'الحساب صحيح':recallLabels[later.status];
       tr.insertCell().textContent=later?.repair?repairLabel(later.repair):'—';
       tr.insertCell().textContent=later?.recheck?(later.recheck==='pending'&&later.recheckDue>Date.now()?'مجدولة':recallLabels[later.recheck]):'—';
     }
@@ -49,11 +49,19 @@ function recallTeacher(parent,record){
         button.onclick=async()=>{button.disabled=true;try{await recallApi(query,'POST');await update()}catch{button.disabled=false;make(host,'p','تعذّر تأكيد الإرسال. أعد المحاولة.')}};
       }else{
         make(host,'p','موعد الإتاحة');make(host,'time',new Date(r.due).toLocaleString(document.documentElement.lang));
-        make(host,'p',r.prompt);make(host,'strong',recallLabels[r.status]);
+        make(host,'p',r.prompt);make(host,'strong',id==='energy'&&r.answer?(r.status==='retained'?'الحساب صحيح':'راجع الحساب والاختيار'):recallLabels[r.status]);
         if(r.answer){
           const task=cases[id];
           if(task&&r.answer.values){r.answer.values.forEach((n,i)=>make(host,'p',task.names[i]+' · '+num(n)+(r.expected&&r.expected[i]!==n?' ('+cityLanguage.translated('الصحيح')+' '+num(r.expected[i])+')':'')));make(host,'p','اختياري · '+task.names[r.answer.choice])}
           make(host,'blockquote',r.answer.reason).translate=false;
+          if(id==='energy'){
+            const review=make(host,'fieldset');make(review,'legend','مراجعة تفسير الطالب');
+            make(review,'p',r.reasonReview==='grounded'?'ربط الزمن بالقدرة واستشهد برقم':r.reasonReview==='revise'?'التفسير يحتاج مراجعة':'التفسير بانتظار مراجعة المعلّم');
+            for(const [value,label] of [['grounded','ربط الزمن بالقدرة واستشهد برقم'],['revise','التفسير يحتاج مراجعة']]){
+              const btn=make(review,'button',label);btn.type='button';btn.setAttribute('aria-pressed',String(value===r.reasonReview));
+              btn.onclick=async()=>{btn.disabled=true;try{await recallApi(query+'&reason','PATCH',{reasonReview:value});await update()}catch{make(review,'p','تعذّر تأكيد الإرسال. أعد المحاولة.')}finally{btn.disabled=false}};
+            }
+          }
           if(r.status==='review')make(host,'p',id==='water'?'اطلب منها تحويل ٢٠٪ من ٧٠٠ و٣٠٪ من ٤٠٠ إلى لترات، ثم مقارنة الكميّتين.':task?.teach||'راجع ارتباط الرقم بالموقع وسبب إعطائه الأولوية.');
           if(r.status==='review'){
             if(id==='water'&&(r.answer.values?.[0]===20||r.answer.values?.[1]===30))make(host,'p','أدخل النسبة في خانة اللترات.');

@@ -128,7 +128,7 @@ function classroom(){
   const choose=target=>groups.forEach(([node],i)=>{node.hidden=node!==target;nav.children[i].setAttribute('aria-pressed',String(node===target))});
   for(const [node,label] of groups)make(nav,'button',label).onclick=()=>choose(node);
   choose(summary);
-  worksheet(tools);
+  worksheet(tools);powerEntry(tools,'teacher');
   const practice=teacherPractice(overview,filters);
   const upcoming=document.createElement('section');
   upcoming.className='next-lesson';upcoming.hidden=true;overview.before(upcoming);
