@@ -1,4 +1,9 @@
 (()=>{
+  const share=new URLSearchParams(location.hash.slice(1));
+  if(share.has('follow')){
+    for(const elem of document.querySelector('main').children)if(elem.tagName!=='A')elem.hidden=true;
+    energyFollowPanel(null,'',{id:share.get('id'),student:share.get('student'),pass:share.get('follow')});return;
+  }
   const form=document.querySelector('form'),status=document.querySelector('#status');
   let student=JSON.parse(localStorage.getItem('citylab-learner')||'null');
   if(!student){student={name:'',token:crypto.randomUUID()};localStorage.setItem('hebron-energy-guest',localStorage.getItem('hebron-energy-guest')||student.token);student.token=localStorage.getItem('hebron-energy-guest')}
