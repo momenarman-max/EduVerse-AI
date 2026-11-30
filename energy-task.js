@@ -29,5 +29,5 @@
     a.id=crypto.randomUUID();localStorage.setItem(key,JSON.stringify({status:'pending',answer:a,token:student.token}));localStorage.removeItem(draftKey);
     paint();EnergyDelivery.flush();
   };
-  for(const e of ['offline','online','energy-delivery'])window.addEventListener(e,paint);paint();EnergyDelivery.flush();
+  for(const e of ['offline','online','energy-delivery'])window.addEventListener(e,paint);paint();EnergyDelivery.flush();energyFollowPanel(student,key);
 })();

@@ -26,12 +26,13 @@ export default {async fetch(request,env){
     const owner=Boolean(email && email.toLowerCase()===teacherOwnerEmail);
     if(path==='/api/hebron-energy'){
       const prefix='education/hebron/energy-v1/';
+      if(url.searchParams.has('follow'))return energyFollow(request,url,env.BUCKET,prefix,owner);
       if(request.method==='GET'){
         if(!owner)return json({},403);
         const result=[];let cursor;
         do{
           const page=await env.BUCKET.list({prefix,cursor});
-          for(const entry of page.objects){const item=await env.BUCKET.get(entry.key);if(item)result.push(await item.json())}
+          for(const entry of page.objects){const item=await env.BUCKET.get(entry.key);if(item)result.push({...await item.json(),student:entry.key.split('/').at(-2),id:entry.key.split('/').at(-1)})}
           cursor=page.truncated?page.cursor:undefined;
         }while(cursor);
         return json(result.sort((a,b)=>b.received-a.received));

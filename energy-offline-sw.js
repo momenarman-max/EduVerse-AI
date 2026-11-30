@@ -1,5 +1,5 @@
-const cacheName='hebron-energy-task-v1';
-const paths=['/energy-task.html','/energy-sync.js','/energy-task.js'];
+const cacheName='hebron-energy-task-v2';
+const paths=['/energy-task.html','/energy-sync.js','/energy-task.js','/energy-follow.js'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(cacheName);
   await cache.addAll(paths.map(p=>new Request(p,{cache:'reload'})));await self.skipWaiting();
