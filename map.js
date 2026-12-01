@@ -28,28 +28,28 @@
   }
   function tree(x,y){
     box(x-.035,y-.035,.07,.07,.18,'#95775a','#967659');
-    box(x-.145,y-.145,.29,.29,.43,'#a5c68c','#628f70',.17);
-    box(x-.09,y-.09,.18,.18,.53,'#bdd7a0','#80ac84',.43);
+    box(x-.145,y-.145,.29,.29,.43,'#9ae646','#70b644',.17);
+    box(x-.09,y-.09,.18,.18,.53,'#b7ed79','#80ac84',.43);
   }
   // A cutaway island, with intersecting roads and two identifiable landmarks.
-  box(-3.7,-2.75,7.4,5.5,0,'#afc1a9','#63847d',-.19);
-  box(-.49,-2.75,.98,5.5,.012,'#678783','#678783');
-  box(-3.7,-.36,7.4,.72,.014,'#678783','#678783');
+  box(-3.7,-2.75,7.4,5.5,0,'#d7ffb8','#8cc570',-.19);
+  box(-.49,-2.75,.98,5.5,.012,'#838a98','#838a98');
+  box(-3.7,-.36,7.4,.72,.014,'#838a98','#838a98');
   for(let i=-3.5;i<3.6;i+=.44)box(i,-.02,.22,.035,.02,'#e6e6bf','#c3d9b1');
   for(let i=-2.65;i<2.6;i+=.42)box(-.02,i,.035,.19,.021,'#e6e6bf','#c3d9b1');
   for(let k=0;k<5;k++)box(.5,-.32+k*.13,.19,.063,.025,'#f0ebcf','#d5d9c6');
   function building(x,y,w,h,z,roof){
     box(x,y,w,h,z,roof,'#c5c6ac');
     box(x-.035,y-.035,w+.07,h+.07,z+.055,roof,'#abb8a6',z);
-    for(let i=.13;i<w-.08;i+=.22)box(x+i,y-.018,.11,.023,z*.72,'#6b9392','#628482',z*.35);
-    for(let i=.12;i<h-.07;i+=.2)box(x+w,y+i,.018,.095,z*.7,'#6b9392','#628482',z*.35);
+    for(let i=.13;i<w-.08;i+=.22)box(x+i,y-.018,.11,.023,z*.72,'#80d9ff','#628482',z*.35);
+    for(let i=.12;i<h-.07;i+=.2)box(x+w,y+i,.018,.095,z*.7,'#80d9ff','#628482',z*.35);
   }
-  building(-2.72,-1.82,1.75,.82,.64,'#df9e74');
+  building(-2.72,-1.82,1.75,.82,.64,'#ffbf72');
   building(-2.72,-1.04,.64,.44,.46,'#eab58b');
-  building(.94,.71,1.52,1.07,.83,'#efead5');
+  building(.94,.71,1.52,1.07,.83,'#ffd1df');
   box(1.51,1.11,.4,.105,.916,'#ad5c46','#ad5c46',.887);
   box(1.665,.96,.1,.41,.918,'#ad5c46','#ad5c46',.888);
-  for(const [x,y,w,h,z] of [[.85,-2.18,.76,.7,.66],[2,-2.18,.89,.69,.87],[2.36,-1.15,.63,.55,.53],[-3,1.11,.79,.79,.61],[-1.86,1.22,.71,.56,.9]])building(x,y,w,h,z,'#dedbc4');
+  for(const [x,y,w,h,z] of [[.85,-2.18,.76,.7,.66],[2,-2.18,.89,.69,.87],[2.36,-1.15,.63,.55,.53],[-3,1.11,.79,.79,.61],[-1.86,1.22,.71,.56,.9]])building(x,y,w,h,z,'#ffdf9e');
   box(-3.35,1.98,.84,.45,.09,"#7fb8c1","#68959f");
   for(let k=0;k<3;k++)box(2.33+k*.2,-.67,.15,.17,.22,"#9cb96a","#659977");
   box(2.09,-2.06,.67,.36,.96,"#537994","#416072",.91);
@@ -82,7 +82,7 @@
     for(const face of faces.sort((a,b)=>a.order-b.order))for(const {points,fill,shade} of face.polygons){
       ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();
       if(shade){ctx.fillStyle='rgba(23,57,55,.17)';ctx.fill()}
-      ctx.lineWidth=.55;ctx.strokeStyle='rgba(32,63,54,.24)';ctx.stroke();
+      ctx.lineWidth=.8;ctx.strokeStyle='rgba(37,40,61,.55)';ctx.stroke();
     }
     // Keep labels reachable when two buildings project onto the same pixels.
     const labels=pins.map(pin=>{
@@ -177,7 +177,7 @@
     const lift=Math.max(32,Math.min(90,Math.abs(to[0]-from[0])*.42));
     const mid=[(from[0]+to[0])/2,(from[1]+to[1])/2-lift];
     ctx.save();ctx.beginPath();ctx.moveTo(...from);ctx.quadraticCurveTo(...mid,...to);
-    ctx.strokeStyle=returning?'#994113':'#125b83';ctx.lineWidth=3;ctx.setLineDash([5,3]);ctx.stroke();
+    ctx.strokeStyle=returning?'#538800':'#0076aa';ctx.lineWidth=3;ctx.setLineDash([5,3]);ctx.stroke();
     let t=journey.done?0:reduced.matches?(returning?0:1):returning?2-elapsed/duration:elapsed/duration;
     const pos=from.map((v,i)=>(1-t)**2*v+2*(1-t)*t*mid[i]+t*t*to[i]);
     ctx.setLineDash([]);ctx.beginPath();ctx.arc(...pos,8,0,Math.PI*2);ctx.fillStyle=ctx.strokeStyle;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.restore();

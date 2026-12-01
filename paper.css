@@ -1,0 +1,47 @@
+/* Shared classroom surfaces for the main application and the cached standalone task. */
+:root{--ui-paper:#fff;--ui-ink:#4b4b4b;--ui-muted:#686868;--ui-edge:#dedede;--ui-control:#afafaf;--ui-go:#58cc02;--ui-selected:#d7ffb8;--ui-link:#006e9f;--ui-focus:#1cb0f6;--ui-night:#000437;--ui-radius:12px;--ink:var(--ui-ink);--line:var(--ui-edge);--paper:var(--ui-paper);--lime:var(--ui-selected);--lab-ink:var(--ui-ink);--lab-line:var(--ui-edge);--lab-paper:white;--lab-accent:var(--ui-go);--ui-type:'Nunito Sans','Segoe UI',Tahoma,sans-serif}
+body{font-family:var(--ui-type);color:var(--ui-ink);background:white}
+body :is(button,select,input,textarea){font-family:inherit;border-radius:var(--ui-radius)}
+body :is(dialog,article,figure,button,select,input,textarea,details,blockquote,.map,.hero,.map-title,.site-pin,.camera-controls,#map-info,.message-route){box-shadow:none}
+body :is(dialog,.map,.camera-controls,.site-pin)::backdrop{backdrop-filter:none}
+body .hero .intro,body #hebron,body .city-tools,body .team-work,body .district-nav,body .entry-tools,body .lina-entry,body .lina-notes,body .lina-clock,body .lina-progress,body .replay-scene,body .archive-list button,body .report-tools,body .power-intro,body .scene-reader-image,body .next-lesson,body .lesson-sheet,body .activity-picker button,body .city-domain-picker button{background:white;color:var(--ui-ink);border-color:var(--ui-edge);border-radius:var(--ui-radius)}
+body .intro :is(p,small),body :is(.city-tools,.team-work,.lina-clock,.lina-progress,.lina-entry,.power-intro) :is(p,strong,small,span),body :is(.activity-picker,.city-domain-picker,.archive-list) small,body #panel small,body .cards article i,body #hebron small{color:var(--ui-muted)}
+body main :is(.cards article,.hebron-output article,.power-devices article),body #agents ol li,body #panel :is(.power-devices article,.next-progress div,.replay-scene){background:white;border:2px solid var(--ui-edge);border-radius:var(--ui-radius);color:var(--ui-ink)}
+body #agents ol li span,body .changed-reading,body .delivery-change,body .scene-readings:not(:empty),body .power-source strong,body #hebron-notice:not([hidden]){background:var(--ui-selected);color:#284600;border-radius:var(--ui-radius)}
+body #hebron fieldset,body #panel fieldset,body .power-panel fieldset{border:2px solid var(--ui-edge);border-radius:var(--ui-radius);min-width:0}
+body #hebron input:not([type=checkbox]):not([type=radio]){width:100%;height:auto}
+body :is(#hebron,.district-nav,#panel,.offline-task) :is(select,textarea,input:not([type=checkbox]):not([type=radio])){border:2px solid var(--ui-control);border-radius:var(--ui-radius);color:var(--ui-ink);background:white;max-width:100%;font-size:1rem}
+body :is(.entry-actions,.entry-tools,.lina-entry,.district-nav,#panel,#hebron,.offline-task) button,body .report-tools a{background:white;color:var(--ui-link);border:2px solid var(--ui-control);border-radius:var(--ui-radius);font-weight:700;box-shadow:none}
+body :is(#panel,#hebron,.offline-task) form button:not([type=button]),body .intro #start,body .entry-actions #start,body .lina-entry>button:first-of-type,body #panel .subject-lesson>button,body .report-tools a{background:var(--ui-go);border-color:var(--ui-go);color:#173200}
+body #panel :is(button[aria-current],button[aria-pressed=true]),body .learning-stages li[aria-current=step],body .archive-list [aria-current],body .site-pin[aria-pressed=true],body .site-pin.received{background:var(--ui-selected);color:#274600;border-color:#69a62c}
+body button:disabled{color:#737373;background:#f4f4f4;border-color:var(--ui-edge);opacity:.8;cursor:default}
+body #panel :is(blockquote,.worked-example){background:#f8fbf5;color:var(--ui-ink);border-color:var(--ui-go);border-radius:var(--ui-radius)}
+body #panel :is(th,td),body .offline-task :is(th,td){border-color:var(--ui-edge);text-align:start}
+body #panel table th,body .offline-task th{background:#f2f6ef;color:var(--ui-ink)}
+body .learning-stages li{background:white;color:var(--ui-muted);border-color:var(--ui-edge)}
+body #panel pre,body .message-route{background:var(--ui-night);color:white;border-radius:var(--ui-radius)}body .wire{border-color:#a5ed6e}
+body .map{background:white;border:2px solid var(--ui-edge);border-radius:var(--ui-radius)}
+body .map :is(.site-pin,.map-title,#map-info,.camera-controls){background:white;color:var(--ui-ink);border:2px solid var(--ui-edge);border-radius:var(--ui-radius);backdrop-filter:none;box-shadow:none}
+body .map :is(.map-title,#map-info){padding:4px 8px}body .map #map-info:empty{display:none}
+body .map .site-pin{border-color:var(--ui-control);color:var(--ui-link)}body .map .site-pin.campus{border-color:#68a636;color:#315000;background:var(--ui-selected)}
+body .camera-controls button{background:white;color:var(--ui-link);border:0;border-radius:8px}body .site-pin:after{border-color:transparent}
+body .scene-reader .scene-reader-controls{position:static;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;direction:inherit}
+body #panel .scene-reader-controls button{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ui-ink);background:white;border:2px solid var(--ui-control);border-radius:var(--ui-radius);margin:0;padding:8px}
+body #panel .scene-reader-controls button[aria-pressed=true]{background:var(--ui-selected);border-color:#79b73e}
+body #panel .scene-reader-controls button span{background:none;color:inherit;border:0;padding:4px}
+.scene-art{width:min(100%,160px);height:auto;display:block}
+body #panel :is(.report-stages,.replay-tabs,.subject-tabs,.concept-choices) button{min-height:40px}body .experiment-viewer img{border:2px solid var(--ui-edge);border-radius:var(--ui-radius)}
+body .entry-tools summary,body .city-tools summary,body .team-work summary,body .entry-actions a,body .intro .trace-link,.offline-task a{color:var(--ui-link)}
+body :focus-visible{outline:3px solid var(--ui-focus);outline-offset:3px}
+.offline-task{margin:0;padding:16px;font:500 17px/1.55 var(--ui-type)}
+.offline-task main{max-width:680px;margin:24px auto;background:white;border:2px solid var(--ui-edge);border-radius:var(--ui-radius);padding:clamp(16px,4vw,40px)}
+.offline-task h1{font-size:32px;line-height:1.25;color:var(--ui-ink)}
+.offline-task :is(input,select,textarea,button){font:inherit;padding:10px 12px}
+.offline-task label{display:grid;gap:4px;margin:12px 0}.offline-task fieldset{border:0;margin:0;padding:0}.offline-task table{width:100%;border-collapse:collapse}.offline-task :is(td,th){padding:8px;border-bottom:1px solid var(--ui-edge)}.offline-task #network,.offline-task #status{color:var(--ui-muted);font-weight:700}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important}}
+body .experiment-viewer :is(button,select){background:white;border:2px solid var(--ui-control);border-radius:var(--ui-radius);color:var(--ui-link)}
+body .experiment-viewer [aria-pressed=true],body #panel .teacher-sections button[aria-pressed=true],body .map .site-pin[aria-pressed=true]{background:var(--ui-selected);color:#294900;border-color:#76a947}
+body .experiment-viewer figcaption,body #lesson-list article small,body .district-nav label,body .next-progress dt,body .topline .demo{color:var(--ui-muted)}
+body .map .site-pin.received{outline:3px solid var(--ui-go)}body #panel .learning-stages li{border-radius:var(--ui-radius)}body .map .site-pin:after{background:var(--ui-control)}
+body dialog .close{background:white;color:var(--ui-ink);border:2px solid var(--ui-control);border-radius:var(--ui-radius)}
+body #panel details>summary:focus-visible,body #hebron details>summary:focus-visible{outline-offset:2px}

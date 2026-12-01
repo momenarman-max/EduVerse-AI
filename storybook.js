@@ -20,7 +20,7 @@ registerCityTranslations([
  ['تابع نشاطًا بدأت به','Resume an activity','Продовжити розпочате завдання'],['العودة للرئيسية','Back to home','На головну']
 ]);
 (()=>{
- const home=document.querySelector('.student-cover'),heroImg=home.querySelector('img');
+ const home=document.querySelector('.student-cover'),heroImg=home.querySelector('[data-hero-art]');
  heroImg.outerHTML=storyArt('home');
  const catalogueWindow=document.querySelector('#lessons');
  const launch=document.createElement('section');launch.className='role-doors';
@@ -33,7 +33,7 @@ registerCityTranslations([
  door('مختبر المدينة','اربط قراءات الفريق وبلاغاته بدرس أو بخطّة لاستمرار التعليم.','الخريطة والبيانات','water','#city');
  catalogueWindow.before(launch);
  const back=make(catalogueWindow,'a','العودة للرئيسية');back.href='#home';back.className='story-back';catalogueWindow.prepend(back);
- for(const article of document.querySelectorAll('#lesson-list article'))article.querySelector('img')?.insertAdjacentHTML('afterend',storyArt(article.dataset.lesson));
+ for(const article of document.querySelectorAll('#lesson-list article'))article.insertAdjacentHTML('afterbegin',storyArt(article.dataset.lesson));
  function switchWindow(){
    const catalog=location.hash==='#lessons';
    const actions=document.querySelector('#student-actions');

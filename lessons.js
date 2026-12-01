@@ -59,13 +59,6 @@ const catalogue = [
   {id:'energy', group:'حساب ومقارنة'}
 ];
 const catalogueActions = [];
-function activityPhoto(parent,id,compact=false){
-  const photo=make(parent,'img');
-  photo.className=compact?'activity-photo activity-photo-compact':'activity-photo';
-  photo.alt='';photo.width=650;photo.height=325;
-  photo.loading=compact?'eager':'lazy';photo.decoding='async';
-  photo.src='/activity-images/'+id+'.jpg';
-}
 function photoVisit(log,stage,name){
   log.photoVisits ||= {};
   const trail=log.photoVisits[stage] ||= [];
@@ -85,12 +78,12 @@ function explorePhoto(id,names,columns,rows,log,stage){
   const figure=el('figure','');figure.className='scene-reader';
   const caption=make(figure,'figcaption','اضغط على الصورة لاستكشاف البيانات');
   const scene=make(figure,'div');scene.className='scene-reader-image';
-  const img=make(scene,'img');img.src='/activity-images/'+id+'-scene.jpg';img.alt='';img.width=650;img.height=433;
+
   const controls=make(scene,'div');controls.className='scene-reader-controls';
   const details=make(figure,'div');details.className='scene-readings';details.setAttribute('aria-live','polite');
   const buttons=names.map((name,index)=>{
     const button=make(controls,'button');button.type='button';button.setAttribute('aria-pressed','false');
-    make(button,'span',name);
+    button.insertAdjacentHTML('afterbegin',sceneArt(id,index));make(button,'span',name);
     button.onclick=()=>{
       photoVisit(log,stage,name);
       buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
@@ -111,7 +104,7 @@ function lessonCard(entry){
   const card=make(document.querySelector('#lesson-list'),'article');
   card.dataset.group=group;
   card.dataset.lesson=id;
-  activityPhoto(card,id);
+
   make(card,'small',domain);make(card,'h3',title);make(card,'p',skill);
   const button=make(card,'button');
   function refreshAction(){
