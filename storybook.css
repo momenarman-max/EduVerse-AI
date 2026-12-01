@@ -1,0 +1,30 @@
+:root{--color-eager-green:#58cc02;--color-storybook-green:#d7ffb8;--color-spark-blue:#1cb0f6;--color-fresh-leaf:#a5ed6e;--color-night-ink:#000437;--color-paper-white:#fff;--color-charcoal:#4b4b4b;--color-pencil-gray:#777;--color-faded-gray:#afafaf;--ink:#4b4b4b;--paper:#fff;--line:#dedede;--lime:#d7ffb8;--font-feather:'Nunito Black','Arial Rounded MT Bold','Segoe UI',Tahoma,sans-serif;--font-duolingo-sans:'Nunito Sans','Segoe UI',Tahoma,sans-serif}
+body{font:500 17px/1.47 var(--font-duolingo-sans);background:white;color:var(--ink)}
+body>header{position:sticky;top:0;z-index:4;min-height:76px;height:auto;gap:24px;padding:12px max(4vw,calc((100vw - 1200px)/2));background:white;color:var(--ink);border-bottom:2px solid #ededed}.brand{color:#397c0d;white-space:nowrap}.brand-icon{border-radius:12px}
+body>main{max-width:1200px;padding:0 32px 64px}
+body .workspace-nav,body .city-sections,body .teacher-sections{gap:8px;flex-wrap:wrap;background:white}
+body .workspace-nav :is(a,.teacher),body .city-sections a,body .teacher-sections button,body .lesson-filters button,body .language-picker select{background:white;color:var(--ink);border:2px solid #dedede;border-radius:12px;font:700 15px/1.33 var(--font-duolingo-sans);padding:10px 14px}
+body .workspace-nav a[aria-current],body .city-sections a[aria-current],body .teacher-sections button[aria-pressed=true],body .lesson-filters button[aria-pressed=true]{background:#d7ffb8;color:#264700;border-color:#87c94c}
+body .student-cover,.role-doors>section{display:flex;align-items:center;justify-content:space-evenly;gap:32px;min-height:clamp(440px,69vh,800px);background:white;color:var(--ink);box-shadow:none;border:0;border-radius:0;margin:0;padding:40px 0}
+body .student-cover>div,.role-doors>section>div{width:min(100%,480px);padding:0;border:0}
+body .student-cover h1{font:700 clamp(32px,3vw,42px)/1.2 var(--font-duolingo-sans);color:var(--ink)}
+body .student-cover p,.role-doors p{font-size:17px;line-height:1.47;color:#696969;margin:16px 0 24px}
+.story-art{width:min(40%,390px);height:auto;flex:none;display:block}.role-doors>section{border-top:2px solid #eee}.role-doors>section:nth-child(odd){flex-direction:row-reverse}
+.role-doors h2,body #lessons>h2,body .city-heading h1{font:700 clamp(48px,5vw,64px)/1.2 var(--font-feather);color:#58cc02;letter-spacing:-.02em}
+body #student-actions .choose-activity,body .story-link,body #lesson-list article>button:first-of-type{display:inline-block;background:#58cc02;color:#173200;border:2px solid #58cc02;padding:12px 20px;border-radius:12px;font-weight:700;margin:0}
+body #student-actions button,body .story-back,body #lesson-list article>button:not(:first-of-type){color:#006b9c;border:2px solid #afafaf;background:white;border-radius:12px;padding:9px 14px;font-weight:700;margin:0}
+body #student-actions{display:flex;gap:12px;flex-wrap:wrap}body .story-back{display:inline-block;margin:0 0 24px}
+body #lesson-list{display:flex;flex-direction:column;gap:0}body #lesson-list>article{padding:28px 0;padding-inline-end:clamp(90px,24vw,280px);min-height:196px;border:0;border-bottom:2px solid #eee;border-radius:0;background:white;box-shadow:none;display:block}
+body #lesson-list>article .story-art{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);width:clamp(90px,20vw,210px);max-height:170px}
+body #lesson-list>article .activity-photo{display:none}body #lesson-list article h3{font-size:clamp(22px,2.4vw,32px);color:var(--ink);margin:6px 0}
+body #lesson-list article>button{width:auto;margin-block-start:12px;margin-inline-end:8px}body #lesson-list article .power-entry{display:inline-block}
+body .city-heading{padding-top:40px}body .hero,body .power-intro,body .next-lesson,body .replay-scene,body .lesson-sheet{background:white;color:var(--ink);border:2px solid #ddd;border-radius:12px;box-shadow:none}
+body .intro :is(h2,small,p){color:#4b4b4b}body .intro em{color:#58cc02}body .intro :is(a,summary,.outline){color:#006b9c}
+body dialog{background:white;color:#4b4b4b;border:2px solid #afafaf;border-radius:16px;box-shadow:none}body dialog::backdrop{background:rgb(0 4 55/.35);backdrop-filter:none}
+body :where(button,select,input,textarea),body dialog :is(button,input,select,textarea){border-radius:12px}body dialog :is(input,select,textarea){border:2px solid #afafaf;background:white;color:#4b4b4b}
+body .power-devices article,body .next-progress div,body .hebron-output article{border:2px solid #ddd;border-radius:12px;background:white;color:#4b4b4b;box-shadow:none}
+.story-footer{background:#58cc02;color:#183500;padding:48px max(5vw,calc((100vw - 1136px)/2));display:flex;align-items:center;gap:24px;flex-wrap:wrap}.story-footer strong{font-size:22px}.story-footer a{text-decoration:underline;text-underline-offset:4px}
+body [hidden]{display:none!important}:focus-visible{outline:3px solid #0076ab!important;outline-offset:3px}
+@media(max-width:760px){body>header{position:static;gap:10px;padding:12px 16px}body>main{padding:0 18px 48px}.workspace-nav{width:100%;justify-content:center}body .workspace-nav :is(a,.teacher){padding:8px;font-size:14px}body .student-cover,.role-doors>section,.role-doors>section:nth-child(odd){flex-direction:column-reverse;align-items:center;text-align:center;min-height:0;gap:8px;padding:32px 0 44px}.story-art{width:min(60vw,220px)}#student-actions{justify-content:center}body #lesson-list>article{padding-inline-end:85px}body #lesson-list>article .story-art{width:82px}.story-footer{gap:16px}.role-doors h2{font-size:42px}}
+@media print{.story-footer{display:none}}
+body #student-actions .outline{color:#006b9c;background:white;border:2px solid #afafaf}body>header .language-picker{color:#777}body #lessons #student-actions{justify-content:flex-start;margin-block:16px 28px}body dialog:has(.teacher-sections){width:min(840px,96vw)}body dialog .teacher-sections{padding:8px;border:2px solid #ddd;border-radius:12px}body dialog .teacher-sections button{flex:1 1 auto}

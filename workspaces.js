@@ -21,7 +21,7 @@ registerCityTranslations([
    get('student-space').hidden=city;get('city-space').hidden=!city;
    for(const [id,node] of Object.entries(sections))node.hidden=id!==hash;
    document.querySelectorAll('.workspace-nav a,.city-sections a').forEach(a=>{
-     const active=a.dataset.work?a.dataset.work===(city?'city':'student'):a.hash===location.hash;
+     const active=a.dataset.work?(city?a.dataset.work==='city':a.hash===location.hash):a.hash===location.hash;
      if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
    });
    if(move&&(!hash.includes('=')||!hash)){

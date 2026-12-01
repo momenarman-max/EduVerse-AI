@@ -1,4 +1,4 @@
-const cacheName='hebron-energy-task-v3';
+const cacheName='hebron-energy-task-v4';
 const paths=['/energy-task.html','/energy-sync.js','/energy-task.js','/energy-follow.js'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(cacheName);

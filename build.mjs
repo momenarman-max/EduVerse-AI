@@ -1,7 +1,7 @@
 import {readFileSync, readdirSync, mkdirSync, writeFileSync, cpSync, rmSync} from 'node:fs';
 const read = name => readFileSync(name, 'utf8');
 const html = read('index.html');
-const files = ['index.html','style.css','energy-task.html','energy-task.js','energy-follow.js','energy-offline-sw.js', ...Array.from(html.matchAll(/<script src="([^"]+)"/g), m=>m[1])];
+const files = ['index.html','style.css','storybook.css','energy-task.html','energy-task.js','energy-follow.js','energy-offline-sw.js', ...Array.from(html.matchAll(/<script src="([^"]+)"/g), m=>m[1])];
 const assets = Object.fromEntries(files.map(f=>['/'+f,read(f)]));
 const binaryAssets = Object.fromEntries(['favicon.ico','city-lab-icon.png','madinati-tab-32.png'].map(name=>
   ['/'+name,readFileSync(name).toString('base64')]));
