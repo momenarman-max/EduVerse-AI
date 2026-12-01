@@ -57,3 +57,27 @@ body #student-actions .outline{color:#006b9c;background:white;border:2px solid #
   0%,100%{transform:scaleX(1);opacity:.95}
   50%{transform:scaleX(.86);opacity:.74}
 }
+
+/* Stage, rim and raised details stay aligned at both catalogue icon sizes. */
+.sculpture{position:relative;aspect-ratio:340/270;perspective:540px;pointer-events:none;--art-depth:clamp(3px,.45vw,7px);--art-phase:0s}
+.sculpture-turn,.sculpture-layer{position:absolute;inset:0;display:block;width:100%;height:100%}
+.sculpture-turn{transform-style:preserve-3d;transform-origin:50% 58%}
+.sculpture-stars{transform:translateZ(calc(-2 * var(--art-depth)))}
+.sculpture-rim{transform:translateZ(calc(-1 * var(--art-depth)))}
+.sculpture-rim [fill]:not([fill=none]){fill:#45495d}
+.sculpture-detail{transform:translateZ(var(--art-depth))}
+.sculpture-shadow{transform-origin:50% 88%}
+#lesson-list article:nth-child(3n+2) .sculpture,.role-doors section:nth-child(2) .sculpture{--art-phase:-1.8s}
+#lesson-list article:nth-child(3n) .sculpture{--art-phase:-3.7s}
+@media(prefers-reduced-motion:no-preference){
+  .sculpture-turn{animation:lesson-orbit 5.8s ease-in-out var(--art-phase) infinite}
+  .sculpture-shadow{animation:lesson-shadow 5.8s ease-in-out var(--art-phase) infinite}
+}
+@keyframes lesson-orbit{
+  0%,100%{transform:rotateY(-31deg) rotateX(6deg) rotateZ(-2deg)}
+  50%{transform:translateY(-3%) rotateY(31deg) rotateX(-7deg) rotateZ(2deg)}
+}
+@keyframes lesson-shadow{
+  0%,100%{transform:scaleX(.97)}
+  50%{transform:scaleX(.79);opacity:.72}
+}

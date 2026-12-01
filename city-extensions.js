@@ -23,7 +23,7 @@ const extraActivities={
   },
   "insulate": {
     "sub": "science",
-    "art": "energy",
+    "art": "insulation",
     "title": "أيّ غلاف يحفظ الحرارة؟",
     "domain": "الطاقة",
     "idea": "قارن انخفاض الحرارة خلال الزمن نفسه، مع تثبيت كمية الماء وحرارته الأولى ونوع الوعاء.",
@@ -45,7 +45,7 @@ const extraActivities={
   },
   "factopinion": {
     "sub": "arabic",
-    "art": "school",
+    "art": "bulletin",
     "title": "الخبر والرأي في نشرة الحيّ",
     "domain": "الخدمات البلدية",
     "idea": "الخبر القابل للتحقّق يمكن فحصه بسجلّ أو ملاحظة. الرأي يعبّر عن تفضيل أو حكم شخصي.",
