@@ -80,3 +80,4 @@ body .offline-task :is(button,select,input){min-height:44px}.offline-task textar
  .cover-preview{margin-top:16px}.city-services>details{flex-basis:100%}
  body #lesson-list article>button{min-height:40px}body .lesson-filters{gap:6px}
 }
+.extra-link{display:inline-block;margin-inline-start:10px;color:var(--ui-link);font-weight:700;text-decoration:underline}.subject-lesson form textarea{width:100%;min-height:6rem}.subject-lesson form label{display:grid;gap:6px;margin-block:12px}

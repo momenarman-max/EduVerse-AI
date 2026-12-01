@@ -16,7 +16,7 @@ export default {async fetch(request,env){
     const body=request.method==='HEAD'?null:Uint8Array.from(atob(binaryAssets[path]),char=>char.charCodeAt(0));
     return new Response(body,{headers});
   }
-  if(['/api/power-project','/api/sector-inbox','/api/transport','/api/transport/key','/api/education/events'].includes(path))return cityService(request,url,env);
+  if(['/api/extension','/api/power-project','/api/sector-inbox','/api/transport','/api/transport/key','/api/education/events'].includes(path))return cityService(request,url,env);
   if(path==='/api/transport-example' && request.method==='GET')return json({data_mode:'demo',period:{from:'2026-11-01',to:'2026-11-07'},stops:[
     {stop_id:'STOP-01',avg_daily_waiting_people:95,avg_wait_minutes:9},
     {stop_id:'STOP-02',avg_daily_waiting_people:140,avg_wait_minutes:15}

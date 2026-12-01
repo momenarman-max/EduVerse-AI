@@ -395,10 +395,10 @@ function fillSubjectLesson(host,id,teacher){
   }
   if(teacher){
     make(host,'h4','معيار نجاح الطالب');
-    make(host,'p',id==='shelter'?'يحدّد موقعًا ويستشهد برقم ويشرح كيف يدعم الرقم اقتراحه.':id==='health'?'يستخرج وقت البدء الصحيح لكل لقاء ويحدّد الأسبق.':'يحسب القيمتين بوحدتهما الصحيحة ويعلّل اختياره من البيانات.');
+    make(host,'p',lesson.task?'يختار الإجابة ويدعمها بدليل يتصل بالسؤال.':id==='shelter'?'يحدّد موقعًا ويستشهد برقم ويشرح كيف يدعم الرقم اقتراحه.':id==='health'?'يستخرج وقت البدء الصحيح لكل لقاء ويحدّد الأسبق.':'يحسب القيمتين بوحدتهما الصحيحة ويعلّل اختياره من البيانات.');
     const url=new URL(location.pathname,location.origin);url.searchParams.set('lesson',id);
-    const link=make(host,'a','رابط للطلاب');link.href=url.href;link.target='_blank';link.rel='noopener';link.className='story-link';
-  }else make(host,'button','ابدأ التطبيق').onclick=()=>id==='shelter'?run():startCase(id);
+    const link=make(host,'a','رابط للطلاب');link.href=url.href;link.target='_blank';link.rel='noopener';link.className='story-link';if(lesson.task)extraTeacher(host,id);
+  }else make(host,'button','ابدأ التطبيق').onclick=()=>lesson.task?extraApplication(id):id==='shelter'?run():startCase(id);
 }
 function openSubjectLesson(id){
   if(!Object.hasOwn(subjectLessons,id))return;

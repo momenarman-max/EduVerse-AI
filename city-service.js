@@ -1,6 +1,7 @@
 async function cityService(request,url,env){
   const owner=request.headers.get('oai-authenticated-user-email')?.toLowerCase()===teacherOwnerEmail;
   const bucket=env.BUCKET, key='city/transport';
+  if(url.pathname==='/api/extension')return extensionWork(request,url,bucket,owner);
   if(url.pathname==='/api/power-project')return powerProject(request,url,bucket,owner);
   if(url.pathname==='/api/sector-inbox')return sectorInbox(request,url,bucket,owner);
   if(url.pathname==='/api/education/events'){
