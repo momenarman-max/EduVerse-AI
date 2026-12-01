@@ -1,5 +1,6 @@
 // A class has its own roster. Global activity submissions stay in the existing reports.
 function roomLearnerState(s,hasTicket){
+  if(s.practice){const r=s.practice.result;return [r?(r.correct?'done':'review'):'waiting',roomPracticeStatus(s.practice),r&&!r.correct?'راجع حلّ التمرين مع الطالب':'']}
   const road=s.lab||{};
   if(s.exit&&!s.assessment)return ['review','تفسير بانتظار التقييم','راجع تفسير سؤال الخروج'];
   if(s.assessment==='again')return ['review','يحتاج مثالًا آخر','راجع تفسير سؤال الخروج'];
@@ -26,6 +27,7 @@ function mountTeacherDesk(host,begin){
   });
   const priority=make(strip,'section');priority.className='pulse-priority';
   make(priority,'h4','الخطوة المقترحة');const advice=make(priority,'p');const go=make(priority,'button','فتح سجلّ الحصّة');
+  const targeted=make(strip,'section');targeted.className='pulse-practice';targeted.hidden=true;
   const toolbar=make(strip,'div');toolbar.className='pulse-toolbar';make(toolbar,'h4','متابعة الطلاب');
   const filter=pickField(toolbar,'عرض',[['all','جميع الطلاب'],['review','بحاجة لمتابعة'],['waiting','بانتظار ردّ الطالب'],['done','بقية التسليمات']]);
   const list=make(strip,'div');list.className='pulse-roster';
@@ -49,6 +51,7 @@ function mountTeacherDesk(host,begin){
   }
   filter.onchange=renderList;
   function example(){
+    if(!guest){targeted.hidden=false;sampleEnergyPractice(targeted)}
     ++request;guest=true;roomLabel.hidden=true;source.textContent='صفّ تجريبي · خمس حالات تعليمية';heading.textContent='نبض صفّ العرض';
     const states=['done','review','done','review','waiting'];
     const exampleRows=presentationCases.map(([name,lesson,label],i)=>({name,lesson,label,state:states[i],open:()=>demoClass('cases',lesson)}));
@@ -75,15 +78,19 @@ function mountTeacherDesk(host,begin){
       const next=data.students.map(s=>{const [state,label,step]=roomLearnerState(s,!!data.ticket);
         return {id:s.id,name:s.name,state,label,step,open:()=>reviewRoom(data.room.code,s.id)}});
       next.sort((a,b)=>({review:0,waiting:1,done:2}[a.state]-{review:0,waiting:1,done:2}[b.state])||a.name.localeCompare(b.name));
-      const key=selected+JSON.stringify(next)+Boolean(data.ticket);if(key===version)return;version=key;
+      const key=selected+JSON.stringify([next,data.students.map(s=>[s.id,s.mistake,s.practice,s.lab?.energy?.reason||s.initial?.reason]),data.issues])+Boolean(data.ticket);if(key===version)return;version=key;
+      const code=data.room.code;
+      drawRoomPractice(targeted,data.issues,data.students,async key=>{await roomApi('send-practice',code,{key});if(selected===code)await refresh(true)});
       const tally=new Map();for(const r of next)if(r.step)tally.set(r.step,(tally.get(r.step)||0)+1);
       const topStep=[...tally].sort((a,b)=>b[1]-a[1])[0]?.[0];
       const first=topStep?next.find(r=>r.step===topStep):null;
       render(next,topStep||(next.length?(data.ticket?'راجع إجابات سؤال الخروج.':'افتح سجلّ الحصّة لتحضير النقاش وسؤال الخروج.'):'شارك الرمز مع طلابك لبدء النشاط.'),()=>reviewRoom(selected,first?.id),topStep?'راجع المحاولة':'فتح سجلّ الحصّة');
-    }catch{if(!stale()){version='';source.textContent='تعذّر جلب تحديث الحصّة.';stats.forEach(n=>n.textContent='—');rows=[];list.replaceChildren();toolbar.hidden=true;advice.textContent='أعد المحاولة لقراءة آخر التسليمات.';go.hidden=false;go.textContent='إعادة المحاولة';go.onclick=()=>refresh(true);priority.hidden=false}}finally{if(run===request)pendingCode=null}
+      const repeated=data.issues.find(i=>data.students.some(s=>s.mistake===i.key&&!s.practice));
+      if(repeated){advice.textContent=repeated.label;go.textContent='افتح الغلطة المتكرّرة';go.onclick=()=>{const detail=targeted.querySelector('details[data-key="'+repeated.key+'"]');if(detail){detail.open=true;detail.querySelector('summary').focus();detail.scrollIntoView({block:'center'})}}}
+    }catch{if(!stale()){version='';targeted.hidden=true;source.textContent='تعذّر جلب تحديث الحصّة.';stats.forEach(n=>n.textContent='—');rows=[];list.replaceChildren();toolbar.hidden=true;advice.textContent='أعد المحاولة لقراءة آخر التسليمات.';go.hidden=false;go.textContent='إعادة المحاولة';go.onclick=()=>refresh(true);priority.hidden=false}}finally{if(run===request)pendingCode=null}
   }
   select.onchange=()=>{
-    selected=select.value;filter.value='all';version='';rows=[];list.replaceChildren();
+    targeted.replaceChildren();targeted.hidden=true;selected=select.value;filter.value='all';version='';rows=[];list.replaceChildren();
     stats.forEach(n=>n.textContent='—');toolbar.hidden=true;priority.hidden=true;
     source.textContent='جارٍ تحميل سجلّ الحصّة…';refresh();
   };

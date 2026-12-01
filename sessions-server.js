@@ -5,7 +5,7 @@ async function lessonSessions(req,url,bucket,owner){
   const read=async k=>(await bucket.get(root+k))?.json();
   const write=(k,data,first=false)=>bucket.put(root+k,JSON.stringify(data),first?{onlyIf:{etagDoesNotMatch:'*'}}:undefined);
   async function list(prefix){let cursor,rows=[];do{const page=await bucket.list({prefix:root+prefix,cursor});rows.push(...await Promise.all(page.objects.map(async o=>(await bucket.get(o.key))?.json())));cursor=page.truncated?page.cursor:undefined}while(cursor);return rows.filter(Boolean)}
-  if(['create','list','review','ticket','verify','assess','field-note'].includes(action)&&!owner)return json({},403);
+  if(['create','list','review','ticket','verify','assess','send-practice','field-note'].includes(action)&&!owner)return json({},403);
   let d={};if(req.method==='POST'){
     if(req.headers.get('origin')!==url.origin)return json({},403);
     const raw=await req.text();if(raw.length>4000)return json({},413);
@@ -43,8 +43,28 @@ async function lessonSessions(req,url,bucket,owner){
     await write(path+'field-note',{note:d.note.trim(),time:Date.now()});return json({ok:true});
   }
   async function work(id){const [initial,exit,assessment,ack]=await Promise.all([read(path+'initial/'+id),read(path+'exit/'+id),read(path+'assess/'+id),notice?read(path+'ack/'+notice.approvedAt+'/'+id):null]);return {initial,exit,assessment,ack,lab:await labWork(id)}}
-  if(action==='review'){
-    const people=await list(path+'people/');return json({room,ticket,notice,fieldNote:room.field?await read(path+'field-note'):null,active:!!active,students:await Promise.all(people.map(async p=>({...p,...await work(p.id)})))});
+  async function targetFor(id){
+    const task=await read(path+'practice/'+id);
+    if(!task)return null;
+    return {...practicePrompt(task.key),sent:task.sent,result:await read(path+'practice-answer/'+id)};
+  }
+  if(action==='review'||action==='send-practice'){
+    const people=await list(path+'people/');
+    const students=await Promise.all(people.map(async p=>{
+      const [attempt,practice]=await Promise.all([work(p.id),targetFor(p.id)]);
+      return {...p,...attempt,mistake:roomMistake(room.lesson,attempt),practice};
+    }));
+    const groups=new Map();
+    for(const s of students)if(s.mistake)groups.set(s.mistake,(groups.get(s.mistake)||0)+1);
+    const issues=[...groups].filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]).map(([key])=>practicePrompt(key));
+    if(action==='send-practice'){
+      if(!issues.some(item=>item.key===d.key))return json({},409);
+      const targets=students.filter(s=>s.mistake===d.key&&!s.practice);
+      const sent=Date.now();
+      const saved=await Promise.all(targets.map(s=>write(path+'practice/'+s.id,{key:d.key,sent},true)));
+      return json({sent:saved.filter(Boolean).length});
+    }
+    return json({room,ticket,notice,issues,fieldNote:room.field?await read(path+'field-note'):null,active:!!active,students});
   }
   if(action==='assess'){
     if(!/^[a-f0-9]{64}$/.test(d.id)||!['understood','again'].includes(d.result)||!await read(path+'exit/'+d.id))return json({},400);
@@ -55,7 +75,13 @@ async function lessonSessions(req,url,bucket,owner){
   const personKey=path+'people/'+id;
   if(action==='join'){if(!textOk(d.name,60))return json({},400);await write(personKey,{id,name:room.field?'ط-'+id.slice(0,6).toUpperCase():d.name.trim()},true);return json({ok:true})}
   if(!await read(personKey))return json({},403);
-  if(action==='mine')return json({room,ticket:ticket?{q:ticket.q}:null,notice,active:!!active,...await work(id)});
+  if(action==='answer-practice'){
+    const task=await read(path+'practice/'+id);
+    if(!task||task.key!==d.key)return json({},409);
+    const result=scoreRoomPractice(task.key,d);if(!result)return json({},400);
+    await write(path+'practice-answer/'+id,result,true);return json(await read(path+'practice-answer/'+id));
+  }
+  if(action==='mine')return json({room,practice:await targetFor(id),ticket:ticket?{q:ticket.q}:null,notice,active:!!active,...await work(id)});
   if(action==='road'){
     const lab=await labWork(id),stage=d.stage,now=Date.now();
     if(room.lesson!=='crisis'||!roadStageAllowed(stage,lab,now))return json({},409);
