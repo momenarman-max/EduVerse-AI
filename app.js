@@ -6,7 +6,7 @@ const key=classLesson?'citylab-custom-'+(learner?.token||'guest')+'-'+sharedPara
 const defaults={goal:'كتابة توصية للمجلس البلدي ودعمها بدليل وشرح سبب الاختيار.',lesson:'',draft:'',revision:'',stage:'write'};
 let state={...defaults};try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
-function show(title){modal.classList.remove('replay','comparison');panel.replaceChildren();const h=document.createElement('h2');h.id='dialog-title';h.textContent=title;panel.append(h);modal.scrollTop=0;if(!modal.open)modal.showModal()}
+function show(title){modal.classList.remove('replay','comparison');panel.replaceChildren();if(typeof explainWindow==='function')explainWindow(title);const h=document.createElement('h2');h.id='dialog-title';h.textContent=title;panel.append(h);modal.scrollTop=0;if(!modal.open)modal.showModal()}
 function el(tag,label){const n=document.createElement(tag);n.textContent=label;panel.append(n);return n}
 function field(label,value){const l=el('label',label),a=el('textarea','');a.id='field-'+panel.children.length;l.htmlFor=a.id;a.value=value;return a}
 function action(label,fn){el('button',label).onclick=fn}

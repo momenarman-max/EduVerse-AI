@@ -81,3 +81,5 @@ body .offline-task :is(button,select,input){min-height:44px}.offline-task textar
  body #lesson-list article>button{min-height:40px}body .lesson-filters{gap:6px}
 }
 .extra-link{display:inline-block;margin-inline-start:10px;color:var(--ui-link);font-weight:700;text-decoration:underline}.subject-lesson form textarea{width:100%;min-height:6rem}.subject-lesson form label{display:grid;gap:6px;margin-block:12px}
+.demo-link{display:inline-block;color:var(--ui-link);font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:8px 12px}.sample-class article,.class-example{border:2px solid var(--ui-edge);border-radius:12px;padding:12px 16px;margin-block:10px;background:white}.sample-class article h4{margin:0 0 4px}.sample-class article p{margin:0}.sample-class select{max-width:100%;width:100%}.class-example summary{cursor:pointer;color:var(--ui-link);font-weight:700}
+.window-help{margin-block:16px 4px;padding-block:10px;border-top:1px solid var(--ui-edge)}.window-help summary{cursor:pointer;color:var(--ui-link);font-weight:700}

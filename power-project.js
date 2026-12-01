@@ -43,7 +43,7 @@ async function openPowerProject(role){
       const reason=field(form,'فسّر توصيتك باستخدام الأرقام.','textarea');
       submit(form,'تسليم توصية للمعلّم','answer',()=>({headers:{'X-Learner-Key':learner.token},body:{name:learner.name,values:values.map(i=>i.valueAsNumber),daily:+daily.value,saving:+saving.value,reason:reason.value}}),(data,n)=>n.textContent=data.correct?'وصلت توصيتك. الحساب والاختياران صحيحان؛ يراجع المعلّم تفسيرك.':'وصلت توصيتك. راجع الفرق بين استهلاك اليوم وتوفير ساعة واحدة.');
     }else if(role==='teacher'){
-      make(host,'h4','توصيات الطلاب');if(!answers.length)make(host,'p','بانتظار أول توصية من الطلاب.');
+      make(host,'h4','توصيات الطلاب');if(!answers.length){make(host,'p','بانتظار أول توصية من الطلاب.');demoLink(host,'city')}
       for(const a of answers){const row=make(host,'details');make(row,'summary',a.name+' · '+cityLanguage.translated(a.correct?'الحساب صحيح':'راجع الحساب والاختيار')).translate=false;
         for(const [label,value] of [[names[0],a.values[0]],[names[1],a.values[1]],['الأكثر استهلاكًا',choices[a.daily]],['الأكثر توفيرًا',choices[a.saving]]])make(row,'p',label+' · '+value);
         make(row,'blockquote',a.reason).translate=false}

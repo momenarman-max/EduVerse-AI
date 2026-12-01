@@ -9,7 +9,7 @@ function openEnergySubmissions(){
       const sig=JSON.stringify(rows);
       if(sig!==last){
         last=sig;list.replaceChildren();
-        if(!rows.length)make(list,'p','بانتظار أول إجابة');
+        if(!rows.length){make(list,'p','بانتظار أول إجابة');addExample(list,'energy')}
         for(const a of rows){
           const card=make(list,'article');make(card,'h3',a.name).translate=false;
           make(card,'strong',a.correct?'ميّز بين القدرة والطاقة في المسألة المستقلة':'تحتاج المهارة إلى متابعة');

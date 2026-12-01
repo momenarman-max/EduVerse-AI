@@ -48,7 +48,7 @@ function teamInbox(host,sectors,places,apply){
  async function read(){
    const response=await fetch('/api/sector-inbox',{cache:'no-store'});if(!response.ok)throw Error();
    const data=await response.json();key.hidden=!data.owner;input.parentElement.hidden=data.owner;list.replaceChildren();
-   if(!data.reports.length)make(list,'p','لم تصل بلاغات بعد.');
+   if(!data.reports.length){make(list,'p','لم تصل بلاغات بعد.');demoLink(list,'city')}
    for(const r of data.reports){
      const row=make(list,'article');make(row,'strong',sectors[r.sector][0]+' · '+places[r.place]);
      make(row,'p',[r.active?sectors[r.sector][1]:'عادت الخدمة',r.demo?'بلاغ تجريبي':'بلاغ من الفريق',new Date(r.time).toLocaleString(document.documentElement.lang,{timeZone:'Asia/Hebron'})].join(' · '));

@@ -115,7 +115,8 @@ function renderOverview(host,records,onError){
 }
 function classroom(){
   show('شاشة المعلّم');
-  const toolsStart=panel.lastElementChild;
+  const demoAccess=demoLink(panel);
+  const toolsStart=demoAccess;
   action('استوديو الحصة',lessonStudio);
   action('استمرارية التعليم',()=>{modal.close();location.hash='hebron';document.querySelector('#hebron').scrollIntoView()});
   addExperimentReportButton(()=>openExperimentReport(activity));
@@ -162,11 +163,13 @@ function classroom(){
   }
   const retention=el('section','');later.append(retention);
   const refreshRetention=classRetention(retention,(who,id)=>{student=who;activity=id;choose(individual);renderStudent();detail.scrollIntoView({block:'start'})});
+  const sampleRecord=make(individual,'section');sampleRecord.hidden=true;addExample(sampleRecord,'energy');demoLink(sampleRecord);
+  const sampleLater=make(later,'section');addExample(sampleLater,'water');demoLink(sampleLater);
   let updateRecall;
   function renderStudent(){
     const records=[...cache.values()],students=new Map();
     for(const r of records)students.set(r.key.split('/')[1],r.name);
-    filters.hidden=!students.size;
+    filters.hidden=!students.size;sampleRecord.hidden=Boolean(students.size);
     student=options(select,[...students].map(([id,n])=>[id,n+' · '+id.slice(0,4)]),student);
     const group=records.filter(r=>r.key.split('/')[1]===student);
     activity=options(task,group.map(r=>[r.activity,cases[r.activity]?.title||'مظلّة واحدة']),activity);
@@ -219,7 +222,7 @@ function classroom(){
     try{
       const response=await fetch('/api/class');if(!active())return;
       if(response.status===401||response.status===403){
-        lessonPlan.clear();overview.replaceChildren();retention.replaceChildren();practice.clear();filters.hidden=true;detail.replaceChildren();
+        lessonPlan.clear();overview.replaceChildren();retention.replaceChildren();sampleRecord.hidden=false;practice.clear();filters.hidden=true;detail.replaceChildren();
         status.textContent='نتائج الصف متاحة لحساب مالك الموقع.';
         if(response.status===401){const a=make(status,'a','دخول المعلّم');a.href='/signin-with-chatgpt?return_to=%2F%3Fview%3Dclass';a.target='_top'}return;
       }

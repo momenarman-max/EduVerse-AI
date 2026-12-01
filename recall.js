@@ -6,7 +6,7 @@ function classRetention(parent,onSelect){
   function draw(){
     content.replaceChildren();
     const group=data.filter(r=>r.activity===select.value);
-    if(!group.length){make(content,'p','لم تصل محاولات');return}
+    if(!group.length){make(content,'p','لم تصل محاولات');addExample(content,select.value);return}
     const table=make(content,'table'),head=table.createTHead().insertRow();
     ['الطالب','المسألة المستقلة في الحصّة','متابعة بعد يومين','تمرين تصحيح المهارة','مسألة مستقلة بعد التصحيح'].forEach(t=>make(head,'th',t));
     const body=table.createTBody();

@@ -88,8 +88,8 @@ function extraApplication(id){
 function extraTeacher(host,id){
   const button=make(host,'button','اعرض تسليمات هذا النشاط'),results=make(host,'section');results.setAttribute('aria-live','polite');
   button.onclick=async()=>{button.disabled=true;results.replaceChildren();try{
-    const r=await fetch('/api/extension?activity='+id,{cache:'no-store'});if(r.status===401||r.status===403){make(results,'p','نتائج الصف متاحة لحساب مالك الموقع.');return}
-    if(!r.ok)throw Error();const records=await r.json();if(!records.length)make(results,'p','لم تصل تسليمات بعد.');
+    const r=await fetch('/api/extension?activity='+id,{cache:'no-store'});if(r.status===401||r.status===403){make(results,'p','نتائج الصف متاحة لحساب مالك الموقع.');addExample(results,id);return}
+    if(!r.ok)throw Error();const records=await r.json();if(!records.length){make(results,'p','لم تصل تسليمات بعد.');addExample(results,id)}
     for(const rec of records){const item=make(results,'article');make(item,'h4',rec.name).translate=false;make(item,'p',extraActivities[id].options[rec.choice]);make(item,'strong',rec.correct?'اختيار صحيح':'الاختيار يحتاج مراجعة');make(item,'blockquote',rec.reason).translate=false}
   }catch{make(results,'p','تعذّر الاتصال. حاول مجددًا.')}finally{button.disabled=false}};
 }
