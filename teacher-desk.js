@@ -1,0 +1,93 @@
+// A class has its own roster. Global activity submissions stay in the existing reports.
+function roomLearnerState(s,hasTicket){
+  const road=s.lab||{};
+  if(s.exit&&!s.assessment)return ['review','تفسير بانتظار التقييم','راجع تفسير سؤال الخروج'];
+  if(s.assessment==='again')return ['review','يحتاج مثالًا آخر','راجع تفسير سؤال الخروج'];
+  if(road.delayed)return road.delayed.correct?['done','حلّ متابعة اليومين باستقلالية','']:['review','تعثّر في متابعة اليومين','أعد شرح الفرق بين الوقت والمدّة'];
+  if(s.assessment==='understood')return ['done','فهم الفكرة بعد النقاش',''];
+  if(road.independent&&!road.independent.correct)return ['review','تعثّر في المسألة المستقلّة','أعد شرح الفرق بين الوقت والمدّة'];
+  if(road.first&&!road.first.correct&&!road.corrected)return ['review',road.first.issue==='closing-clock'?'خلط ساعة الفتح بالمدّة':'تعثّر في خطّ الزمن','راجع خطّ الزمن مع المجموعة'];
+  if(road.energy&&!road.energy.correct)return ['review','اختيار المبنى يحتاج مراجعة','قارن القدرة وزمن التشغيل'];
+  if(s.initial&&!s.initial.correct)return ['review','الإجابة الأولى تحتاج مراجعة','ناقش سبب الاختيار'];
+  if(hasTicket&&!s.exit&&(s.initial||road.energy))return ['waiting','بانتظار سؤال الخروج من الطالب',''];
+  if(road.independent)return ['done','حلّ المسألة الجديدة باستقلالية',''];
+  if(road.energy||s.initial)return ['done','وصلت الإجابة الأولى',''];
+  if(road.first)return ['waiting','بانتظار المسألة المستقلّة',''];
+  return ['waiting','انضمّ ولم يسلّم بعد',''];
+}
+function mountTeacherDesk(host,begin){
+  const strip=make(host,'section');strip.className='teacher-pulse';
+  const top=make(strip,'div');top.className='pulse-heading';const heading=make(top,'h3','نبض الحصّة');
+  const roomLabel=make(top,'label','اختر الحصّة');const select=make(roomLabel,'select');roomLabel.hidden=true;
+  const source=make(strip,'p','جارٍ تحميل سجلّ الحصّة…');source.className='pulse-source';
+  const figures=make(strip,'div');figures.className='pulse-stats';
+  const stats=['طلاب الحصّة','بحاجة لمتابعة','بانتظار ردّ الطالب'].map(label=>{
+    const cell=make(figures,'div');make(cell,'span',label);return make(cell,'strong','—');
+  });
+  const priority=make(strip,'section');priority.className='pulse-priority';
+  make(priority,'h4','الخطوة المقترحة');const advice=make(priority,'p');const go=make(priority,'button','فتح سجلّ الحصّة');
+  const toolbar=make(strip,'div');toolbar.className='pulse-toolbar';make(toolbar,'h4','متابعة الطلاب');
+  const filter=pickField(toolbar,'عرض',[['all','جميع الطلاب'],['review','بحاجة لمتابعة'],['waiting','بانتظار ردّ الطالب'],['done','بقية التسليمات']]);
+  const list=make(strip,'div');list.className='pulse-roster';
+  let rows=[],selected='',version='',request=0,optionsKey='',lastList=0,guest=false,pendingCode=null;
+  function renderList(){
+    list.replaceChildren();const shown=rows.filter(r=>filter.value==='all'||r.state===filter.value);
+    if(!shown.length){make(list,'p',rows.length?'لا توجد حالات ضمن هذا الاختيار.':'سيظهر هنا الطالب بعد انضمامه إلى الحصّة.');return}
+    for(const r of shown){
+      const row=make(list,'div');row.className='pulse-row';row.dataset.state=r.state;
+      const group=make(row,'div');const name=make(group,'strong',r.name);name.translate=guest;
+      if(guest)make(group,'small',subjectLessons[r.lesson].title);
+      make(row,'span',r.label);
+      roomButton(row,'التفاصيل',r.open);
+    }
+  }
+  function render(next,message,act,button){
+    rows=next;const counts=[rows.length,rows.filter(r=>r.state==='review').length,rows.filter(r=>r.state==='waiting').length];
+    stats.forEach((n,i)=>n.textContent=new Intl.NumberFormat(document.documentElement.lang).format(counts[i]));
+    advice.textContent=message;go.textContent=button;go.onclick=act;go.hidden=!act;priority.hidden=false;
+    toolbar.hidden=false;filter.disabled=!rows.length;renderList();
+  }
+  filter.onchange=renderList;
+  function example(){
+    ++request;guest=true;roomLabel.hidden=true;source.textContent='صفّ تجريبي · خمس حالات تعليمية';heading.textContent='نبض صفّ العرض';
+    const states=['done','review','done','review','waiting'];
+    const exampleRows=presentationCases.map(([name,lesson,label],i)=>({name,lesson,label,state:states[i],open:()=>demoClass('cases',lesson)}));
+    render(exampleRows,presentationCases[1][7],()=>demoClass('cases','waste'),'راجع حالة لينا');
+  }
+  async function refresh(force=false){
+    if(guest||host.closest('[hidden]')||!host.isConnected||!modal.open||document.hidden)return;
+    if(!force&&pendingCode===selected)return;
+    pendingCode=selected;
+    const run=++request;const stale=()=>run!==request||!host.isConnected||!modal.open;
+    try{
+      if(force||!lastList||Date.now()-lastList>30000){
+        const rooms=await roomApi('list');if(stale())return;
+        const key=JSON.stringify(rooms.map(r=>r.code));if(key!==optionsKey){
+          optionsKey=key;select.replaceChildren();
+          for(const r of rooms){const opt=make(select,'option',subjectLessons[r.lesson].title+' · '+r.code);opt.value=r.code}
+          if(!rooms.some(r=>r.code===selected))selected=rooms[0]?.code||'';select.value=selected;pendingCode=selected;
+        }
+        lastList=Date.now();roomLabel.hidden=!rooms.length;
+      }
+      if(!selected){source.textContent='ما عندك حصص محفوظة بعد.';if(version!=='empty'){version='empty';render([],'اختر درسًا واعرض رمز الحصّة لطلابك.',begin,'ابدأ حصّة')}return}
+      const data=await roomApi('review',selected);if(stale())return;
+      source.textContent='رمز الحصّة · '+selected;
+      const next=data.students.map(s=>{const [state,label,step]=roomLearnerState(s,!!data.ticket);
+        return {id:s.id,name:s.name,state,label,step,open:()=>reviewRoom(data.room.code,s.id)}});
+      next.sort((a,b)=>({review:0,waiting:1,done:2}[a.state]-{review:0,waiting:1,done:2}[b.state])||a.name.localeCompare(b.name));
+      const key=selected+JSON.stringify(next)+Boolean(data.ticket);if(key===version)return;version=key;
+      const tally=new Map();for(const r of next)if(r.step)tally.set(r.step,(tally.get(r.step)||0)+1);
+      const topStep=[...tally].sort((a,b)=>b[1]-a[1])[0]?.[0];
+      const first=topStep?next.find(r=>r.step===topStep):null;
+      render(next,topStep||(next.length?(data.ticket?'راجع إجابات سؤال الخروج.':'افتح سجلّ الحصّة لتحضير النقاش وسؤال الخروج.'):'شارك الرمز مع طلابك لبدء النشاط.'),()=>reviewRoom(selected,first?.id),topStep?'راجع المحاولة':'فتح سجلّ الحصّة');
+    }catch{if(!stale()){version='';source.textContent='تعذّر جلب تحديث الحصّة.';stats.forEach(n=>n.textContent='—');rows=[];list.replaceChildren();toolbar.hidden=true;advice.textContent='أعد المحاولة لقراءة آخر التسليمات.';go.hidden=false;go.textContent='إعادة المحاولة';go.onclick=()=>refresh(true);priority.hidden=false}}finally{if(run===request)pendingCode=null}
+  }
+  select.onchange=()=>{
+    selected=select.value;filter.value='all';version='';rows=[];list.replaceChildren();
+    stats.forEach(n=>n.textContent='—');toolbar.hidden=true;priority.hidden=true;
+    source.textContent='جارٍ تحميل سجلّ الحصّة…';refresh();
+  };
+  toolbar.hidden=true;priority.hidden=true;
+  return {refresh,example};
+}
+registerCityTranslations([["نبض الحصّة","Class at a glance","Огляд уроку"],["نبض صفّ العرض","Demo class at a glance","Огляд демонстраційного класу"],["طلاب الحصّة","Learners in class","Учні на уроці"],["بحاجة لمتابعة","Need attention","Потребують уваги"],["بانتظار ردّ الطالب","Awaiting a learner response","Очікується відповідь учня"],["الخطوة المقترحة","Suggested next step","Рекомендований наступний крок"],["تصفّح الدروس","Browse lessons","Переглянути уроки"],["تابع إجابات حصّتك واختر الخطوة القادمة لكل طالب.","Follow class responses and choose each learner’s next step.","Перегляньте відповіді класу та оберіть наступний крок для кожного учня."],["عرض","Show","Показати"],["متابعة الطلاب","Learner follow-up","Супровід учнів"],["التفاصيل","Details","Деталі"],["جميع الطلاب","All learners","Усі учні"],["بقية التسليمات","Other submissions","Інші відповіді"],["اختر الحصّة","Select class","Обрати урок"],["صفّ تجريبي · خمس حالات تعليمية","Demo class · five learning cases","Демонстраційний клас · п’ять прикладів"],["افتح صفّ العرض","Explore the demo class","Відкрити демонстраційний клас"],["راجع حالة لينا","Review Lina’s case","Переглянути приклад Ліни"],["نتائج الأنشطة عبر الحصص","Activity results across classes","Результати завдань за уроками"],["تفسير بانتظار التقييم","Reasoning awaiting review","Пояснення очікує перевірки"],["راجع تفسير سؤال الخروج","Review exit-ticket reasoning","Перевірте пояснення до підсумкового завдання"],["تعثّر في متابعة اليومين","Needs help on the two-day check","Потребує допомоги після двох днів"],["أعد شرح الفرق بين الوقت والمدّة","Revisit time of day and duration","Ще раз поясніть різницю між моментом часу та тривалістю"],["خلط ساعة الفتح بالمدّة","Confused reopening time with duration","Сплутав час відкриття з тривалістю"],["تعثّر في خطّ الزمن","Needs help with the timeline","Потребує допомоги зі шкалою часу"],["راجع خطّ الزمن مع المجموعة","Review the timeline with the group","Розберіть шкалу часу з групою"],["اختيار المبنى يحتاج مراجعة","Building choice needs review","Вибір будівлі потребує перевірки"],["قارن القدرة وزمن التشغيل","Compare power and operating hours","Порівняйте потужність і тривалість роботи"],["ناقش سبب الاختيار","Discuss the reason for the choice","Обговоріть причину вибору"],["وصلت الإجابة الأولى","Initial answer received","Отримано першу відповідь"],["انضمّ ولم يسلّم بعد","Joined, no answer yet","Приєднався, відповідь ще не надійшла"],["رمز الحصّة","Class code","Код уроку"],["ما عندك حصص محفوظة بعد.","You have no saved classes yet.","Збережених уроків ще немає."],["اختر درسًا واعرض رمز الحصّة لطلابك.","Choose a lesson and share the class code.","Оберіть урок і поділіться кодом із учнями."],["فتح سجلّ الحصّة","Open class record","Відкрити журнал уроку"],["راجع المحاولة","Review attempt","Переглянути спробу"],["سيظهر هنا الطالب بعد انضمامه إلى الحصّة.","Learners appear here after joining.","Учні зʼявляться тут після приєднання."],["لا توجد حالات ضمن هذا الاختيار.","No learners match this filter.","За цим фільтром учнів немає."],["جارٍ تحميل سجلّ الحصّة…","Loading class record…","Завантаження журналу уроку…"],["تعثّر في المسألة المستقلّة","Needs help on the independent problem","Потребує допомоги із самостійним завданням"],["بانتظار سؤال الخروج من الطالب","Awaiting exit-ticket response","Очікуємо підсумкову відповідь учня"],["راجع إجابات سؤال الخروج.","Review exit-ticket answers.","Перегляньте підсумкові відповіді."],["افتح سجلّ الحصّة لتحضير النقاش وسؤال الخروج.","Open the class record to prepare a discussion and exit ticket.","Відкрийте журнал для підготовки обговорення та підсумкового завдання."],["شارك الرمز مع طلابك لبدء النشاط.","Share the code to start the activity.","Поділіться кодом для початку завдання."],["تعذّر جلب تحديث الحصّة.","Could not refresh the class.","Не вдалося оновити урок."],["أعد المحاولة لقراءة آخر التسليمات.","Retry to load the latest submissions.","Повторіть спробу, щоб завантажити останні відповіді."]]);

@@ -53,7 +53,7 @@ async function teacherRooms(){
   make(h,'h3','الحصص المحفوظة');const rooms=await roomApi('list');if(!rooms.length)make(h,'p','ابدأ حصّتك الأولى ليظهر رمز الطلاب هنا.');
   for(const r of rooms)roomButton(h,subjectLessons[r.lesson].title+' · '+r.code+' · '+new Date(r.time).toLocaleDateString(),()=>reviewRoom(r.code));
 }
-async function reviewRoom(code){
+async function reviewRoom(code,focusStudent){
   const data=await roomApi('review',code),{room,students,ticket}=data,l=subjectLessons[room.lesson];show('سجلّ الحصّة');const h=el('section','');h.className='room-panel';roomHeading(h,room);
   const share=make(h,'details');share.open=!students.length;make(share,'summary','دعوة الطلاب · '+code);const link=make(share,'a',roomUrl(code));link.href=roomUrl(code);link.dir='ltr';
   const qr=qrcode(0,'M');qr.addData(link.href);qr.make();const img=make(share,'img');img.src=qr.createDataURL(4,8);img.alt='رمز QR لدخول الحصّة';
@@ -61,7 +61,8 @@ async function reviewRoom(code){
   if(!students.length)make(h,'p','اعرض الرمز على الصف. يظهر هنا كل طالب بعد انضمامه، وتبقى المحاولات محفوظة للمتابعة.');
   if(count.length)make(h,'p','اختار '+count.length+' إجابة تحتاج مراجعة · '+l.choices[count[0].initial.choice]);
   if(data.notice)make(h,'p','خطة المؤسسة · '+new Date(data.notice.approvedAt).toLocaleString()+(data.active?'':' · انتهى موعد المراجعة'));
-  for(const s of students){const card=make(h,'article');make(card,'h4',s.name).translate=false;const grid=make(card,'div');grid.className='room-comparison';
+  for(const s of students){const card=make(h,'article');const name=make(card,'h4',s.name);name.translate=false;
+    if(s.id===focusStudent){card.classList.add('selected-learner');name.tabIndex=-1;requestAnimationFrame(()=>{if(name.isConnected){name.focus({preventScroll:true});card.scrollIntoView({block:'center'})}})}const grid=make(card,'div');grid.className='room-comparison';
     const a=make(grid,'section'),b=make(grid,'section');make(a,'strong','قبل الشرح');make(a,'p',s.initial?l.choices[s.initial.choice]:'بانتظار الإجابة');if(s.initial)make(a,'blockquote',s.initial.reason).translate=false;
     make(b,'strong','سؤال الخروج');make(b,'p',s.exit?.reason||'بانتظار التسليم').translate=!s.exit;
     if(s.exit){make(b,'p',s.assessment==='understood'?'فسّر الفكرة باستقلالية':s.assessment==='again'?'يحتاج مثالًا آخر':'بانتظار مراجعة التفسير');for(const [key,title] of [['understood','فهم الفكرة'],['again','يحتاج مثالًا آخر']])roomButton(b,title,async()=>{await roomApi('assess',code,{id:s.id,result:key});await reviewRoom(code)})}

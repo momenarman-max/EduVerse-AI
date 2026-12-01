@@ -105,3 +105,44 @@ body dialog[open]{animation:none}
 .lab-reports,.lab-choices{display:flex;gap:8px;flex-wrap:wrap}.lab-reports p,.lab-energy{border-radius:8px;padding:8px;background:#eaf5e3;color:#264719;font-weight:650}
 .lesson-lab table{font-size:.9em;width:100%;overflow-wrap:anywhere}.discussion-screen blockquote{font-size:1.24em;line-height:1.75}
 .lab-axis{display:block;position:relative;height:33px;padding:0;margin-inline:8px}.lab-axis span{position:absolute;bottom:0;transform:translateX(-50%);white-space:nowrap}.lab-axis i{display:block;position:absolute;bottom:-3px;height:5px;border-radius:4px;background:#4f982b;pointer-events:none}
+
+/* The teaching desk uses the classroom green and the ruling of a class register. */
+body dialog:has(.teacher-banner){width:min(1060px,96vw);max-height:93dvh;padding:clamp(12px,2.5vw,30px);border-color:#cbd6c8}
+.teacher-banner{display:flex;align-items:center;justify-content:space-between;gap:20px;clear:both;padding:clamp(18px,3vw,34px);border-radius:18px;color:#fff;background-color:#214937;background-image:linear-gradient(90deg,#ffffff0b 1px,transparent 1px),linear-gradient(#ffffff0b 1px,transparent 1px);background-size:22px 22px}
+body #panel .teacher-banner h2{margin:0;color:white;font-size:clamp(29px,4vw,45px);line-height:1.2;letter-spacing:normal}
+body #panel .teacher-banner p{margin:8px 0 16px;color:#deeddc}
+.teacher-banner img{width:clamp(64px,10vw,112px);height:auto;transform:rotate(-6deg);filter:drop-shadow(0 5px 0 #12321f)}
+.teacher-commands{display:flex;flex-wrap:wrap;gap:8px}
+body #panel .teacher-commands button,body #panel .pulse-priority button{margin:0;min-height:42px;padding:7px 16px;border:1px solid #c3eb80;border-radius:9px;background:#c7ef8a;color:#183820;font-weight:750}
+body #panel .teacher-commands button+button{color:#fff;background:#29553f;border-color:#85a48c}
+body .class-desk:has(.teacher-pulse){display:block}
+body .class-desk:has(.teacher-pulse) .teacher-sections{display:flex;flex-direction:row;flex-wrap:wrap;gap:4px;margin:12px 0 18px;padding:5px;border:1px solid #d5dfd2;border-radius:12px;background:#f3f6f0}
+body #panel .class-desk:has(.teacher-pulse) .teacher-sections button{flex:1 1 auto;min-height:40px;text-align:center;border:0;border-radius:8px;background:transparent;font-size:.94rem}
+body #panel .class-desk:has(.teacher-pulse) .teacher-sections button[aria-pressed=true]{background:#254936;color:white}
+.class-desk:has(.teacher-pulse) .class-content{padding:0;border:0}
+.teacher-pulse{display:grid;gap:14px;margin-block-end:24px}
+.pulse-heading,.pulse-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+body #panel .teacher-pulse :is(h3,h4,p){margin:0}
+body #panel .pulse-heading h3{font-size:1.65rem;color:#253c30}
+body #panel .teacher-pulse label{display:flex;gap:8px;align-items:center;margin:0;font-size:.88rem;color:#46594b}
+body #panel .teacher-pulse select{width:auto;max-width:100%;margin:0;padding:5px 10px;min-height:38px}
+.pulse-source{font-size:.87rem;color:#49634f}
+.pulse-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid #d5dfd2;background:#f6f8f2}
+.pulse-stats>div{padding:12px clamp(8px,2vw,24px);display:grid;gap:2px;border-inline-end:1px solid #d5dfd2}
+.pulse-stats>div:last-child{border:0}.pulse-stats span{font-size:.92rem;color:#415646}.pulse-stats strong{font-size:clamp(26px,3.4vw,40px);line-height:1.15;color:#244832;font-variant-numeric:tabular-nums}
+.pulse-priority{display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:center;padding:14px 18px;border-inline-start:4px solid #80af41;background:#eff7e6;border-radius:8px}
+body #panel .pulse-priority h4{font-size:.86rem;color:#486037}.pulse-priority p{grid-column:1;font-weight:650}.pulse-priority button{grid-column:2;grid-row:1/3}
+body #panel .pulse-priority button{background:white;border-color:#a4c095}
+.pulse-roster{border-block-start:1px solid #d5dfd2}.pulse-row{display:grid;grid-template-columns:minmax(85px,1fr) minmax(90px,1.1fr) auto;align-items:center;gap:12px;padding:9px 2px;border-bottom:1px solid #e2e9df}
+.pulse-row strong,.pulse-row small{display:block;overflow-wrap:anywhere}.pulse-row small{color:#54635a}.pulse-row>span{font-size:.88rem;color:#335741}.pulse-row[data-state=review]>span{color:#88460c}.pulse-row[data-state=waiting]>span{color:#4c5872}
+body #panel .pulse-row button{background:white;color:#245237;border:1px solid #bacab9;border-radius:8px;font-size:.88rem;padding:4px 12px;margin:0;min-height:35px}
+.overall-results{margin:16px 0;padding:12px;border:1px solid #d5dfd2;border-radius:10px}.overall-results>summary{font-weight:700;cursor:pointer}
+body #panel .selected-learner{border-color:#71a644;background:#f5faef}
+@media(max-width:600px){
+ .teacher-banner{padding:16px;gap:10px}.teacher-banner img{width:48px}
+ body .class-desk:has(.teacher-pulse) .teacher-sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ body #panel .class-desk:has(.teacher-pulse) .teacher-sections button{font-size:.82rem;padding:5px 3px}
+ .pulse-priority{display:block;padding:12px}.pulse-priority p{margin-block:5px!important}
+ .pulse-row{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}.pulse-row>span{grid-column:1}.pulse-row>button{grid-column:2;grid-row:1/3}
+ .pulse-heading label{flex-wrap:wrap;max-width:100%}.pulse-stats span{font-size:.8rem}
+}

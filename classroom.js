@@ -126,12 +126,21 @@ function classroom(){
   while(toolsStart.nextElementSibling!==status)tools.append(toolsStart.nextElementSibling);
   status.after(nav);summary.append(overview);individual.append(filters,detail);
   const library=el('div','');teacherSubjectLibrary(library);
-  const intro=document.createElement('p');intro.textContent='حضّر الحصّة حسب المادة، أو افتح سجلّ الطالب لمراجعة إجابته المستقلة.';status.before(intro);
+  const banner=document.createElement('section');banner.className='teacher-banner';status.before(banner);
+  const copy=make(banner,'div');copy.append(document.getElementById('dialog-title'));
+  make(copy,'p','تابع إجابات حصّتك واختر الخطوة القادمة لكل طالب.');
+  const commands=make(copy,'div');commands.className='teacher-commands';
+  const startRoom=roomButton(commands,'ابدأ حصّة',teacherRooms);startRoom.disabled=true;
+  const browse=make(commands,'button','تصفّح الدروس');browse.onclick=()=>choose(library);
+  const illustration=make(banner,'img');illustration.src='/city-lab-icon.png';illustration.alt='';
+  tools.prepend(demoAccess);
+  let pulse,authorized=false;
   const groups=[[summary,'ملخّص الصف'],[library,'دروس المواد'],[individual,'سجلّ الطالب'],[later,'المتابعة والتعويض'],[tools,'أدوات المعلّم']];
   for(const [node] of groups)node.dataset.entrance='slide';
   const choose=target=>{
-    intro.hidden=target!==summary;status.hidden=target===library||target===tools;
+    status.hidden=target===library||target===tools;
     groups.forEach(([node],i)=>{node.hidden=node!==target;nav.children[i].setAttribute('aria-pressed',String(node===target))});
+    if(target===summary&&authorized)pulse?.refresh();
   };
   for(const [node,label] of groups)make(nav,'button',label).onclick=()=>choose(node);
   const desk=document.createElement('div');desk.className='class-desk';nav.before(desk);
@@ -139,10 +148,12 @@ function classroom(){
   for(const [node] of groups)work.append(node);
   status.className='class-sync';
   choose(new URLSearchParams(location.search).get('tab')==='lessons'?library:summary);
-  roomButton(summary,'حصصي · ابدأ حصّة أو راجعها',teacherRooms);roomButton(tools,'حصصي · ابدأ حصّة أو راجعها',teacherRooms);worksheet(tools);powerEntry(tools,'teacher');
+  const dashboard=make(summary,'div');summary.prepend(dashboard);pulse=mountTeacherDesk(dashboard,teacherRooms);
+  const overall=make(summary,'details');overall.className='overall-results';make(overall,'summary','نتائج الأنشطة عبر الحصص');overall.append(overview);
+  roomButton(tools,'حصصي · ابدأ حصّة أو راجعها',teacherRooms);worksheet(tools);powerEntry(tools,'teacher');
   const practice=teacherPractice(overview,filters);
   const upcoming=document.createElement('section');
-  upcoming.className='next-lesson';upcoming.hidden=true;overview.before(upcoming);
+  upcoming.className='next-lesson';upcoming.hidden=true;overall.before(upcoming);
   const lessonPlan=nextLessonCard(upcoming,(id,error,rows)=>practice.preview(id,error,rows));
   // Error-specific drills open from the class overview. Keep their responses beside it.
   while(individual.firstElementChild!==filters){
@@ -224,10 +235,12 @@ function classroom(){
       const response=await fetch('/api/class');if(!active())return;
       if(response.status===401||response.status===403){
         lessonPlan.clear();overview.replaceChildren();retention.replaceChildren();sampleRecord.hidden=false;practice.clear();filters.hidden=true;detail.replaceChildren();
-        status.textContent='نتائج الصف متاحة لحساب مالك الموقع.';
+        authorized=false;pulse.example();startRoom.disabled=false;startRoom.textContent='افتح صفّ العرض';startRoom.onclick=()=>demoClass('cases');
+        overall.hidden=true;status.textContent='نتائج الصف متاحة لحساب مالك الموقع.';
         if(response.status===401){const a=make(status,'a','دخول المعلّم');a.href='/signin-with-chatgpt?return_to=%2F%3Fview%3Dclass';a.target='_top'}return;
       }
       if(!response.ok)throw Error();
+      authorized=true;startRoom.disabled=false;void pulse.refresh();
       const list=await response.json(),next=new Map();
       for(const entry of list){
         if(!active())return;
@@ -260,5 +273,5 @@ document.querySelector('#teacher').onclick=()=>classroom();
 if(learner)installPracticeInbox();
 const resumeId=sessionStorage.getItem('citylab-resume');
 sessionStorage.removeItem('citylab-resume');
-if(new URLSearchParams(location.search).get('view')==='class')classroom();
+if(new URLSearchParams(location.search).get('view')==='class')document.addEventListener('DOMContentLoaded',classroom,{once:true});
 else if(learner&&resumeId){if(cases[resumeId])startCase(resumeId);else run()}
