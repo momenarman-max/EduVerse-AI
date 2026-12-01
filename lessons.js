@@ -80,13 +80,16 @@ function explorePhoto(id,names,columns,rows,log,stage){
   const scene=make(figure,'div');scene.className='scene-reader-image';
 
   const controls=make(scene,'div');controls.className='scene-reader-controls';
-  const details=make(figure,'div');details.className='scene-readings';details.setAttribute('aria-live','polite');
+  const details=make(figure,'div');details.className='scene-readings';details.dataset.entrance='rise';details.setAttribute('aria-live','polite');
   const buttons=names.map((name,index)=>{
     const button=make(controls,'button');button.type='button';button.setAttribute('aria-pressed','false');
     button.insertAdjacentHTML('afterbegin',sceneArt(id,index));make(button,'span',name);
     button.onclick=()=>{
       photoVisit(log,stage,name);
       buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+      if(details.dataset.motionCue!==String(index))details.dataset.motionCue=String(index);
+      const table=figure.nextElementSibling;
+      if(table?.tagName==='TABLE')Array.from(table.tBodies[0].rows).forEach((row,i)=>row.toggleAttribute('data-reading-focus',i===index));
       details.replaceChildren();make(details,'strong',name);
       const list=make(details,'dl');
       columns.forEach((column,i)=>{
@@ -102,7 +105,7 @@ function lessonCard(entry){
   const {id,group}=entry;
   const {title,domain,skill}=cases[id] || entry;
   const card=make(document.querySelector('#lesson-list'),'article');
-  card.dataset.group=group;
+  card.dataset.entrance='fade';card.dataset.group=group;
   card.dataset.lesson=id;
 
   make(card,'small',subjectNames[subjectLessons[id].sub]+' · '+domain);make(card,'h3',title);make(card,'p',skill);
@@ -225,7 +228,7 @@ function startCase(id){
   if(classLesson?.id===id){el('p',classLesson.goal).translate=false;if(classLesson.excerpt)el('blockquote',classLesson.excerpt).translate=false}
   el('p',c.source+' بيانات تجريبية.');explorePhoto(id,c.names,c.columns.slice(1),r.data,log,following?'transfer':retry?'guided':'first');roundTable(c,r);el('p',classLesson?.id===id&&!following?classLesson.prompt:c.prompt);
   if(!log.first&&!log.prediction){predictionStep(c,log,id);return}
-  if(retry){el('h3','تلميح المرشد');el('blockquote',log.hint)}
+  if(retry){el('h3','تلميح المرشد');el('blockquote',log.hint).dataset.act='highlight'}
   const form=el('form','');
   const inputs=c.names.map((name,i)=>{
     const label=make(form,'label',name+' · '+c.unit);

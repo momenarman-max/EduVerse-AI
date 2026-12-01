@@ -28,11 +28,10 @@
   spin.onclick=()=>{orbitWanted=!orbitWanted;spinState();update()};spinState();
   reduced.addEventListener('change',()=>{if(reduced.matches)stopSpin();update()});
   const onscreen=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;previous=0;update()});onscreen.observe(canvas);
-  for(const pin of pins){pin.addEventListener('pointerenter',()=>{if(orbitWanted){stopSpin();update()}});pin.addEventListener('focus',()=>{if(orbitWanted){stopSpin();update()}})}
   canvas.style.touchAction='pan-y';
   canvas.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,a:camera.angle,p:camera.pitch,moved:false};suppressClick=false;canvas.setPointerCapture(e.pointerId)};
-  canvas.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<6)return;drag.moved=true;stopSpin();target.angle=drag.a+dx*.009;target.pitch=Math.max(.27,Math.min(.97,drag.p+dy*.005));update()};
-  canvas.onpointerup=canvas.onpointercancel=()=>{suppressClick=!!drag?.moved;drag=null};
+  canvas.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<6)return;drag.moved=true;target.angle=drag.a+dx*.009;target.pitch=Math.max(.27,Math.min(.97,drag.p+dy*.005));update()};
+  canvas.onpointerup=canvas.onpointercancel=()=>{suppressClick=!!drag?.moved;drag=null;update()};
   document.addEventListener('visibilitychange',()=>{previous=0;update()});
   function box(x,y,w,h,height,roof,wall,base=0){
     const corners=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
@@ -118,7 +117,7 @@
   }
   function move(now){
     const blend=reduced.matches?1:1-Math.exp(-Math.min(50,now-(previous||now-16))/70);
-    const orbit=orbitWanted&&visible&&!document.hidden&&!journey&&!drag&&!document.querySelector('dialog')?.open;
+    const orbit=orbitWanted&&visible&&!document.hidden&&!drag?.moved;
     if(orbit)target.angle+=Math.min(50,now-(previous||now))*.00010;
     previous=now;let remaining=0;
     for(const k of Object.keys(home)){camera[k]+=(target[k]-camera[k])*blend;remaining+=Math.abs(target[k]-camera[k])}
@@ -134,7 +133,7 @@
     info.textContent=cityLanguage.sourceText(card.querySelector('h3'))+' · '+cityLanguage.sourceText(card.querySelector('strong'))+' منتظرًا يوميًا · '+cityLanguage.sourceText(card.querySelector('footer b'));
   }
   function select(site){
-    if(site)stopSpin();selected=site;const [x,y]=sites[site]||[0,0];target={...target,x:x*.45,y:y*.45,zoom:site?1.18:1};
+    selected=site;const [x,y]=sites[site]||[0,0];target={...target,x:x*.45,y:y*.45,zoom:site?1.18:1};
     pins.forEach(p=>p.setAttribute('aria-pressed',String(p.dataset.site===site)));describe();update();
   }
   function domainChanged(){
@@ -170,9 +169,9 @@
     if(id==='school'){ensureFlow();editReadings(state.flow);return}
     editCase(id);
   });
-  document.querySelector('#turn-right').onclick=()=>{stopSpin();target.angle+=Math.PI/6;update()};
-  document.querySelector('#turn-left').onclick=()=>{stopSpin();target.angle-=Math.PI/6;update()};
-  document.querySelector('#map-reset').onclick=()=>{target={...home};chooser.value='';domainChanged()};
+  document.querySelector('#turn-right').onclick=()=>{target.angle+=Math.PI/6;update()};
+  document.querySelector('#turn-left').onclick=()=>{target.angle-=Math.PI/6;update()};
+  document.querySelector('#map-reset').onclick=()=>{target={...home,angle:home.angle+2*Math.PI*Math.round((camera.angle-home.angle)/(2*Math.PI))};chooser.value='';domainChanged()};
   function completeJourney(){
     journey.done=true;
     campus.classList.add('received');
@@ -200,7 +199,7 @@
   function beginJourney(delivery){
     const label=cityLanguage.sourceText(pins.find(p=>p.dataset.site===delivery.id));
     journey={delivery,id:delivery.id,label,start:performance.now(),done:false};
-    campus.classList.remove('received');target={...home};selected='';
+    campus.classList.remove('received');target={...home,angle:target.angle};selected='';
     chooser.value=delivery.id;
     document.querySelector('#open-district').disabled=false;
     pins.forEach(p=>p.setAttribute('aria-pressed',String(p.dataset.site===delivery.id)));

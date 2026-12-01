@@ -92,6 +92,7 @@ function demoClass(section='cases',initial=''){
   const panes=[['cases','جميع الحالات'],['activities','أمثلة الأنشطة التسعة'],['city','رحلة بيانات المدينة'],['guide','أدوات المعلّم']];
   const content=make(body,'section');let index=Math.max(0,presentationCases.findIndex(s=>s[1]===initial));
   function draw(){
+    content.dataset.entrance='slide';content.dataset.motionCue=String(Number(content.dataset.motionCue||0)+1);
     content.replaceChildren();
     for(const btn of tabs.children)btn.setAttribute('aria-pressed',String(btn.dataset.section===section));
     if(section==='cases'){

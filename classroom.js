@@ -128,6 +128,7 @@ function classroom(){
   const library=el('div','');teacherSubjectLibrary(library);
   const intro=document.createElement('p');intro.textContent='حضّر الحصّة حسب المادة، أو افتح سجلّ الطالب لمراجعة إجابته المستقلة.';status.before(intro);
   const groups=[[summary,'ملخّص الصف'],[library,'دروس المواد'],[individual,'سجلّ الطالب'],[later,'المتابعة والتعويض'],[tools,'أدوات المعلّم']];
+  for(const [node] of groups)node.dataset.entrance='slide';
   const choose=target=>{
     intro.hidden=target!==summary;status.hidden=target===library||target===tools;
     groups.forEach(([node],i)=>{node.hidden=node!==target;nav.children[i].setAttribute('aria-pressed',String(node===target))});

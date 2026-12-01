@@ -1,5 +1,6 @@
 function energyFollowPanel(student,key,invite=null){
   const host=document.createElement('section');document.querySelector('main').append(host);
+  host.dataset.entrance='fade';
   let signature='',busy=false;
   const focus={choice:'اخترت القاعة ذات القدرة الأعلى. قارن ساعات التشغيل أيضًا، ثم احسب استهلاك كل قاعة.',unit:'راجع الفرق بين وحدة القدرة ووحدة الطاقة المستهلكة خلال الزمن.',values:'احسب طاقة كل قاعة بضرب قدرتها في عدد ساعات التشغيل.'};
   function add(parent,tag,text){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
@@ -12,7 +13,7 @@ function energyFollowPanel(student,key,invite=null){
     try{
       const res=await fetch(endpoint+'status',{headers});if(!res.ok)return;
       const {follow:f}=await res.json(),sig=JSON.stringify(f);
-      if(sig===signature)return;signature=sig;host.replaceChildren();if(!f)return;
+      if(sig===signature)return;signature=sig;host.dataset.motionCue=String(Number(host.dataset.motionCue||0)+1);host.replaceChildren();if(!f)return;
       const retention=Boolean(f.delay?.open);
       if(f.delay){
         for(const elem of document.querySelector('main').children)if(elem!==host&&elem.tagName!=='A')elem.hidden=true;

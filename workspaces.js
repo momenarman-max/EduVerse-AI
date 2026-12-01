@@ -26,6 +26,7 @@ registerCityTranslations([
    });
    if(move&&(!hash.includes('=')||!hash)){
      const target=hash==='lessons'?get('lessons'):get('home');
+     if(!city){const subject=hash==='lessons'?target:get('student-space');subject.dataset.entrance='rise';subject.dataset.motionCue=hash||'home'}
      target.scrollIntoView({block:'start',behavior:'instant'});
    }
  }

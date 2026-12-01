@@ -384,12 +384,12 @@ function fillSubjectLesson(host,id,teacher){
   make(model,'h4','مثال محلول');make(model,'p',lesson.model);
   const check=make(host,'fieldset');make(check,'legend','جرّب قبل النشاط');make(check,'p',lesson.q);
   const options=make(check,'div');options.className='concept-choices';
-  const feedback=make(check,'p');feedback.setAttribute('role','status');
+  const feedback=make(check,'p');feedback.setAttribute('role','status');feedback.dataset.entrance='rise';
   for(const [i,c] of lesson.choices.entries()){
     const button=make(options,'button',c);button.type='button';
     button.onclick=()=>{
       for(const other of options.children)other.setAttribute('aria-pressed',String(other===button));
-      feedback.replaceChildren();make(feedback,'strong',i===lesson.right?'اختيار صحيح':'راجع المثال وجرّب مجددًا');
+      feedback.dataset.motionCue=String(i);feedback.dataset.act='highlight';feedback.replaceChildren();make(feedback,'strong',i===lesson.right?'اختيار صحيح':'راجع المثال وجرّب مجددًا');
       if(i===lesson.right)make(feedback,'span',' '+lesson.why);
     };
   }
@@ -410,9 +410,9 @@ function teacherSubjectLibrary(host){
   const content=make(host,'section');content.className='subject-lesson';
   function showSubject(key){
     for(const btn of tabs.children)btn.setAttribute('aria-pressed',String(btn.dataset.key===key));
-    content.replaceChildren();const entries=Object.entries(subjectLessons).filter(([,l])=>l.sub===key);
+    content.dataset.entrance='slide';content.dataset.motionCue=key;content.replaceChildren();const entries=Object.entries(subjectLessons).filter(([,l])=>l.sub===key);
     const select=pickField(content,'اختر الدرس',entries.map(([id,l])=>[id,l.title]));
-    const lesson=make(content,'div');const draw=()=>{lesson.replaceChildren();fillSubjectLesson(lesson,select.value,true)};
+    const lesson=make(content,'div');const draw=()=>{lesson.dataset.entrance='fade';lesson.dataset.motionCue=select.value;lesson.replaceChildren();fillSubjectLesson(lesson,select.value,true)};
     select.onchange=draw;draw();
   }
   for(const [key,name] of Object.entries(subjectNames)){const btn=make(tabs,'button',name);btn.dataset.key=key;btn.onclick=()=>showSubject(key)}

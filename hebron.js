@@ -127,7 +127,9 @@
   function stage(i){const a=el(out,'article');el(a,'h3',agents[i]);return a}
   let owner=false;
   function draw(){
-    const input=values(),d=hebronDecision(input);out.replaceChildren();
+    const input=values(),d=hebronDecision(input);
+    out.dataset.entrance='fade';const decisionCue=[d.mode,d.level,d.reason,d.hour].join('/');if(out.dataset.motionCue!==decisionCue)out.dataset.motionCue=decisionCue;
+    out.replaceChildren();
     arrival.parentElement.hidden=!input.alerts.includes('transport');room.parentElement.hidden=!input.alerts.some(k=>['water','energy','waste'].includes(k));
     connected.parentElement.hidden=!input.alerts.length;
     const risk=stage(0);el(risk,'strong',levels[d.level]);if(!input.alerts.length)el(risk,'p',txt.reset);

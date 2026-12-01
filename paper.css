@@ -85,3 +85,14 @@ body .offline-task :is(button,select,input){min-height:44px}.offline-task textar
 .window-help{margin-block:16px 4px;padding-block:10px;border-top:1px solid var(--ui-edge)}.window-help summary{cursor:pointer;color:var(--ui-link);font-weight:700}
 .plan-conditions{display:grid;gap:12px;margin-block:16px}.plan-conditions label{display:flex;align-items:center;gap:10px}.plan-conditions label:has(select){display:grid;max-width:36rem}#hebron-notice article+article{margin-top:16px}#hebron-notice article{padding:12px;border:2px solid var(--ui-edge);border-radius:12px;background:white}
 .room-panel,.curriculum-card>div{display:grid;gap:14px}.room-panel :is(form,article,details),.curriculum-card{border:2px solid var(--ui-edge);padding:16px;border-radius:var(--ui-radius);background:white}.room-panel :is(form>div,label),.curriculum-card label{display:grid;gap:6px;margin-bottom:10px}.room-panel details img{display:block;max-width:100%;margin:12px auto}.room-panel details a{display:block;overflow-wrap:anywhere}.room-panel :is(h3,h4,p,blockquote){margin-block:5px}.room-comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}.room-comparison section{padding:10px;border-inline-start:3px solid var(--ui-go);background:#f7fbf4}.room-panel button{white-space:normal}.room-panel blockquote{overflow-wrap:anywhere}.curriculum-card{margin:12px 0}.curriculum-card summary{cursor:pointer;font-weight:700}.camera-controls{max-width:96%;flex-wrap:wrap}.map canvas{cursor:grab}.map canvas:active{cursor:grabbing}
+
+/* Keep the active evidence legible while the learner compares the other rows. */
+body dialog[open]{animation:none}
+[data-reading-focus] > :is(th,td){background:#ecf9e2;color:#284600}
+[data-reading-focus] > :first-child{box-shadow:inset -4px 0 #4e9d17}
+[dir=ltr] [data-reading-focus] > :first-child{box-shadow:inset 4px 0 #4e9d17}
+#panel [data-act=highlight]:not(:empty){border-inline-start:4px solid #4e9d17;padding:.65em .9em;border-radius:8px;background:#f1f9eb;color:#274600}
+@media(prefers-reduced-motion:no-preference){
+  .scene-reader-controls button,.teacher-sections button,.learning-stages li,.report-stages button,[data-reading-focus] > td{transition:background-color 160ms ease-out,border-color 160ms ease-out}
+}
+#panel[data-entrance=scale],.experiment-viewer[data-entrance=scale]{transform-origin:center top}

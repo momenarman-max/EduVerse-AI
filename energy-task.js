@@ -13,6 +13,7 @@
   function paint(){
     net();const item=JSON.parse(localStorage.getItem(key)||'null');
     if(!item)return;
+    if(status.dataset.motionCue!==item.status)status.dataset.motionCue=item.status;
     const a=item.answer;for(const k of ['name','science','arts','choice','unit','reason'])fields[k].value=a[k];
     form.querySelector('fieldset').disabled=true;
     status.textContent=item.status==='sent'?'وصلت إجابتك إلى المعلّم.':'إجابتك محفوظة على هذا الجهاز. ستُرسل تلقائيًا عند عودة الاتصال وفتح المنصّة.';

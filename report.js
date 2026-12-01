@@ -45,7 +45,7 @@ function addExperimentReportButton(onOpen){
 
 function openExperimentReport(initialActivity){
   const viewer=document.createElement('dialog');
-  viewer.className='experiment-viewer';
+  viewer.className='experiment-viewer';viewer.dataset.entrance='scale';
   viewer.setAttribute('aria-labelledby','experiment-title');
   document.body.append(viewer);
   const close=make(viewer,'button','العودة لشاشة المعلّم');
@@ -67,6 +67,7 @@ function openExperimentReport(initialActivity){
   stages.setAttribute('role','group');stages.setAttribute('aria-label','مرحلة التجربة');
   const figure=make(viewer,'figure');
   const caption=make(figure,'figcaption');caption.setAttribute('aria-live','polite');
+  figure.dataset.entrance='fade';
   const image=make(figure,'img');
   const buttons=experimentStages.map((stage,index)=>{
     const button=make(stages,'button',stage.label);
@@ -79,6 +80,7 @@ function openExperimentReport(initialActivity){
   const evidence=make(layout,'div');evidence.append(stages,figure);layout.append(preview);
   let selectedStage=0;
   function render(index){
+    const cue=picker.value+'-'+index;if(figure.dataset.motionCue!==cue)figure.dataset.motionCue=cue;
     selectedStage=index;
     const id=picker.value, stage=experimentStages[index];
     buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(index===i)));

@@ -45,7 +45,7 @@ function openAgentReplay(flow, presentation=null, start=0) {
     if(state.previousTrip)control(tabs,'مقارنة الرحلتين',()=>compareTrips(mode));
   }
   const progress=el('div','');progress.className='replay-progress';
-  const scene=el('section','');scene.className='replay-scene';scene.setAttribute('aria-live','polite');
+  const scene=el('section','');scene.className='replay-scene';scene.dataset.entrance='slide';scene.setAttribute('aria-live','polite');
   const raw=el('details','');raw.className='exchange';const summary=document.createElement('summary');summary.textContent='بيانات الرسالة · JSON';
   const code=document.createElement('pre');code.dir='ltr';raw.append(summary,code);
   const bar=el('div','');bar.className='replay-bar';
@@ -75,10 +75,7 @@ function openAgentReplay(flow, presentation=null, start=0) {
   function line(tag,text,parent=scene){const node=document.createElement(tag);node.textContent=text;parent.append(node);return node}
   let lastIndex=index;
   function render(){
-    if(index!==lastIndex && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-      scene.getAnimations().forEach(animation=>animation.cancel());
-      scene.animate([{opacity:.65,transform:'perspective(1000px) rotateY('+(index>lastIndex?-6:6)+'deg) translateZ(-24px)'},{opacity:1,transform:'none'}],{duration:310,easing:'ease-out'});
-    }
+    scene.dataset.motionDir=index<lastIndex?'-1':'1';
     lastIndex=index;
     const list=events(),event=list[index],p=event.payload;
     const team={municipal_services:'البلدية',transportation:'المواصلات'};
@@ -92,6 +89,7 @@ function openAgentReplay(flow, presentation=null, start=0) {
     else{from='وكيل التقييم';to='المعلّم';body=p.changed?'يقارن الوكيل الدليل والتعليل في النسختين.':'النصّان متطابقان.'}
     selectors.forEach((b,i)=>b.setAttribute('aria-pressed',String(mode===modes[i][0])));
     progress.replaceChildren();list.forEach((step,i)=>{const b=control(progress,num(i+1),()=>{index=i;render()});b.disabled=Boolean(presentation && i>index);b.title=step.title;b.setAttribute('aria-label',step.title);if(i===index)b.setAttribute('aria-current','step')});
+    const cue=mode+'-'+index;if(scene.dataset.motionCue!==cue)scene.dataset.motionCue=cue;
     scene.replaceChildren();line('small',mode==='example'?'محاكاة تعليمية · مسوّدة توضيحية':'السجلّ المحفوظ · بيانات مدينة تجريبية');
     line('h3',event.title);
     const route=line('div','');route.className='message-route';
