@@ -29,3 +29,30 @@ body [hidden]{display:none!important}:focus-visible{outline:3px solid #0076ab!im
 @media print{.story-footer{display:none}}
 body #student-actions .outline{color:#006b9c;background:white;border:2px solid #afafaf}body>header .language-picker{color:#777}body #lessons #student-actions{justify-content:flex-start;margin-block:16px 28px}body dialog:has(.teacher-sections){width:min(840px,96vw)}body dialog .teacher-sections{padding:8px;border:2px solid #ddd;border-radius:12px}body dialog .teacher-sections button{flex:1 1 auto}
 .subject-tabs,.concept-choices{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}.subject-tabs button,.concept-choices button{background:white;color:#4b4b4b;border:2px solid #ccc}.subject-tabs button[aria-pressed=true],.concept-choices button[aria-pressed=true]{background:#d7ffb8;border-color:#79b73e;color:#284a12}.subject-lesson{line-height:1.6}.subject-lesson h4{margin:16px 0 4px;font-size:18px}.subject-lesson .worked-example{border-inline-start:5px solid #58cc02;background:#f5fbed;padding:12px 16px;margin:16px 0;border-radius:12px}.worked-example h4{margin-top:0}.subject-lesson fieldset{margin:16px 0;border:2px solid #ddd;border-radius:12px;padding:16px;min-width:0}.subject-lesson .story-link{margin-top:16px}.subject-lesson button{white-space:normal}.subject-lesson [role=status]:empty{display:none}
+
+/* Each plane shares the original illustration's viewBox and its registration. */
+.reader-scene{position:relative;aspect-ratio:340/270;perspective:720px;perspective-origin:50% 55%;pointer-events:none}
+.reader-turn,.reader-layer{position:absolute;inset:0;width:100%;height:100%;display:block}
+.reader-turn{transform-style:preserve-3d;transform-origin:50% 80%}
+.reader-stars{transform:translateZ(-19px)}
+.reader-back{transform:translateZ(-7px)}
+.reader-face{transform:translateZ(7px)}
+.reader-book{transform:translateZ(16px);transform-origin:51% 69%}
+.reader-ground{transform-origin:50% 92%}
+@media(prefers-reduced-motion:no-preference){
+  .reader-turn{animation:reader-turn 5.6s ease-in-out infinite}
+  .reader-book{animation:reader-read 2.8s ease-in-out infinite}
+  .reader-ground{animation:reader-shadow 5.6s ease-in-out infinite}
+}
+@keyframes reader-turn{
+  0%,100%{transform:translateY(0) rotateY(-24deg) rotateX(3deg) rotateZ(-1.5deg)}
+  50%{transform:translateY(-2%) rotateY(24deg) rotateX(-4deg) rotateZ(1.5deg)}
+}
+@keyframes reader-read{
+  0%,100%{transform:translateZ(16px) rotateX(-3deg)}
+  50%{transform:translateZ(18px) rotateX(5deg)}
+}
+@keyframes reader-shadow{
+  0%,100%{transform:scaleX(1);opacity:.95}
+  50%{transform:scaleX(.86);opacity:.74}
+}
