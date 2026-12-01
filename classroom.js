@@ -138,7 +138,7 @@ function classroom(){
   for(const [node] of groups)work.append(node);
   status.className='class-sync';
   choose(new URLSearchParams(location.search).get('tab')==='lessons'?library:summary);
-  worksheet(tools);powerEntry(tools,'teacher');
+  roomButton(summary,'حصصي · ابدأ حصّة أو راجعها',teacherRooms);roomButton(tools,'حصصي · ابدأ حصّة أو راجعها',teacherRooms);worksheet(tools);powerEntry(tools,'teacher');
   const practice=teacherPractice(overview,filters);
   const upcoming=document.createElement('section');
   upcoming.className='next-lesson';upcoming.hidden=true;overview.before(upcoming);

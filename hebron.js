@@ -167,6 +167,7 @@
     if(lastNotice===signature)return;lastNotice=signature;
     notices.replaceChildren();notices.hidden=!published.length;
     for(const input of published){const card=el(notices,'article'),active=notice(card,input,txt.shared);
+      if(active&&learner){const code=localStorage.getItem('recent-room-'+learner.token);if(code){roomApi('mine',code).then(d=>{if(d.room.place===input.place&&card.isConnected)roomButton(card,'تأكيد الخطة في حصّتي',()=>studentRoom(code))}).catch(()=>{})}}
       if(active&&hebronDecision(input).mode==='offline'&&(!input.subject||input.subject==='energy')){
         const link=el(card,'a','افتح مهمّة الطاقة التعويضية');link.href='/energy-task.html';
         const note=el(card,'p','جارٍ تجهيز المهمّة للاستخدام دون اتصال…');

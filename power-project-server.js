@@ -9,7 +9,8 @@ async function powerProject(request,url,bucket,owner){
       if(!owner)return json({},403);
       let cursor;const answers=[];
       do{const page=await bucket.list({prefix,cursor});const rows=await Promise.all(page.objects.map(async o=>(await bucket.get(o.key))?.json()));answers.push(...rows.filter(Boolean));cursor=page.truncated?page.cursor:undefined}while(cursor);
-      return json({board,answers});
+      let page;const reflections=[];do{const batch=await bucket.list({prefix:root+board.id+'/reflections/',cursor:page});reflections.push(...await Promise.all(batch.objects.map(async o=>(await bucket.get(o.key)).json())));page=batch.truncated?batch.cursor:undefined}while(page);
+      return json({board,answers,reflections});
     }
     return json({board});
   }
@@ -27,8 +28,15 @@ async function powerProject(request,url,bucket,owner){
     await bucket.put(prefix+hash,JSON.stringify({name:d.name,reason:d.reason,values:d.values,daily:d.daily,saving:d.saving,correct}));
     return json({correct});
   }
+  const measurement=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=10000000;
+  if(action==='reflect'){
+    const token=request.headers.get('X-Learner-Key')||'';
+    if(!board.outcome||!/^[a-f0-9-]{36}$/.test(token)||!str(d.reason,500)||!str(d.name,60))return json({},400);
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),v=>v.toString(16).padStart(2,'0')).join('');
+    await bucket.put(root+board.id+'/reflections/'+hash,JSON.stringify({name:d.name.trim(),reason:d.reason.trim()}));return json({ok:true});
+  }
   if(action==='class'&&!owner)return json({},403);
-  if(action==='reply'||action==='readings'&&!owner){
+  if(action==='outcome'||action==='reply'||action==='readings'&&!owner){
     const token=request.headers.get('X-Team-Key')||'';
     const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)))).join(',');
     if(token.length!==36||await (await bucket.get('education/inbox/keys/energy'))?.text()!==hash)return json({},403);
@@ -39,7 +47,12 @@ async function powerProject(request,url,bucket,owner){
     next={id:crypto.randomUUID(),source:d.source,mode:d.mode,devices:d.devices.map(({name,kw,hours})=>({name,kw,hours})),time:Date.now()};
   }else if(action==='class'){
     if(board.note||!str(d.text,500)||!(await bucket.list({prefix,limit:1})).objects.length)return json({},409);
-    next={...board,note:d.text.trim()};
+    if(!measurement(d.prediction))return json({},400);
+    next={...board,note:d.text.trim(),prediction:d.prediction};
+  }else if(action==='outcome'){
+    if(!board.reply||board.outcome)return json({},409);
+    if(![d.before,d.after].every(measurement)||!['work','period'].every(k=>str(d[k],500)))return json({},400);
+    next={...board,outcome:{before:d.before,after:d.after,work:d.work.trim(),period:d.period.trim(),time:Date.now()}};
   }else if(action==='reply'){
     if(!board.note||board.reply||!str(d.text,500))return json({},409);next={...board,reply:d.text.trim()};
   }else return json({},400);

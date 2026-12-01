@@ -378,7 +378,7 @@ const subjectLessons={
 const subjectNames={math:'الرياضيات',science:'العلوم',arabic:'اللغة العربية'};
 function fillSubjectLesson(host,id,teacher){
   const lesson=subjectLessons[id];
-  make(host,'h3',lesson.title);
+  make(host,'h3',lesson.title);curriculumCard(host,id,teacher);
   make(host,'h4','الفكرة');make(host,'p',lesson.idea);
   const model=make(host,'section');model.className='worked-example';
   make(model,'h4','مثال محلول');make(model,'p',lesson.model);

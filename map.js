@@ -18,10 +18,22 @@
   let journey=null;
   const info = document.querySelector('#map-info');
   const sites = { campus:[-1.9,-1.35], school: [-.85,-.42], clinic: [1.55,1.1], water:[-3,2], waste:[2.75,-.85], energy:[2.4,-1.85], crisis:[.4,-.3], health:[1.55,1.1], municipality:[1.1,-1.8] };
-  const home = { angle:-0.65, x:0, y:0, zoom:1 };
+  const home = { angle:-0.65, pitch:.55, x:0, y:0, zoom:1 };
   let camera = {...home}, target = {...home}, selected = '', frame = 0, previous = 0;
   const shapes = [];
-  let hitSites=[];
+  let hitSites=[],drag=null,suppressClick=false,visible=false,orbitWanted=!reduced.matches;
+  const spin=document.querySelector('#map-spin');
+  function spinState(){spin.setAttribute('aria-pressed',String(orbitWanted));spin.textContent=orbitWanted?'إيقاف الدوران':'تشغيل الدوران'}
+  function stopSpin(){orbitWanted=false;spinState()}
+  spin.onclick=()=>{orbitWanted=!orbitWanted;spinState();update()};spinState();
+  reduced.addEventListener('change',()=>{if(reduced.matches)stopSpin();update()});
+  const onscreen=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;previous=0;update()});onscreen.observe(canvas);
+  for(const pin of pins){pin.addEventListener('pointerenter',()=>{if(orbitWanted){stopSpin();update()}});pin.addEventListener('focus',()=>{if(orbitWanted){stopSpin();update()}})}
+  canvas.style.touchAction='pan-y';
+  canvas.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,a:camera.angle,p:camera.pitch,moved:false};suppressClick=false;canvas.setPointerCapture(e.pointerId)};
+  canvas.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<6)return;drag.moved=true;stopSpin();target.angle=drag.a+dx*.009;target.pitch=Math.max(.27,Math.min(.97,drag.p+dy*.005));update()};
+  canvas.onpointerup=canvas.onpointercancel=()=>{suppressClick=!!drag?.moved;drag=null};
+  document.addEventListener('visibilitychange',()=>{previous=0;update()});
   function box(x,y,w,h,height,roof,wall,base=0){
     const corners=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
     shapes.push({corners,height,base,roof,wall});
@@ -62,7 +74,7 @@
     const scale=Math.min(w/8.8,h/5.3)*camera.zoom;
     function project(x,y,z){
       x-=camera.x;y-=camera.y;
-      return [w*.5+(x*c-y*s)*scale,h*.53+((x*s+y*c)*.52-z*.92)*scale];
+      return [w*.5+(x*c-y*s)*scale,h*.53+((x*s+y*c)*Math.sin(camera.pitch)-z*Math.cos(camera.pitch))*scale];
     }
     const faces=[];
     for(const block of shapes){
@@ -106,9 +118,11 @@
   }
   function move(now){
     const blend=reduced.matches?1:1-Math.exp(-Math.min(50,now-(previous||now-16))/70);
+    const orbit=orbitWanted&&visible&&!document.hidden&&!journey&&!drag&&!document.querySelector('dialog')?.open;
+    if(orbit)target.angle+=Math.min(50,now-(previous||now))*.00010;
     previous=now;let remaining=0;
     for(const k of Object.keys(home)){camera[k]+=(target[k]-camera[k])*blend;remaining+=Math.abs(target[k]-camera[k])}
-    paint();frame=remaining>.001 || (journey && !journey.done)?requestAnimationFrame(move):0;if(!frame)previous=0;
+    paint();frame=orbit || remaining>.001 || (journey && !journey.done)?requestAnimationFrame(move):0;if(!frame)previous=0;
   }
   function update(){if(!frame)frame=requestAnimationFrame(move)}
   function describe(){
@@ -120,7 +134,7 @@
     info.textContent=cityLanguage.sourceText(card.querySelector('h3'))+' · '+cityLanguage.sourceText(card.querySelector('strong'))+' منتظرًا يوميًا · '+cityLanguage.sourceText(card.querySelector('footer b'));
   }
   function select(site){
-    selected=site;const [x,y]=sites[site]||[0,0];target={...target,x:x*.45,y:y*.45,zoom:site?1.18:1};
+    if(site)stopSpin();selected=site;const [x,y]=sites[site]||[0,0];target={...target,x:x*.45,y:y*.45,zoom:site?1.18:1};
     pins.forEach(p=>p.setAttribute('aria-pressed',String(p.dataset.site===site)));describe();update();
   }
   function domainChanged(){
@@ -129,6 +143,7 @@
     document.querySelector('#open-district').disabled=!site;
   }
   canvas.onclick=e=>{
+    if(suppressClick){suppressClick=false;return}
     const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
     let nearest=null,distance=1;
     for(const site of hitSites){
@@ -155,8 +170,8 @@
     if(id==='school'){ensureFlow();editReadings(state.flow);return}
     editCase(id);
   });
-  document.querySelector('#turn-right').onclick=()=>{target.angle+=Math.PI/6;update()};
-  document.querySelector('#turn-left').onclick=()=>{target.angle-=Math.PI/6;update()};
+  document.querySelector('#turn-right').onclick=()=>{stopSpin();target.angle+=Math.PI/6;update()};
+  document.querySelector('#turn-left').onclick=()=>{stopSpin();target.angle-=Math.PI/6;update()};
   document.querySelector('#map-reset').onclick=()=>{target={...home};chooser.value='';domainChanged()};
   function completeJourney(){
     journey.done=true;
@@ -195,6 +210,7 @@
   journeyControl.onclick=()=>{if(journey.done)beginJourney(journey.delivery);else{completeJourney();paint()}};
   document.addEventListener('schooldelivery',e=>beginJourney(e.detail));
   new MutationObserver(describe).observe(document.querySelector('#city .cards'),{subtree:true,childList:true});
+  document.querySelector('dialog').addEventListener('close',update);
   new ResizeObserver(paint).observe(canvas);
   window.addEventListener('city-language-change',update);
 })();

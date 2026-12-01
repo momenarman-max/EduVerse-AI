@@ -8,7 +8,7 @@ async function openPowerProject(role){
   const status=make(host,'p','جارٍ التحميل…');status.setAttribute('role','status');
   try{
     const response=await fetch('/api/power-project'+(role==='teacher'?'?action=review':''),{cache:'no-store'});
-    if(!response.ok)throw Error();const {board,answers}=await response.json();if(!host.isConnected)return;
+    if(!response.ok)throw Error();const {board,answers,reflections=[]}=await response.json();if(!host.isConnected)return;
     status.remove();
     const top=make(host,'div');top.className='power-intro';
     make(top,'h3','أيّ جهاز نوفّر أكثر إذا خفّضنا تشغيله ساعة؟');
@@ -34,6 +34,16 @@ async function openPowerProject(role){
         }catch{note.textContent='تعذّر الاتصال. حاول مجددًا.'}finally{button.disabled=false}
       };
     }
+    if(board.prediction!=null)make(host,'p','توقّع الصف · '+board.prediction+' كيلوواط ساعة');
+    if(board.outcome){
+      const o=board.outcome,actual=Number((o.before-o.after).toFixed(4));make(host,'h4','نتيجة التنفيذ');make(host,'p',o.work+' · '+o.period).translate=false;
+      make(host,'p','قبل التنفيذ · '+o.before+' / بعد التنفيذ · '+o.after+' كيلوواط ساعة');make(host,'strong','التوفير المقاس · '+actual+' كيلوواط ساعة');
+      if(role==='student'&&learner){const f=make(host,'form'),reason=field(f,'قارن التوفير بالتوقّع. ما الذي قد يفسّر الفرق؟','textarea');submit(f,'تسليم تفسيري','reflect',()=>({headers:{'X-Learner-Key':learner.token},body:{reason:reason.value,name:learner.name}}),(d,n)=>n.textContent='وصل تفسيرك للمعلّم.')}
+      if(role==='teacher')for(const r of reflections)make(host,'blockquote',r.name+' · '+r.reason).translate=false;
+    }else if(role==='team'&&board.reply){
+      const f=make(host,'form');make(f,'h4','توثيق ما نُفّذ');const key=field(f,'مفتاح الفريق','password'),work=field(f,'ما الذي نُفّذ فعليًا؟','textarea'),period=field(f,'فترتا القياس وتساوي مدّتهما'),before=field(f,'استهلاك الفترة قبل التنفيذ (كيلوواط ساعة)','number'),after=field(f,'استهلاك الفترة بعد التنفيذ (كيلوواط ساعة)','number');
+      for(const n of [before,after]){n.min=0;n.step='any'}submit(f,'نشر نتيجة التنفيذ','outcome',()=>({headers:{'X-Team-Key':key.value.trim()},body:{work:work.value,period:period.value,before:before.valueAsNumber,after:after.valueAsNumber}}),()=>openPowerProject(role));
+    }
     if(role==='student'){
       if(!learner){make(host,'button','دخول الطالب').onclick=()=>{sessionStorage.setItem('power-login','1');askName()};return}
       const form=make(host,'form');make(form,'h4','حسابي وتوصيتي');
@@ -47,7 +57,7 @@ async function openPowerProject(role){
       for(const a of answers){const row=make(host,'details');make(row,'summary',a.name+' · '+cityLanguage.translated(a.correct?'الحساب صحيح':'راجع الحساب والاختيار')).translate=false;
         for(const [label,value] of [[names[0],a.values[0]],[names[1],a.values[1]],['الأكثر استهلاكًا',choices[a.daily]],['الأكثر توفيرًا',choices[a.saving]]])make(row,'p',label+' · '+value);
         make(row,'blockquote',a.reason).translate=false}
-      if(answers.length&&!board.note){const form=make(host,'form'),note=field(form,'توصية الصف التي سيقرأها فريق الطاقة','textarea');submit(form,'نشر توصية الصف','class',()=>({body:{text:note.value}}),()=>openPowerProject(role))}
+      if(answers.length&&!board.note){const form=make(host,'form'),note=field(form,'توصية الصف التي سيقرأها فريق الطاقة','textarea');const prediction=field(form,'التوفير المتوقّع للفترة (كيلوواط ساعة)','number');prediction.min=0;prediction.step='any';submit(form,'نشر توصية الصف','class',()=>({body:{text:note.value,prediction:prediction.valueAsNumber}}),()=>openPowerProject(role))}
     }else{
       if(board.note&&!board.reply){const form=make(host,'form');make(form,'h4','ردّ فريق الطاقة');const token=field(form,'مفتاح الفريق','password'),reply=field(form,'ما الإجراء المقترح ولماذا؟','textarea');submit(form,'نشر ردّ الفريق','reply',()=>({headers:{'X-Team-Key':token.value.trim()},body:{text:reply.value}}),()=>openPowerProject(role))}
       const box=make(host,'details');make(box,'summary','ابدأ تحدّيًا بقراءات جديدة');const form=make(box,'form');

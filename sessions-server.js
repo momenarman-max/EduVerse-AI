@@ -1,0 +1,64 @@
+const lessonKeys={water:0,energy:1,shelter:1,waste:1,crisis:0,health:0,waitmean:0,insulate:1,factopinion:0};
+async function lessonSessions(req,url,bucket,owner){
+  const action=url.searchParams.get('action'),root='teaching/v1/';
+  const textOk=(s,max)=>typeof s==='string'&&s.trim().length>0&&s.length<=max;
+  const read=async k=>(await bucket.get(root+k))?.json();
+  const write=(k,data,first=false)=>bucket.put(root+k,JSON.stringify(data),first?{onlyIf:{etagDoesNotMatch:'*'}}:undefined);
+  async function list(prefix){let cursor,rows=[];do{const page=await bucket.list({prefix:root+prefix,cursor});rows.push(...await Promise.all(page.objects.map(async o=>(await bucket.get(o.key))?.json())));cursor=page.truncated?page.cursor:undefined}while(cursor);return rows.filter(Boolean)}
+  if(['create','list','review','ticket','verify','assess'].includes(action)&&!owner)return json({},403);
+  let d={};if(req.method==='POST'){
+    if(req.headers.get('origin')!==url.origin)return json({},403);
+    const raw=await req.text();if(raw.length>4000)return json({},413);
+    try{d=JSON.parse(raw)}catch{return json({},400)}if(!d||typeof d!=='object')return json({},400);
+  }else if(req.method!=='GET')return json({},405);
+  const get=['cards','list','review','mine'].includes(action);
+  if(get!==(req.method==='GET'))return json({},405);
+  if(action==='cards')return json(await list('cards/'));
+  if(action==='verify'){
+    if(!Object.hasOwn(lessonKeys,d.lesson)||!['grade','unit','book','page'].every(k=>textOk(d[k],140)))return json({},400);
+    await write('cards/'+d.lesson,{lesson:d.lesson,grade:d.grade,unit:d.unit,book:d.book,page:d.page,date:Date.now()});return json({ok:true});
+  }
+  if(action==='list')return json((await list('rooms/')).sort((a,b)=>b.time-a.time));
+  if(action==='create'){
+    if(!Object.hasOwn(lessonKeys,d.lesson)||!hebronPlaces.includes(d.place))return json({},400);
+    for(let n=0;n<5;n++){const code=crypto.randomUUID().replaceAll('-','').slice(0,7).toUpperCase(),room={code,lesson:d.lesson,place:d.place,time:Date.now()};
+      if(await write('rooms/'+code,room,true))return json(room)}return json({},503);
+  }
+  const code=url.searchParams.get('code');if(!/^[A-F0-9]{7}$/.test(code||''))return json({},400);
+  const room=await read('rooms/'+code);if(!room)return json({},404);
+  const path='work/'+code+'/',ticket=await read(path+'ticket');
+  const notice=await (await bucket.get('education/hebron/notices/'+room.place))?.json();
+  const active=notice&&Date.now()<notice.approvedAt+notice.review*60000;
+  if(action==='ticket'){
+    if(!['mistake','q','solution'].every(k=>textOk(d[k],600)))return json({},400);
+    if(!(await list(path+'initial/')).length)return json({},409);
+    const ok=await write(path+'ticket',{mistake:d.mistake,q:d.q,solution:d.solution,time:Date.now()},true);return json({ok:!!ok},ok?200:409);
+  }
+  async function work(id){const [initial,exit,assessment,ack]=await Promise.all([read(path+'initial/'+id),read(path+'exit/'+id),read(path+'assess/'+id),notice?read(path+'ack/'+notice.approvedAt+'/'+id):null]);return {initial,exit,assessment,ack}}
+  if(action==='review'){
+    const people=await list(path+'people/');return json({room,ticket,notice,active:!!active,students:await Promise.all(people.map(async p=>({...p,...await work(p.id)})))});
+  }
+  if(action==='assess'){
+    if(!/^[a-f0-9]{64}$/.test(d.id)||!['understood','again'].includes(d.result)||!await read(path+'exit/'+d.id))return json({},400);
+    await write(path+'assess/'+d.id,d.result);return json({ok:true});
+  }
+  const token=req.headers.get('X-Learner-Key')||'';if(!/^[a-f0-9-]{36}$/i.test(token))return json({},403);
+  const id=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code+token))),v=>v.toString(16).padStart(2,'0')).join('');
+  const personKey=path+'people/'+id;
+  if(action==='join'){if(!textOk(d.name,60))return json({},400);await write(personKey,{id,name:d.name.trim()},true);return json({ok:true})}
+  if(!await read(personKey))return json({},403);
+  if(action==='mine')return json({room,ticket:ticket?{q:ticket.q}:null,notice,active:!!active,...await work(id)});
+  if(action==='initial'||action==='exit'){
+    if(!textOk(d.reason,600))return json({},400);
+    if(action==='initial'&&![0,1].includes(d.choice))return json({},400);
+    if(action==='exit'&&(!ticket||!await read(path+'initial/'+id)))return json({},409);
+    const row={reason:d.reason.trim(),time:Date.now()};if(action==='initial')Object.assign(row,{choice:d.choice,correct:d.choice===lessonKeys[room.lesson]});
+    const ok=await write(path+action+'/'+id,row,true);return json({ok:!!ok},ok?200:409);
+  }
+  if(action==='ack'){
+    if(!active||d.version!==notice.approvedAt)return json({},409);
+    if(!['ready','paper'].includes(d.answer))return json({},400);
+    await write(path+'ack/'+notice.approvedAt+'/'+id,d.answer);return json({ok:true});
+  }
+  return json({},400);
+}
