@@ -5,13 +5,13 @@ async function lessonSessions(req,url,bucket,owner){
   const read=async k=>(await bucket.get(root+k))?.json();
   const write=(k,data,first=false)=>bucket.put(root+k,JSON.stringify(data),first?{onlyIf:{etagDoesNotMatch:'*'}}:undefined);
   async function list(prefix){let cursor,rows=[];do{const page=await bucket.list({prefix:root+prefix,cursor});rows.push(...await Promise.all(page.objects.map(async o=>(await bucket.get(o.key))?.json())));cursor=page.truncated?page.cursor:undefined}while(cursor);return rows.filter(Boolean)}
-  if(['create','list','review','ticket','verify','assess'].includes(action)&&!owner)return json({},403);
+  if(['create','list','review','ticket','verify','assess','field-note'].includes(action)&&!owner)return json({},403);
   let d={};if(req.method==='POST'){
     if(req.headers.get('origin')!==url.origin)return json({},403);
     const raw=await req.text();if(raw.length>4000)return json({},413);
     try{d=JSON.parse(raw)}catch{return json({},400)}if(!d||typeof d!=='object')return json({},400);
   }else if(req.method!=='GET')return json({},405);
-  const get=['cards','list','review','mine'].includes(action);
+  const get=['cards','list','review','mine','entry'].includes(action);
   if(get!==(req.method==='GET'))return json({},405);
   if(action==='cards')return json(await list('cards/'));
   if(action==='verify'){
@@ -21,22 +21,30 @@ async function lessonSessions(req,url,bucket,owner){
   if(action==='list')return json((await list('rooms/')).sort((a,b)=>b.time-a.time));
   if(action==='create'){
     if(!Object.hasOwn(lessonKeys,d.lesson)||!hebronPlaces.includes(d.place))return json({},400);
-    for(let n=0;n<5;n++){const code=crypto.randomUUID().replaceAll('-','').slice(0,7).toUpperCase(),room={code,lesson:d.lesson,place:d.place,time:Date.now()};
+    for(let n=0;n<5;n++){const code=crypto.randomUUID().replaceAll('-','').slice(0,7).toUpperCase(),room={code,lesson:d.lesson,place:d.place,field:d.lesson==='crisis'&&d.field===true,time:Date.now()};
       if(await write('rooms/'+code,room,true))return json(room)}return json({},503);
   }
   const code=url.searchParams.get('code');if(!/^[A-F0-9]{7}$/.test(code||''))return json({},400);
   const room=await read('rooms/'+code);if(!room)return json({},404);
+  if(action==='entry')return json({field:!!room.field});
   const path='work/'+code+'/',ticket=await read(path+'ticket');
   const notice=await (await bucket.get('education/hebron/notices/'+room.place))?.json();
   const active=notice&&Date.now()<notice.approvedAt+notice.review*60000;
   if(action==='ticket'){
     if(!['mistake','q','solution'].every(k=>textOk(d[k],600)))return json({},400);
-    if(!(await list(path+'initial/')).length)return json({},409);
+    if(!(await list(path+'initial/')).length&&!(room.lesson==='energy'&&(await list(path+'lab/')).some(r=>r.reason)))return json({},409);
     const ok=await write(path+'ticket',{mistake:d.mistake,q:d.q,solution:d.solution,time:Date.now()},true);return json({ok:!!ok},ok?200:409);
   }
-  async function work(id){const [initial,exit,assessment,ack]=await Promise.all([read(path+'initial/'+id),read(path+'exit/'+id),read(path+'assess/'+id),notice?read(path+'ack/'+notice.approvedAt+'/'+id):null]);return {initial,exit,assessment,ack}}
+  async function labWork(id){const stages=room.lesson==='crisis'?Object.keys(roadRounds):room.lesson==='energy'?['energy']:[];
+    return Object.fromEntries(await Promise.all(stages.map(async s=>[s,await read(path+'lab/'+id+'/'+s)])));
+  }
+  if(action==='field-note'){
+    if(!room.field||!textOk(d.note,600))return json({},400);
+    await write(path+'field-note',{note:d.note.trim(),time:Date.now()});return json({ok:true});
+  }
+  async function work(id){const [initial,exit,assessment,ack]=await Promise.all([read(path+'initial/'+id),read(path+'exit/'+id),read(path+'assess/'+id),notice?read(path+'ack/'+notice.approvedAt+'/'+id):null]);return {initial,exit,assessment,ack,lab:await labWork(id)}}
   if(action==='review'){
-    const people=await list(path+'people/');return json({room,ticket,notice,active:!!active,students:await Promise.all(people.map(async p=>({...p,...await work(p.id)})))});
+    const people=await list(path+'people/');return json({room,ticket,notice,fieldNote:room.field?await read(path+'field-note'):null,active:!!active,students:await Promise.all(people.map(async p=>({...p,...await work(p.id)})))});
   }
   if(action==='assess'){
     if(!/^[a-f0-9]{64}$/.test(d.id)||!['understood','again'].includes(d.result)||!await read(path+'exit/'+d.id))return json({},400);
@@ -45,13 +53,29 @@ async function lessonSessions(req,url,bucket,owner){
   const token=req.headers.get('X-Learner-Key')||'';if(!/^[a-f0-9-]{36}$/i.test(token))return json({},403);
   const id=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code+token))),v=>v.toString(16).padStart(2,'0')).join('');
   const personKey=path+'people/'+id;
-  if(action==='join'){if(!textOk(d.name,60))return json({},400);await write(personKey,{id,name:d.name.trim()},true);return json({ok:true})}
+  if(action==='join'){if(!textOk(d.name,60))return json({},400);await write(personKey,{id,name:room.field?'ط-'+id.slice(0,6).toUpperCase():d.name.trim()},true);return json({ok:true})}
   if(!await read(personKey))return json({},403);
   if(action==='mine')return json({room,ticket:ticket?{q:ticket.q}:null,notice,active:!!active,...await work(id)});
+  if(action==='road'){
+    const lab=await labWork(id),stage=d.stage,now=Date.now();
+    if(room.lesson!=='crisis'||!roadStageAllowed(stage,lab,now))return json({},409);
+    const result=roadResult(stage,d);if(!result||stage==='corrected'&&!result.correct)return json({},400);
+    const key=path+'lab/'+id+'/'+stage;
+    const row={...result,time:now};await write(key,row,true);return json(await read(key));
+  }
+  if(action==='energy-lab'){
+    if(room.lesson!=='energy'||!textOk(d.reason,600)||!['rise','same','fall'].includes(d.prediction)||!Number.isInteger(d.choice)||d.choice<0||d.choice>2||!textOk(d.report,64))return json({},400);
+    const board=await (await bucket.get('education/power-project/current'))?.json();
+    const report=energyHoursReport(board);
+    if(report.id!==d.report)return json({},409);
+    const values=report.devices.map(x=>x.kw*x.hours),winner=values[0]===values[1]?2:values[0]>values[1]?0:1;
+    const row={prediction:d.prediction,choice:d.choice,report,correct:d.choice===winner,reason:d.reason.trim(),time:Date.now()};
+    const key=path+'lab/'+id+'/energy';await write(key,row,true);return json(await read(key));
+  }
   if(action==='initial'||action==='exit'){
     if(!textOk(d.reason,600))return json({},400);
     if(action==='initial'&&![0,1].includes(d.choice))return json({},400);
-    if(action==='exit'&&(!ticket||!await read(path+'initial/'+id)))return json({},409);
+    if(action==='exit'&&(!ticket||(!await read(path+'initial/'+id)&&!await read(path+'lab/'+id+'/energy'))))return json({},409);
     const row={reason:d.reason.trim(),time:Date.now()};if(action==='initial')Object.assign(row,{choice:d.choice,correct:d.choice===lessonKeys[room.lesson]});
     const ok=await write(path+action+'/'+id,row,true);return json({ok:!!ok},ok?200:409);
   }

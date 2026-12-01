@@ -1,3 +1,7 @@
+function energyHoursReport(board){
+  return board&&board.mode!=='demo'?{id:board.id,source:board.source,mode:board.mode,devices:board.devices}:
+    {id:'library-example',source:'سجلّ تدريبي لفريق الطاقة في الخليل',mode:'demo',devices:[{name:'المكتبة',kw:3,hours:2},{name:'المسرح',kw:2,hours:4}]};
+}
 async function powerProject(request,url,bucket,owner){
   const root='education/power-project/',key=root+'current';
   const item=await bucket.get(key);
@@ -5,6 +9,11 @@ async function powerProject(request,url,bucket,owner){
   const action=url.searchParams.get('action');
   const prefix=root+board.id+'/answers/';
   if(request.method==='GET'){
+    if(action==='brief'||action==='hours'){
+      const report=energyHoursReport(board);
+      if(action==='hours'&&url.searchParams.get('id')!==report.id)return json({},409);
+      return json(action==='hours'?report:{...report,devices:report.devices.map(({name,kw})=>({name,kw}))});
+    }
     if(action==='review'){
       if(!owner)return json({},403);
       let cursor;const answers=[];

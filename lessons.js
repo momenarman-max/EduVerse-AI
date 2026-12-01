@@ -226,6 +226,10 @@ function startCase(id){
   }
   const r=c.rounds[following?1:0];
   show(c.title);learningStage(following?2:retry?1:0);
+  if(!log.first&&(id==='crisis'||id==='energy')){
+    const extra=el('details','');make(extra,'summary',id==='crisis'?'جرّب خطّ الزمن':'جرّب مختبر الطاقة');
+    extra.addEventListener('toggle',()=>{if(extra.open&&!extra.querySelector('.lesson-lab'))lessonLab(extra,id)});
+  }
   if(classLesson?.id===id){el('p',classLesson.goal).translate=false;if(classLesson.excerpt)el('blockquote',classLesson.excerpt).translate=false}
   el('p',c.source+' بيانات تجريبية.');explorePhoto(id,c.names,c.columns.slice(1),r.data,log,following?'transfer':retry?'guided':'first');roundTable(c,r);el('p',classLesson?.id===id&&!following?classLesson.prompt:c.prompt);
   if(!log.first&&!log.prediction){predictionStep(c,log,id);return}

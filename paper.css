@@ -96,3 +96,12 @@ body dialog[open]{animation:none}
   .scene-reader-controls button,.teacher-sections button,.learning-stages li,.report-stages button,[data-reading-focus] > td{transition:background-color 160ms ease-out,border-color 160ms ease-out}
 }
 #panel[data-entrance=scale],.experiment-viewer[data-entrance=scale]{transform-origin:center top}
+
+.lesson-lab{display:grid;gap:12px;min-width:0;margin:16px 0;padding:16px;border:2px solid var(--ui-edge);border-radius:14px;background:#fbfdf9}
+.lesson-lab h3,.lesson-lab h4,.lesson-lab p{margin:0}.lesson-lab form>div,.lesson-lab label{display:grid;gap:7px}.lesson-lab label{margin-block:8px}
+.lesson-lab input[type=range]{width:100%;padding:0;accent-color:#499d16;min-height:32px}
+.lab-axis{display:flex;align-items:end;justify-content:space-between;border-bottom:2px solid #9ca986;padding:0 6px;margin-top:12px;color:#46543c}
+.lab-axis span{position:relative;flex:1 1 0;min-width:0;height:26px;font-size:11px;text-align:center}.lab-axis span:after{content:"";position:absolute;bottom:0;left:50%;height:5px;border-left:1px solid currentColor}
+.lab-reports,.lab-choices{display:flex;gap:8px;flex-wrap:wrap}.lab-reports p,.lab-energy{border-radius:8px;padding:8px;background:#eaf5e3;color:#264719;font-weight:650}
+.lesson-lab table{font-size:.9em;width:100%;overflow-wrap:anywhere}.discussion-screen blockquote{font-size:1.24em;line-height:1.75}
+.lab-axis{display:block;position:relative;height:33px;padding:0;margin-inline:8px}.lab-axis span{position:absolute;bottom:0;transform:translateX(-50%);white-space:nowrap}.lab-axis i{display:block;position:absolute;bottom:-3px;height:5px;border-radius:4px;background:#4f982b;pointer-events:none}

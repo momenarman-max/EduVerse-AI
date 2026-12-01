@@ -11,7 +11,8 @@ const classCards={
 };
 const roomActions={ready:'وصلتني وبقدر أنفّذها',paper:'بحاجة لنسخة ورقية'};
 async function roomApi(action,code='',body){
-  const response=await fetch('/api/sessions?'+new URLSearchParams({action,code}),{cache:'no-store',method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(learner?{'X-Learner-Key':learner.token}:{})},body:body?JSON.stringify(body):undefined});
+  const identity=learner||(!learner&&code&&JSON.parse(localStorage.getItem('field-guest-'+code)||'null'));
+  const response=await fetch('/api/sessions?'+new URLSearchParams({action,code}),{cache:'no-store',method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(identity?{'X-Learner-Key':identity.token}:{})},body:body?JSON.stringify(body):undefined});
   if(!response.ok)throw Error(response.status===404?'رمز الحصّة غير موجود.':response.status===403?'تحقّق من حساب الدخول.':response.status===409?'تغيّرت الحالة. حدّث الحصّة للاطّلاع على آخر تسليم.':'تعذّر الحفظ أو التحميل. راجع الحقول والاتصال.');return response.json();
 }
 function roomButton(host,title,fn){
@@ -45,8 +46,10 @@ function roomJoin(){
 }
 function roomHeading(host,room){make(host,'h3',subjectLessons[room.lesson].title);make(host,'p',(room.place==='university'?'جامعة في الخليل':'مدرسة في الخليل')+' · '+new Date(room.time).toLocaleDateString()+' · '+room.code)}
 async function teacherRooms(){
-  show('حصصي');const h=el('section','');h.className='room-panel';const form=roomForm(h,'ابدأ حصّة',async()=>{const r=await roomApi('create','',{lesson:lesson.value,place:place.value});await reviewRoom(r.code)});
+  show('حصصي');const h=el('section','');h.className='room-panel';const form=roomForm(h,'ابدأ حصّة',async()=>{const r=await roomApi('create','',{lesson:lesson.value,place:place.value,field:lesson.value==='crisis'&&field.checked});await reviewRoom(r.code)});
   const f=roomInputs(form),lesson=pickField(f,'درس الحصّة',Object.entries(subjectLessons).map(([k,l])=>[k,l.title])),place=pickField(f,'المؤسسة',[['school','مدرسة في الخليل'],['university','جامعة في الخليل']]);
+  const fieldLabel=make(f,'label','تجربة ميدانية في الخليل · رموز طلاب ومتابعة بعد يومين'),field=make(fieldLabel,'input');field.type='checkbox';
+  const toggleField=()=>{fieldLabel.hidden=lesson.value!=='crisis';if(fieldLabel.hidden)field.checked=false};lesson.addEventListener('change',toggleField);toggleField();
   make(h,'h3','الحصص المحفوظة');const rooms=await roomApi('list');if(!rooms.length)make(h,'p','ابدأ حصّتك الأولى ليظهر رمز الطلاب هنا.');
   for(const r of rooms)roomButton(h,subjectLessons[r.lesson].title+' · '+r.code+' · '+new Date(r.time).toLocaleDateString(),()=>reviewRoom(r.code));
 }
@@ -62,32 +65,41 @@ async function reviewRoom(code){
     const a=make(grid,'section'),b=make(grid,'section');make(a,'strong','قبل الشرح');make(a,'p',s.initial?l.choices[s.initial.choice]:'بانتظار الإجابة');if(s.initial)make(a,'blockquote',s.initial.reason).translate=false;
     make(b,'strong','سؤال الخروج');make(b,'p',s.exit?.reason||'بانتظار التسليم').translate=!s.exit;
     if(s.exit){make(b,'p',s.assessment==='understood'?'فسّر الفكرة باستقلالية':s.assessment==='again'?'يحتاج مثالًا آخر':'بانتظار مراجعة التفسير');for(const [key,title] of [['understood','فهم الفكرة'],['again','يحتاج مثالًا آخر']])roomButton(b,title,async()=>{await roomApi('assess',code,{id:s.id,result:key});await reviewRoom(code)})}
+    if(s.lab?.energy){const a=s.lab.energy;make(card,'h4','تجربة الطاقة');make(card,'p','توقّع استهلاك المكتبة · '+({rise:'يزداد',same:'ثابت',fall:'ينخفض'})[a.prediction]);make(card,'p',a.correct?'اختيار المبنى صحيح':'اختيار المبنى يحتاج مراجعة');make(card,'blockquote',a.reason).translate=false}
+    if(!room.field&&s.lab?.first){make(card,'p','إجابة خطّ الزمن · '+s.lab.first.answer);if(s.lab.first.issue)make(card,'p',roadHints[s.lab.first.issue]);if(s.lab.independent)make(card,'p',s.lab.independent.correct?'حلّ مسألة الطريق الجديدة باستقلالية':'تحتاج المسألة الجديدة إلى مراجعة')}
     if(data.notice)make(card,'p',roomActions[s.ack]||'بانتظار تأكيد وصول الخطة');
   }
-  if(ticket){make(h,'h4',ticket.q);make(h,'p','معيار المراجعة · '+ticket.solution)}
-  else if(students.some(s=>s.initial)){const form=roomForm(h,'إرسال سؤال الخروج لهذه الحصّة',async()=>{await roomApi('ticket',code,{mistake:m.value,q:q.value,solution:k.value});await reviewRoom(code)});const f=roomInputs(form);make(f,'h4','بعد شرح الغلطة للصف');
+  fieldReport(h,data);discussionPanel(h,data);
+  if(ticket){make(h,'h4',ticket.q).dataset.exitTicket='';make(h,'p','معيار المراجعة · '+ticket.solution)}
+  else if(students.some(s=>s.initial||s.lab?.energy)){const form=roomForm(h,'إرسال سؤال الخروج لهذه الحصّة',async()=>{await roomApi('ticket',code,{mistake:m.value,q:q.value,solution:k.value});await reviewRoom(code)});form.dataset.exitTicket='';const f=roomInputs(form);make(f,'h4','بعد شرح الغلطة للصف');
     const m=roomField(f,'الغلطة التي شرحتها',count.length?l.choices[count[0].initial.choice]:''),q=roomField(f,'مسألة جديدة للطلاب',room.lesson==='energy'?'تعمل مضخة بقدرة ٤ كيلوواط نصف ساعة، ومروحة بقدرة ١ كيلوواط ثلاث ساعات. أيهما تستهلك طاقة أكثر؟ فسّر بالحساب.':'',true),k=roomField(f,'دليل الفهم المتوقع للمراجعة',room.lesson==='energy'?'المروحة ٣ كيلوواط ساعة، والمضخة ٢.':'',true);
   }
   roomButton(h,'تحديث سجلّ الحصّة',()=>reviewRoom(code));roomButton(h,'كل حصصي',teacherRooms);
 }
 async function studentRoom(code){
-  if(!learner){history.replaceState(null,'',roomUrl(code));askName();return}
-  await roomApi('join',code,{name:learner.name});localStorage.setItem('recent-room-'+learner.token,code);
+  let identity=learner;
+  if(!identity){
+    if(!(await roomApi('entry',code)).field){history.replaceState(null,'',roomUrl(code));askName();return}
+    const key='field-guest-'+code;identity=JSON.parse(localStorage.getItem(key)||'null')||{token:crypto.randomUUID(),name:'مشارك'};localStorage.setItem(key,JSON.stringify(identity));
+  }
+  await roomApi('join',code,{name:identity.name});localStorage.setItem('recent-room-'+identity.token,code);
   const data=await roomApi('mine',code),{room,ticket,initial,exit,notice}=data,l=subjectLessons[room.lesson];show('حصّتي');const h=el('section','');h.className='room-panel';roomHeading(h,room);
   if(data.active){const a=make(h,'article');make(a,'h4','خطة استمرارية التعليم المعتمدة');const decision=hebronDecision(notice);const modes={onsite:'الحضور في الموعد',delay:'تأخير الموعد',offline:'مهمّة دون اتصال',hold:'انتظار تعليمات المؤسسة',remote:'تعليم إلكتروني',reschedule:'إعادة جدولة اللقاء'};
     make(a,'p',modes[decision.mode]+' · '+subjectLessons[notice.subject].title+(decision.hour?' · '+decision.hour+':00':''));
     if(decision.mode==='offline'&&notice.subject==='energy')make(a,'a','افتح مهمّة الطاقة التعويضية').href='/energy-task.html';
     if(data.ack)make(a,'strong',roomActions[data.ack]);for(const [answer,label] of Object.entries(roomActions))roomButton(a,label,async()=>{await roomApi('ack',code,{version:notice.approvedAt,answer});await studentRoom(code)});
   }
-  make(h,'p',l.idea);make(h,'p',l.model);
-  if(!initial){const form=roomForm(h,'سلّم إجابتي',async()=>{await roomApi('initial',code,{choice:Number(choice.value),reason:reason.value});await studentRoom(code)});const f=roomInputs(form);make(f,'h4',l.q);const choice=pickField(f,'اختياري',[['','اختر إجابة'],...l.choices.map((v,i)=>[String(i),v])]);choice.required=true;const reason=roomField(f,'كيف عرفت؟','',true)}
-  else{make(h,'h4','إجابتي الأولى');make(h,'blockquote',l.choices[initial.choice]+' · '+initial.reason).translate=false;
+  const soloRoad=room.lesson==='crisis'&&(data.lab.first?.correct||data.lab.corrected?.correct);
+  if(!soloRoad){make(h,'p',l.idea);make(h,'p',l.model)}
+  lessonLab(h,room.lesson,code,data.lab);
+  if(!initial&&!data.lab?.energy){const form=roomForm(h,'سلّم إجابتي',async()=>{await roomApi('initial',code,{choice:Number(choice.value),reason:reason.value});await studentRoom(code)});const f=roomInputs(form);make(f,'h4',l.q);const choice=pickField(f,'اختياري',[['','اختر إجابة'],...l.choices.map((v,i)=>[String(i),v])]);choice.required=true;const reason=roomField(f,'كيف عرفت؟','',true)}
+  else{make(h,'h4','إجابتي الأولى');make(h,'blockquote',initial?l.choices[initial.choice]+' · '+initial.reason:data.lab.energy.reason).translate=false;
     if(!ticket)make(h,'p','وصلت إجابتك. سيظهر سؤال الخروج هنا عندما يرسله المعلّم.');
     else{make(h,'h4','سؤال الخروج');make(h,'p',ticket.q).translate=false;if(exit)make(h,'blockquote',exit.reason).translate=false;
       else{const form=roomForm(h,'سلّم تفسيرك الجديد',async()=>{await roomApi('exit',code,{reason:why.value});await studentRoom(code)}),why=roomField(roomInputs(form),'إجابتي وتفسيري','',true)}}
   }
   roomButton(h,'تحديث الحصّة',()=>studentRoom(code));
-  if(initial&&!ticket){const timer=setInterval(async()=>{if(!h.isConnected||!modal.open){clearInterval(timer);return}try{if((await roomApi('mine',code)).ticket&&h.isConnected&&modal.open){clearInterval(timer);await studentRoom(code)}}catch{}},8000)}
+  if((initial||data.lab?.energy)&&!ticket){const timer=setInterval(async()=>{if(!h.isConnected||!modal.open){clearInterval(timer);return}try{if((await roomApi('mine',code)).ticket&&h.isConnected&&modal.open){clearInterval(timer);roomButton(h,'وصل سؤال الخروج · افتحه',()=>studentRoom(code))}}catch{}},8000)}
 }
 document.addEventListener('DOMContentLoaded',()=>{roomButton(document.querySelector('#student-actions'),'انضمّ إلى حصّة',roomJoin);const code=new URLSearchParams(location.search).get('room')?.toUpperCase();if(code)setTimeout(()=>studentRoom(code).catch(e=>{show('انضمّ إلى حصّة');el('p',e.message);action('أدخل رمزًا آخر',roomJoin)}),0)});
 
