@@ -54,17 +54,20 @@ export default {async fetch(request,env){
       await env.BUCKET.put(prefix+student+'/'+a.id,JSON.stringify({name,reason,science,arts,unit,choice,correct,received:Date.now()}),{onlyIf:{etagDoesNotMatch:'*'}});
       return json({saved:true});
     }
-    const key='education/hebron/current-notice';
+    const noticeKey=place=>'education/hebron/notices/'+place;
     if(request.method==='GET'){
-      const item=await env.BUCKET.get(key);
-      return json({owner,input:item?await item.json():null});
+      const notices=(await Promise.all(hebronPlaces.map(async p=>(await env.BUCKET.get(noticeKey(p)))?.json()))).filter(Boolean);
+      const previous=await env.BUCKET.get('education/hebron/current-notice');
+      if(previous){const legacy=await previous.json();if(validHebronInputs(legacy)&&!notices.some(n=>n.place===legacy.place))notices.push(legacy)}
+      notices.sort((a,b)=>(b.approvedAt||0)-(a.approvedAt||0));
+      return json({owner,notices,input:notices[0]||null});
     }
     if(request.method!=='POST')return json({},405);
     if(!owner||request.headers.get('Origin')!==url.origin)return json({},403);
     let input;try{input=await request.json()}catch{return json({},400)}
     if(!validHebronInputs(input))return json({},400);
-    const {place,alerts,slot}=input;
-    await env.BUCKET.put(key,JSON.stringify({place,alerts,slot}));
+    const {place,alerts,slot,format='theory',room=false,connected=false,access=0,subject='energy',review=30}=input;
+    await env.BUCKET.put(noticeKey(place),JSON.stringify({place,alerts,slot,format,room,connected,access,subject,review,approvedAt:Date.now()}));
     return json({saved:true});
   }
   if(path==='/api/recall')return recallRequest(request,url,env.BUCKET);
