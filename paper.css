@@ -166,3 +166,6 @@ body #panel .energy-attempts h5{font-size:1rem;margin:0 0 .45rem;color:#335137}
 
 @media(min-width:960px){.energy-attempts.with-check{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:621px) and (max-width:959px){.energy-attempts.with-check{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.decision-review{grid-column:1/-1;border-inline-start:4px solid #83a454;padding:.5rem .9rem;background:#f4f8ed}.decision-review h5{margin:.3rem 0;font-size:1rem}.decision-review p{margin:.25rem 0 .65rem}
+@media(min-width:1120px){.energy-attempts.with-decision{grid-template-columns:repeat(5,minmax(0,1fr))}}

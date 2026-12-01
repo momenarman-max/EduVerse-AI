@@ -1,5 +1,10 @@
 // A class has its own roster. Global activity submissions stay in the existing reports.
 function roomLearnerState(s,hasTicket){
+  const after=s.practice?.follow?.check;
+  if(canSendEnergyDecision(after?.result)){
+    const decision=after.decision;
+    return [decision?(decision.result?(decision.result.correct?'done':'review'):'waiting'):'review',roomPracticeStatus(s.practice),decision?.result?.correct?'':decisionLessonFor(after.result)];
+  }
   if(s.practice?.follow?.check){const c=s.practice.follow.check;return [c.result?(c.result.correct?'done':'review'):c.ready?'waiting':'done',roomPracticeStatus(s.practice),c.result&&!c.result.correct?'راجع حلّ التمرين مع الطالب':'']}
   if(s.practice?.follow){const result=s.practice.follow.result;return [result?(result.correct?'done':'review'):'waiting',roomPracticeStatus(s.practice),result&&!result.correct?'راجع حلّ التمرين مع الطالب':'']}
   if(s.practice){const r=s.practice.result;return [r?(r.correct?'done':'review'):'waiting',roomPracticeStatus(s.practice),r&&!r.correct?'راجع حلّ التمرين مع الطالب':'']}
@@ -85,7 +90,7 @@ function mountTeacherDesk(host,begin){
       next.sort((a,b)=>({review:0,waiting:1,done:2}[a.state]-{review:0,waiting:1,done:2}[b.state])||a.name.localeCompare(b.name));
       const key=selected+JSON.stringify([next,data.students.map(s=>[s.id,s.mistake,s.practice,s.lab?.energy?.reason||s.initial?.reason]),data.issues])+Boolean(data.ticket);if(key===version)return;version=key;
       const code=data.room.code;
-      drawRoomPractice(targeted,data.issues,data.students,async key=>{await roomApi('send-practice',code,{key});if(selected===code)await refresh(true)},async student=>{await roomApi('send-energy-hint',code,{id:student.id});if(selected===code)await refresh(true)},async student=>{await roomApi('schedule-energy-check',code,{id:student.id});if(selected===code)await refresh(true)});
+      drawRoomPractice(targeted,data.issues,data.students,async key=>{await roomApi('send-practice',code,{key});if(selected===code)await refresh(true)},async student=>{await roomApi('send-energy-hint',code,{id:student.id});if(selected===code)await refresh(true)},async student=>{await roomApi('schedule-energy-check',code,{id:student.id});if(selected===code)await refresh(true)},async student=>{await roomApi('send-energy-decision',code,{id:student.id});if(selected===code)await refresh(true)});
       const tally=new Map();for(const r of next)if(r.step)tally.set(r.step,(tally.get(r.step)||0)+1);
       const topStep=[...tally].sort((a,b)=>b[1]-a[1])[0]?.[0];
       const first=topStep?next.find(r=>r.step===topStep):null;

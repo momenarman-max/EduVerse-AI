@@ -1,6 +1,10 @@
 function roomPracticeStatus(practice){
   if(practice.follow){const f=practice.follow;
     if(f.check){
+      if(f.check.decision){
+        const r=f.check.decision.result;
+        return r?(r.correct?'صحّح الاختيار ودعمه بدليل الطاقة':'ما زال يحتاج مراجعة التمرين الموجّه'):'بانتظار حلّ تمرين القرار';
+      }
       if(f.check.result)return f.check.result.correct?'حافظ على الفهم بعد يومين':'بحاجة لمراجعة بعد يومين';
       return f.check.ready?'متابعة اليومين جاهزة للحلّ':'متابعة مجدولة بعد يومين';
     }
@@ -30,11 +34,13 @@ function energyAttemptComparison(row,s){
     for(const [label,value] of [['المكتبة',result.library],['المسرح',result.theatre]]){
       const line=make(card,'div');make(line,'span',label);make(line,'b',String(value));make(line,'small','كيلوواط ساعة');
     }
+    if(Number.isInteger(result.evidence))make(card,'p',energyDecisionEvidence[result.evidence]);
   }
   resultCard('التمرين قبل التلميح',task.result,task.prompt);resultCard('مسألة جديدة بدون تلميح',f.result,roomSoloEnergy.prompt);
   if(f.check){grid.classList.add('with-check');resultCard('متابعة بعد ٤٨ ساعة',f.check.result,roomDelayedEnergy.prompt,f.check)}
+  if(f.check?.decision){grid.classList.add('with-decision');resultCard('تمرين القرار بعد المتابعة',f.check.decision.result,energyDecisionTask.prompt)}
 }
-function drawRoomPractice(host,issues,students,send,sendHint,schedule){
+function drawRoomPractice(host,issues,students,send,sendHint,schedule,sendDecision){
   const expanded=new Set([...host.querySelectorAll('details[open]')].map(n=>n.dataset.key));
   host.replaceChildren();
   const byKey=new Map(issues.map(item=>[item.key,item]));
@@ -60,10 +66,17 @@ function drawRoomPractice(host,issues,students,send,sendHint,schedule){
         roomButton(info,'أرسل التلميح لهذا الطالب',()=>sendHint(s));
       }else{
         const tag=make(row,'strong',practice?roomPracticeStatus(practice):'لم يُرسل بعد');tag.className='practice-tag';
-        const result=practice?.follow?.check?practice.follow.check.result:practice?.follow?practice.follow.result:practice?.result;tag.dataset.state=result?(result.correct?'ok':'again'):'pending';
+        const result=practice?.follow?.check?.decision?practice.follow.check.decision.result:practice?.follow?.check?practice.follow.check.result:practice?.follow?practice.follow.result:practice?.result;tag.dataset.state=result?(result.correct?'ok':'again'):'pending';
       }
       if(practice?.follow){
         energyAttemptComparison(row,s);
+        const check=practice.follow.check;
+        if(canSendEnergyDecision(check?.result)){
+          const next=make(row,'section');next.className='decision-review';
+          make(next,'h5','وين رجعت الغلطة؟');make(next,'p',decisionDiagnosis(check.result));
+          make(next,'h5','اقتراح للحصّة الجاية');make(next,'p',decisionLessonFor(check.result));
+          if(!check.decision)roomButton(next,'أرسل تمرينًا على اختيار الجهاز الأعلى قدرة',()=>sendDecision(s));
+        }
         if(practice.follow.result?.correct&&!practice.follow.check)roomButton(row,'جدول متابعة بعد يومين',()=>schedule(s));
       }
       else if(practice?.result){
@@ -81,14 +94,16 @@ function studentRoomPractice(host,task,onAnswer,title='تمرين قصير من 
   const form=roomForm(box,'سلّم التمرين',async()=>{
     const data={key:task.key,choice:Number(choice.value)};
     if(task.energy){data.library=Number(labDigits(library.value));data.theatre=Number(labDigits(theatre.value))}
+    if(evidence)data.evidence=Number(evidence.value);
     await onAnswer(data);
   }),fields=roomInputs(form);
-  let library,theatre;
+  let library,theatre,evidence;
   if(task.energy){
     const number=label=>{const n=roomField(fields,label);n.inputMode='numeric';n.pattern='[0-9٠-٩۰-۹]{1,5}';return n};
     library=number('استهلاك المكتبة بالكيلوواط ساعة');theatre=number('استهلاك المسرح بالكيلوواط ساعة');
   }
   const choice=pickField(fields,'اختياري',[['','اختر إجابة'],...task.choices.map((v,i)=>[String(i),v])]);choice.required=true;
+  if(task.key===energyDecisionTask.key){evidence=pickField(fields,'أيّ دليل اعتمدت عليه؟',[['','اختر إجابة'],...energyDecisionEvidence.map((v,i)=>[String(i),v])]);evidence.required=true}
 }
 function studentEnergyFollow(host,task,start,submit){
   if(task.follow.result){make(host,'strong',roomPracticeStatus(task));return}
@@ -113,6 +128,11 @@ function sampleEnergyPractice(host){
   });
   after.hidden=true;
   const preview=make(demo,'section');
+  roomButton(demo,'جرّب حالة لينا بعد يومين',()=>{
+    sample[0].practice={...item,result:{choice:1,library:10,theatre:12,correct:true}};
+    sample[1].practice={...item,result:{choice:0,library:5,theatre:2,correct:false},follow:{result:{choice:0,library:18,theatre:14,correct:true},check:{due:Date.now(),ready:true,result:{choice:0,library:16,theatre:27,correct:false}}}};
+    after.hidden=true;preview.replaceChildren();draw();area.querySelector('details').open=true;
+  });
   function showLearner(s){
     preview.replaceChildren();make(preview,'h4','شاشة لينا التجريبية');
     studentEnergyFollow(preview,s.practice,()=>{s.practice.follow.started=Date.now();draw();showLearner(s)},answer=>{
@@ -132,7 +152,10 @@ function sampleEnergyPractice(host){
   }
   function draw(){drawRoomPractice(area,[item],sample,()=>{for(const s of sample)s.practice={...item};draw();after.hidden=false},s=>{
     s.practice.follow={sent:Date.now()};draw();showLearner(s);preview.scrollIntoView({block:'center'});
-  },s=>{s.practice.follow.check={due:s.practice.follow.result.time+48*3600000,ready:false};draw();sampleCheck(s)})}
+  },s=>{s.practice.follow.check={due:s.practice.follow.result.time+48*3600000,ready:false};draw();sampleCheck(s)},s=>{
+    const c=s.practice.follow.check;c.decision={result:null};draw();preview.replaceChildren();make(preview,'h4','شاشة لينا التجريبية');
+    studentRoomPractice(preview,energyDecisionTask,answer=>{c.decision.result=scoreEnergyDecision(answer);draw();preview.replaceChildren()},'تمرين القرار بعد المتابعة');preview.scrollIntoView({block:'center'});
+  })}
   draw();
 }
 registerCityTranslations([
@@ -192,4 +215,21 @@ registerCityTranslations([
  ['بحاجة لمراجعة بعد يومين','Needs review after two days','Потрібне повторення через два дні'],
  ['افتح متابعة اليومين','Open the two-day check','Відкрити перевірку через два дні'],
  ['تقديم وقت العرض يومين','Advance demo time by two days','Перемотати час демонстрації на два дні']
+]);
+
+registerCityTranslations([
+ [energyDecisionTask.prompt,'A library device rated at 4 kW ran for 6 hours. A theatre device rated at 9 kW ran for 2 hours. Calculate each energy total, choose the building that used more and select the evidence for your decision.','Прилад бібліотеки потужністю 4 кВт працював 6 годин, а прилад театру потужністю 9 кВт — 2 години. Обчисли споживання кожного, обери будівлю з більшим споживанням та підставу для вибору.'],
+ [energyDecisionEvidence[0],'Device power in kilowatts','Потужність приладу в кіловатах'],[energyDecisionEvidence[1],'Energy consumed in kilowatt-hours','Спожита енергія у кіловат-годинах'],[energyDecisionEvidence[2],'Operating hours alone','Лише тривалість роботи'],
+ [decisionLesson,'Show a power column and an energy column. After the calculation, ask learners to mark the larger energy total and justify their building choice in kWh.','Покажіть стовпці потужності та енергії. Після обчислення попросіть учнів позначити більше значення енергії та обґрунтувати вибір будівлі у кВт·год.'],
+ [decisionLessonFor({choice:0,correct:false}),'First multiply each device’s power by its running time. Write the two totals in kWh, then compare them to choose the building.','Спершу помножте потужність на час роботи. Запишіть обидва результати у кВт·год і порівняйте їх, щоб обрати будівлю.'],
+ [decisionDiagnosis({choice:0,library:16,theatre:27}),'Both energy totals are correct. The learner chose the higher-power library although the theatre used more energy.','Обидва значення енергії правильні. Обрано бібліотеку з потужнішим приладом, хоча театр спожив більше енергії.'],
+ [decisionDiagnosis({choice:0}),'The higher-power library was chosen and the energy calculations also need review.','Обрано бібліотеку з потужнішим приладом. Розрахунки енергії також потребують перевірки.'],
+ ['صحّح الاختيار ودعمه بدليل الطاقة','Corrected the choice using energy evidence','Вибір виправлено та обґрунтовано значеннями енергії'],
+ ['ما زال يحتاج مراجعة التمرين الموجّه','Targeted exercise needs further review','Цільова вправа потребує подальшого розбору'],
+ ['بانتظار حلّ تمرين القرار','Awaiting decision exercise','Очікується відповідь на вправу з вибору'],
+ ['تمرين القرار بعد المتابعة','Decision exercise after follow-up','Вправа на вибір після перевірки'],
+ ['وين رجعت الغلطة؟','Where did the mistake recur?','Де повторилася помилка?'],['اقتراح للحصّة الجاية','For the next lesson','Для наступного уроку'],
+ ['أرسل تمرينًا على اختيار الجهاز الأعلى قدرة','Send practice on choosing by power','Надіслати вправу на помилковий вибір за потужністю'],
+ ['أيّ دليل اعتمدت عليه؟','What evidence supports your choice?','На які дані спирається твій вибір?'],
+ ['جرّب حالة لينا بعد يومين','Explore Lina’s two-day case','Переглянути приклад Ліни через два дні']
 ]);

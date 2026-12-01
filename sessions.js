@@ -89,7 +89,9 @@ async function studentRoom(code,openCheck=false){
   const submit=async(action,body)=>{await roomApi(action,code,body);await studentRoom(code)};
   const openPractice=task=>{
     practiceArea.replaceChildren();
-    if(task.follow?.check)studentEnergyCheck(practiceArea,task,()=>studentRoom(code,true));
+    const decision=task.follow?.check?.decision;
+    if(decision&&!decision.result)studentRoomPractice(practiceArea,energyDecisionTask,answer=>submit('answer-energy-decision',answer),'تمرين القرار بعد المتابعة');
+    else if(task.follow?.check)studentEnergyCheck(practiceArea,task,()=>studentRoom(code,true));
     else if(task.follow)studentEnergyFollow(practiceArea,task,()=>submit('start-energy-solo',{}),answer=>submit('answer-energy-solo',answer));
     else studentRoomPractice(practiceArea,task,answer=>submit('answer-practice',answer));
   };
@@ -118,7 +120,7 @@ async function studentRoom(code,openCheck=false){
   if(initial||Object.values(data.lab).some(Boolean)){
     let practice=data.practice,hasTicket=!!ticket,loading=false;
     const timer=setInterval(async()=>{
-      if(!h.isConnected||!modal.open||hasTicket&&practice&&(!practice.energy||practice.result?.correct||practice.follow?.result?.correct===false||practice.follow?.check?.result)){clearInterval(timer);return}
+      if(!h.isConnected||!modal.open||hasTicket&&practice&&(!practice.energy||practice.result?.correct||practice.follow?.result?.correct===false||practice.follow?.check?.result&&(!canSendEnergyDecision(practice.follow.check.result)||practice.follow.check.decision?.result))){clearInterval(timer);return}
       if(loading||document.hidden)return;loading=true;
       try{
         const fresh=await roomApi('mine',code);if(!h.isConnected||!modal.open)return;
