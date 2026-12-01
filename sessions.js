@@ -77,7 +77,7 @@ async function reviewRoom(code,focusStudent){
   }
   roomButton(h,'تحديث سجلّ الحصّة',()=>reviewRoom(code));roomButton(h,'كل حصصي',teacherRooms);
 }
-async function studentRoom(code){
+async function studentRoom(code,openCheck=false){
   let identity=learner;
   if(!identity){
     if(!(await roomApi('entry',code)).field){history.replaceState(null,'',roomUrl(code));askName();return}
@@ -89,9 +89,15 @@ async function studentRoom(code){
   const submit=async(action,body)=>{await roomApi(action,code,body);await studentRoom(code)};
   const openPractice=task=>{
     practiceArea.replaceChildren();
-    if(task.follow)studentEnergyFollow(practiceArea,task,()=>submit('start-energy-solo',{}),answer=>submit('answer-energy-solo',answer));
+    if(task.follow?.check)studentEnergyCheck(practiceArea,task,()=>studentRoom(code,true));
+    else if(task.follow)studentEnergyFollow(practiceArea,task,()=>submit('start-energy-solo',{}),answer=>submit('answer-energy-solo',answer));
     else studentRoomPractice(practiceArea,task,answer=>submit('answer-practice',answer));
   };
+  const check=data.practice?.follow?.check;
+  if(openCheck&&check?.ready&&!check.result){
+    studentRoomPractice(practiceArea,roomDelayedEnergy,answer=>submit('answer-energy-check',answer),'متابعة بعد ٤٨ ساعة');
+    return;
+  }
   if(data.practice)openPractice(data.practice);
   if(data.practice?.follow?.started&&!data.practice.follow.result)return;
   if(data.active){const a=make(h,'article');make(a,'h4','خطة استمرارية التعليم المعتمدة');const decision=hebronDecision(notice);const modes={onsite:'الحضور في الموعد',delay:'تأخير الموعد',offline:'مهمّة دون اتصال',hold:'انتظار تعليمات المؤسسة',remote:'تعليم إلكتروني',reschedule:'إعادة جدولة اللقاء'};
@@ -112,7 +118,7 @@ async function studentRoom(code){
   if(initial||Object.values(data.lab).some(Boolean)){
     let practice=data.practice,hasTicket=!!ticket,loading=false;
     const timer=setInterval(async()=>{
-      if(!h.isConnected||!modal.open||hasTicket&&practice&&(!practice.energy||practice.result?.correct||practice.follow?.result)){clearInterval(timer);return}
+      if(!h.isConnected||!modal.open||hasTicket&&practice&&(!practice.energy||practice.result?.correct||practice.follow?.result?.correct===false||practice.follow?.check?.result)){clearInterval(timer);return}
       if(loading||document.hidden)return;loading=true;
       try{
         const fresh=await roomApi('mine',code);if(!h.isConnected||!modal.open)return;

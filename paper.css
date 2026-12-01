@@ -163,3 +163,6 @@ body #panel .energy-attempts h5{font-size:1rem;margin:0 0 .45rem;color:#335137}
 .energy-attempts section small{display:inline}
 .pulse-practice .hint-preview{max-width:32rem;margin:0}.hint-preview summary{font-weight:bold;color:#804018}
 @media(max-width:620px){.energy-attempts{grid-template-columns:1fr}}
+
+@media(min-width:960px){.energy-attempts.with-check{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:621px) and (max-width:959px){.energy-attempts.with-check{grid-template-columns:repeat(2,minmax(0,1fr))}}

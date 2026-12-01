@@ -1,9 +1,17 @@
 function roomPracticeStatus(practice){
   if(practice.follow){const f=practice.follow;
+    if(f.check){
+      if(f.check.result)return f.check.result.correct?'حافظ على الفهم بعد يومين':'بحاجة لمراجعة بعد يومين';
+      return f.check.ready?'متابعة اليومين جاهزة للحلّ':'متابعة مجدولة بعد يومين';
+    }
     if(f.result)return f.result.correct?'حلّ المسألة الجديدة لحاله':'تعثّر في المسألة الجديدة';
     return f.started?'يحلّ المسألة الجديدة':'أُرسل التلميح';
   }
   return practice.result?(practice.result.correct?'تحسّن في التمرين':'ما زال بحاجة لشرح'):'بانتظار حلّ التمرين';
+}
+function checkDeadline(host,check){
+  const line=make(host,'p');make(line,'span','موعد الفتح بتوقيت الخليل');line.append(' · ');
+  const date=new Date(check.due),stamp=make(line,'time',new Intl.DateTimeFormat(document.documentElement.lang||'ar',{timeZone:'Asia/Hebron',dateStyle:'medium',timeStyle:'short'}).format(date));stamp.dateTime=date.toISOString();
 }
 function energyAttemptComparison(row,s){
   const task=s.practice,f=task.follow;
@@ -12,18 +20,21 @@ function energyAttemptComparison(row,s){
   const lab=s.lab?.energy;
   if(lab){make(first,'strong',lab.report.devices[lab.choice]?.name||'الاستهلاك متساوٍ');make(first,'p',lab.reason).translate=false}
   else if(s.initial)make(first,'p',s.initial.reason).translate=false;
-  function resultCard(title,result){
+  function resultCard(title,result,prompt,check){
     const card=make(grid,'section');make(card,'h5',title);
-    make(card,'p',title==='التمرين قبل التلميح'?task.prompt:roomSoloEnergy.prompt);
+    if(check)checkDeadline(card,check);
+    if(check&&!check.ready){make(card,'strong','متابعة مجدولة بعد يومين');return}
+    make(card,'p',prompt);
     if(!result){make(card,'p','بانتظار التسليم');return}
     make(card,'strong',task.choices[result.choice]);
     for(const [label,value] of [['المكتبة',result.library],['المسرح',result.theatre]]){
       const line=make(card,'div');make(line,'span',label);make(line,'b',String(value));make(line,'small','كيلوواط ساعة');
     }
   }
-  resultCard('التمرين قبل التلميح',task.result);resultCard('مسألة جديدة بدون تلميح',f.result);
+  resultCard('التمرين قبل التلميح',task.result,task.prompt);resultCard('مسألة جديدة بدون تلميح',f.result,roomSoloEnergy.prompt);
+  if(f.check){grid.classList.add('with-check');resultCard('متابعة بعد ٤٨ ساعة',f.check.result,roomDelayedEnergy.prompt,f.check)}
 }
-function drawRoomPractice(host,issues,students,send,sendHint){
+function drawRoomPractice(host,issues,students,send,sendHint,schedule){
   const expanded=new Set([...host.querySelectorAll('details[open]')].map(n=>n.dataset.key));
   host.replaceChildren();
   const byKey=new Map(issues.map(item=>[item.key,item]));
@@ -49,9 +60,12 @@ function drawRoomPractice(host,issues,students,send,sendHint){
         roomButton(info,'أرسل التلميح لهذا الطالب',()=>sendHint(s));
       }else{
         const tag=make(row,'strong',practice?roomPracticeStatus(practice):'لم يُرسل بعد');tag.className='practice-tag';
-        const result=practice?.follow?practice.follow.result:practice?.result;tag.dataset.state=result?(result.correct?'ok':'again'):'pending';
+        const result=practice?.follow?.check?practice.follow.check.result:practice?.follow?practice.follow.result:practice?.result;tag.dataset.state=result?(result.correct?'ok':'again'):'pending';
       }
-      if(practice?.follow)energyAttemptComparison(row,s);
+      if(practice?.follow){
+        energyAttemptComparison(row,s);
+        if(practice.follow.result?.correct&&!practice.follow.check)roomButton(row,'جدول متابعة بعد يومين',()=>schedule(s));
+      }
       else if(practice?.result){
         const r=practice.result,evidence=make(row,'div');evidence.className='practice-evidence';
         if(item.energy){make(evidence,'span','المكتبة');make(evidence,'b',String(r.library));make(evidence,'span','والمسرح');make(evidence,'b',String(r.theatre));make(evidence,'span','كيلوواط ساعة')}
@@ -82,6 +96,12 @@ function studentEnergyFollow(host,task,start,submit){
   const card=make(host,'article');card.className='room-energy-hint';make(card,'h4','تلميح المعلّم');make(card,'p',roomEnergyHint);
   roomButton(card,'فهمت التلميح · افتح المسألة الجديدة',start);
 }
+function studentEnergyCheck(host,task,open){
+  const check=task.follow.check;make(host,'strong',roomPracticeStatus(task));
+  if(check.result)return;
+  checkDeadline(host,check);
+  if(check.ready)roomButton(host,'افتح متابعة اليومين',open);
+}
 function sampleEnergyPractice(host){
   const demo=make(host,'details');demo.className='practice-demo';make(demo,'summary','جرّب إرسال تمرين الطاقة');
   make(demo,'small','محاكاة حصّة طاقة ببيانات توضيحية');
@@ -99,9 +119,20 @@ function sampleEnergyPractice(host){
       s.practice.follow.result=scoreRoomSoloEnergy(answer);draw();preview.replaceChildren();
     });
   }
+  function sampleCheck(s){
+    const f=s.practice.follow;
+    preview.replaceChildren();make(preview,'h4','شاشة لينا التجريبية');
+    studentEnergyCheck(preview,s.practice,()=>{
+      preview.replaceChildren();
+      studentRoomPractice(preview,roomDelayedEnergy,answer=>{
+        f.check.result=scoreRoomSoloEnergy(answer,true);draw();preview.replaceChildren();
+      },'متابعة بعد ٤٨ ساعة');
+    });
+    if(!f.check.ready)roomButton(preview,'تقديم وقت العرض يومين',()=>{f.check.ready=true;draw();sampleCheck(s)});
+  }
   function draw(){drawRoomPractice(area,[item],sample,()=>{for(const s of sample)s.practice={...item};draw();after.hidden=false},s=>{
     s.practice.follow={sent:Date.now()};draw();showLearner(s);preview.scrollIntoView({block:'center'});
-  })}
+  },s=>{s.practice.follow.check={due:s.practice.follow.result.time+48*3600000,ready:false};draw();sampleCheck(s)})}
   draw();
 }
 registerCityTranslations([
@@ -148,4 +179,17 @@ registerCityTranslations([
  ['إجابة النشاط','Original response','Початкова відповідь'],['التمرين قبل التلميح','Practice before the hint','Вправа до підказки'],
  ['مسألة جديدة بدون تلميح','New problem without hints','Нове завдання без підказок'],['تلميح المعلّم','Teacher’s hint','Підказка вчителя'],
  ['فهمت التلميح · افتح المسألة الجديدة','Open the new problem','Відкрити нове завдання'],['شاشة لينا التجريبية','Lina’s demo view','Демонстраційний екран Ліни']
+]);
+
+registerCityTranslations([
+ [roomDelayedEnergy.prompt,'The library device ran at 8 kW for 2 hours. The theatre device ran at 3 kW for 9 hours. How much energy did each building use and which used more?','Прилад бібліотеки потужністю 8 кВт працював 2 години, а прилад театру потужністю 3 кВт — 9 годин. Скільки енергії спожив кожен і який спожив більше?'],
+ ['جدول متابعة بعد يومين','Schedule a two-day check','Запланувати перевірку через два дні'],
+ ['متابعة بعد ٤٨ ساعة','48-hour check','Перевірка через 48 годин'],
+ ['متابعة مجدولة بعد يومين','Two-day check scheduled','Перевірку заплановано через два дні'],
+ ['موعد الفتح بتوقيت الخليل','Opens at Hebron local time','Час відкриття за місцевим часом Хеврона'],
+ ['متابعة اليومين جاهزة للحلّ','Two-day check available','Перевірка через два дні доступна'],
+ ['حافظ على الفهم بعد يومين','Demonstrated understanding after two days','Розуміння підтверджено через два дні'],
+ ['بحاجة لمراجعة بعد يومين','Needs review after two days','Потрібне повторення через два дні'],
+ ['افتح متابعة اليومين','Open the two-day check','Відкрити перевірку через два дні'],
+ ['تقديم وقت العرض يومين','Advance demo time by two days','Перемотати час демонстрації на два дні']
 ]);

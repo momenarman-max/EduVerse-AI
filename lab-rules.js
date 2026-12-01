@@ -27,8 +27,11 @@ function roadStageAllowed(stage,lab,now){
 // The check uses different readings and reverses the higher-energy building.
 const roomEnergyHint='القدرة بالكيلوواط بتخبرك بسرعة استهلاك الجهاز للطاقة. الطاقة بالكيلوواط ساعة بتخبرك كم استهلك خلال التشغيل. اضرب قدرة كل جهاز بعدد ساعات تشغيله، ثم قارن الناتجين. مثلًا، مصباح قدرته ١ كيلوواط يعمل ٣ ساعات يستهلك ٣ كيلوواط ساعة.';
 const roomSoloEnergy={key:'energy-solo-v1',energy:true,prompt:'في يوم جديد، اشتغل جهاز المكتبة بقدرة ٣ كيلوواط لمدة ٦ ساعات، وجهاز المسرح بقدرة ٧ كيلوواط لمدة ساعتين. كم استهلك كل مبنى، وأيّهما استهلك طاقة أكثر؟',choices:['المكتبة','المسرح','الاستهلاك متساوٍ']};
-function scoreRoomSoloEnergy(data){
-  if(data.key!==roomSoloEnergy.key||![0,1,2].includes(data.choice)||![data.library,data.theatre].every(x=>Number.isSafeInteger(x)&&x>=0&&x<=99999))return null;
+const roomDelayedEnergy={key:'energy-day-two-v1',energy:true,prompt:'اشتغل جهاز المكتبة بقدرة ٨ كيلوواط لمدة ساعتين، واشتغل جهاز المسرح بقدرة ٣ كيلوواط لمدة ٩ ساعات. كم استهلك كل مبنى، وأيّهما استهلك طاقة أكثر؟',choices:roomSoloEnergy.choices};
+function scoreRoomSoloEnergy(data,delayed=false){
+  const key=delayed?roomDelayedEnergy.key:roomSoloEnergy.key;
+  if(data.key!==key||![0,1,2].includes(data.choice)||![data.library,data.theatre].every(x=>Number.isSafeInteger(x)&&x>=0&&x<=99999))return null;
   const {choice,library,theatre}=data;
-  return {choice,library,theatre,correct:choice===0&&library===18&&theatre===14,time:Date.now()};
+  const correct=delayed?choice===1&&library===16&&theatre===27:choice===0&&library===18&&theatre===14;
+  return {choice,library,theatre,correct,time:Date.now()};
 }
