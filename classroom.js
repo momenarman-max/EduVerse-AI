@@ -127,8 +127,15 @@ function classroom(){
   const library=el('div','');teacherSubjectLibrary(library);
   const intro=document.createElement('p');intro.textContent='حضّر الحصّة حسب المادة، أو افتح سجلّ الطالب لمراجعة إجابته المستقلة.';status.before(intro);
   const groups=[[summary,'ملخّص الصف'],[library,'دروس المواد'],[individual,'سجلّ الطالب'],[later,'المتابعة والتعويض'],[tools,'أدوات المعلّم']];
-  const choose=target=>groups.forEach(([node],i)=>{node.hidden=node!==target;nav.children[i].setAttribute('aria-pressed',String(node===target))});
+  const choose=target=>{
+    intro.hidden=target!==summary;status.hidden=target===library||target===tools;
+    groups.forEach(([node],i)=>{node.hidden=node!==target;nav.children[i].setAttribute('aria-pressed',String(node===target))});
+  };
   for(const [node,label] of groups)make(nav,'button',label).onclick=()=>choose(node);
+  const desk=document.createElement('div');desk.className='class-desk';nav.before(desk);
+  const work=document.createElement('div');work.className='class-content';desk.append(nav,work);
+  for(const [node] of groups)work.append(node);
+  status.className='class-sync';
   choose(new URLSearchParams(location.search).get('tab')==='lessons'?library:summary);
   worksheet(tools);powerEntry(tools,'teacher');
   const practice=teacherPractice(overview,filters);
@@ -214,7 +221,7 @@ function classroom(){
       if(response.status===401||response.status===403){
         lessonPlan.clear();overview.replaceChildren();retention.replaceChildren();practice.clear();filters.hidden=true;detail.replaceChildren();
         status.textContent='نتائج الصف متاحة لحساب مالك الموقع.';
-        if(response.status===401){const a=el('a','دخول المعلّم');a.href='/signin-with-chatgpt?return_to=%2F%3Fview%3Dclass';a.target='_top'}return;
+        if(response.status===401){const a=make(status,'a','دخول المعلّم');a.href='/signin-with-chatgpt?return_to=%2F%3Fview%3Dclass';a.target='_top'}return;
       }
       if(!response.ok)throw Error();
       const list=await response.json(),next=new Map();

@@ -45,3 +45,38 @@ body .experiment-viewer figcaption,body #lesson-list article small,body .distric
 body .map .site-pin.received{outline:3px solid var(--ui-go)}body #panel .learning-stages li{border-radius:var(--ui-radius)}body .map .site-pin:after{background:var(--ui-control)}
 body dialog .close{background:white;color:var(--ui-ink);border:2px solid var(--ui-control);border-radius:var(--ui-radius)}
 body #panel details>summary:focus-visible,body #hebron details>summary:focus-visible{outline-offset:2px}
+/* Workspaces share a reading rhythm; controls sit beside the work they affect. */
+body .student-cover{min-height:clamp(380px,55vh,620px);justify-content:space-around}
+body .role-doors>section{min-height:300px;padding-block:32px;justify-content:space-around}
+body .role-doors .story-art{max-width:245px}
+body .role-doors h2{font-size:clamp(36px,4vw,52px)}
+body #lessons{max-width:960px;margin-inline:auto}
+body #lessons>.story-back{border:0;padding:4px 0;text-decoration:underline;text-underline-offset:4px}
+body .lesson-filters{padding-block:12px;border-block:1px solid var(--ui-edge);margin-block:20px 4px}
+body #lesson-list article button+button{margin-inline-start:6px}
+body #lesson-list article button:not(:first-of-type){font-size:15px}
+body #panel .class-sync{font-size:14px;color:var(--ui-muted);margin-block:8px 16px}.class-sync a{display:inline-block;color:var(--ui-link);margin-inline-start:12px;text-decoration:underline}
+.class-desk{display:grid;grid-template-columns:minmax(138px,.32fr) minmax(0,1fr);align-items:start;gap:clamp(16px,3vw,28px)}
+body .class-desk .teacher-sections{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:0;padding:0;border:0;background:white}
+body #panel .class-desk .teacher-sections button{text-align:start;line-height:1.45;margin:0;padding:10px 12px;border:2px solid transparent;border-inline-start:4px solid transparent;color:var(--ui-ink)}
+body #panel .class-desk .teacher-sections button[aria-pressed=true]{border-inline-start-color:var(--ui-go);background:var(--ui-selected);color:#274600}
+.class-content{min-width:0;border-inline-start:2px solid var(--ui-edge);padding-inline-start:18px}.class-content>div>*:first-child{margin-block-start:0}
+.class-content table{display:block;max-width:100%;overflow-x:auto}.class-content :is(h3,h4){line-height:1.35}
+body dialog:has(.class-desk){width:min(1040px,96vw)}body .class-content .next-lesson{padding:16px}
+body #hebron .city-services{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:start;border-block:2px solid var(--ui-edge);padding:16px 0;margin:20px 0}
+.city-services h3{flex-basis:100%;margin:0}.city-services>details{padding:8px 12px;border:2px solid var(--ui-edge);border-radius:12px}.city-services>details[open]{flex-basis:100%;order:2}
+body #hebron>h3{margin:24px 0 12px}body .hebron-output{margin-block-start:0}.city-services summary,.cover-preview summary{cursor:pointer;font-weight:700;color:var(--ui-link)}
+body .experiment-viewer{width:min(1040px,96vw)}.report-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}.report-layout>div{min-width:0}
+body .report-layout .report-stages{margin-top:0}.report-layout .cover-preview{border:2px solid var(--ui-edge);padding:12px;border-radius:12px}.cover-preview summary{margin-block-end:8px}
+body .report-tools{padding-block:12px;margin-block:14px 20px;border-block:1px solid var(--ui-edge)}
+body .offline-task :is(button,select,input){min-height:44px}.offline-task textarea{min-height:5rem}.offline-task fieldset>button{width:100%;margin-top:12px}
+@media(max-width:700px){
+ body .student-cover{min-height:0;padding-block:20px 36px}
+ body .role-doors>section,body .role-doors>section:nth-child(odd){min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 78px;text-align:start;gap:12px;padding:24px 0}
+ body .role-doors .story-art{width:78px}body .role-doors h2{font-size:30px}.role-doors p{margin:8px 0 14px}
+ .class-desk,.report-layout{display:block}.class-content{border:0;padding:0}
+ body .class-desk .teacher-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;border-bottom:1px solid var(--ui-edge);padding-bottom:12px;margin-bottom:16px}
+ body #panel .class-desk .teacher-sections button{text-align:center;padding:7px 4px;font-size:14px}
+ .cover-preview{margin-top:16px}.city-services>details{flex-basis:100%}
+ body #lesson-list article>button{min-height:40px}body .lesson-filters{gap:6px}
+}

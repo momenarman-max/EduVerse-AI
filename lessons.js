@@ -105,7 +105,7 @@ function lessonCard(entry){
   card.dataset.group=group;
   card.dataset.lesson=id;
 
-  make(card,'small',domain);make(card,'h3',title);make(card,'p',skill);
+  make(card,'small',subjectNames[subjectLessons[id].sub]+' · '+domain);make(card,'h3',title);make(card,'p',skill);
   const button=make(card,'button');
   function refreshAction(){
     const writing=id==='shelter', log=state.lessons[id];
@@ -123,15 +123,15 @@ modal.addEventListener('close',()=>catalogueActions.forEach(update=>update()));
 const lessonList=document.querySelector('#lesson-list');
 const filters=document.createElement('div');
 filters.className='lesson-filters';
-filters.setAttribute('role','group');filters.setAttribute('aria-label','تصفية الأنشطة حسب المهارة');
+filters.setAttribute('role','group');filters.setAttribute('aria-label','تصفية الأنشطة حسب المادة');
 lessonList.before(filters);
-for(const group of ['كل الأنشطة',...new Set(catalogue.map(entry=>entry.group))]){
+for(const group of ['كل الأنشطة',...Object.values(subjectNames)]){
   const button=make(filters,'button',group);
   button.setAttribute('aria-pressed',String(group==='كل الأنشطة'));
   button.setAttribute('aria-controls','lesson-list');
   button.onclick=()=>{
     for(const other of filters.children)other.setAttribute('aria-pressed',String(other===button));
-    for(const card of lessonList.children)card.hidden=group!=='كل الأنشطة'&&card.dataset.group!==group;
+    for(const card of lessonList.children)card.hidden=group!=='كل الأنشطة'&&subjectNames[subjectLessons[card.dataset.lesson].sub]!==group;
   };
 }
 

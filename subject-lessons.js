@@ -424,3 +424,9 @@ registerCityTranslations([
  ['يحسب القيمتين بوحدتهما الصحيحة ويعلّل اختياره من البيانات.','Calculates both values with units and justifies the choice with data.','Обчислює обидва значення з одиницями й обґрунтовує вибір даними.']
 ]);
 document.addEventListener('DOMContentLoaded',()=>{const id=new URLSearchParams(location.search).get('lesson');if(!modal.open&&id)openSubjectLesson(id)});
+registerCityTranslations([
+ ['تصفية الأنشطة حسب المادة','Filter activities by subject','Фільтрувати завдання за предметом'],
+ ['أدوات فرق المدينة','City team tools','Інструменти міських команд'],
+ ['إعداد خطة المؤسسة','Plan the school day','Планування роботи закладу'],
+ ['معاينة غلاف التقرير','Preview report cover','Переглянути обкладинку звіту']
+]);

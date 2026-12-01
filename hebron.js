@@ -68,11 +68,15 @@
     }catch{receipt.textContent=badReport}
     upload.value='';
   };
-  teamInbox(exchange.parentElement,sectors,places,r=>{
+  const teamTools=document.createElement('section');teamTools.className='city-services';controls.before(teamTools);
+  el(teamTools,'h3','أدوات فرق المدينة');teamTools.append(exchange);
+  teamInbox(teamTools,sectors,places,r=>{
     if(place.value!==r.place){place.value=r.place;for(const k of hebronSectors)checks[k].checked=false}
     checks[r.sector].checked=r.active;draw();out.scrollIntoView({block:'start'});
   });
-  worksheet(host);
+  worksheet(teamTools);
+  const planTitle=document.createElement('h3');planTitle.textContent='إعداد خطة المؤسسة';controls.before(planTitle);
+  const resultTitle=document.createElement('h3');resultTitle.textContent=txt.summary;out.before(resultTitle);
   const values=()=>({place:place.value,slot:Number(slot.value),alerts:hebronSectors.filter(k=>checks[k].checked)});
   function notice(node,input,label){
     node.replaceChildren();el(node,'strong',label);el(node,'p',places[input.place]);const d=hebronDecision(input);

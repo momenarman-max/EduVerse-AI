@@ -53,7 +53,7 @@ function openExperimentReport(initialActivity){
   close.onclick=()=>viewer.close();
   make(viewer,'h2','تقرير التجارب').id='experiment-title';
   make(viewer,'p','صور من محاولات نور التجريبية على المنصة.');
-  const cover=make(viewer,'img');
+  const cover=document.createElement('img');
   cover.className='report-cover';
   const tools=make(viewer,'div');tools.className='report-tools';
   const picker=make(make(tools,'label','اختر النشاط'),'select');
@@ -73,6 +73,10 @@ function openExperimentReport(initialActivity){
     button.onclick=()=>render(index);
     return button;
   });
+  const preview=make(viewer,'details');preview.className='cover-preview';make(preview,'summary','معاينة غلاف التقرير');preview.append(cover);
+  preview.open=true;
+  const layout=make(viewer,'div');layout.className='report-layout';
+  const evidence=make(layout,'div');evidence.append(stages,figure);layout.append(preview);
   let selectedStage=0;
   function render(index){
     selectedStage=index;
