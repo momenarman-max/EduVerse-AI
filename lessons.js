@@ -118,8 +118,8 @@ function lessonCard(entry){
     const writing=id==='shelter', log=state.lessons[id];
     const completed=writing?Boolean(independentShelter()):Boolean(log?.transfer);
     const started=writing?Boolean(state.draft):Boolean(log?.first);
-    button.textContent=completed?'اعرض نتيجتي':started?'تابع النشاط':'ابدأ النشاط';
-    button.onclick=completed?()=>teacherView(id):writing?run:()=>startCase(id);
+    button.textContent=completed?'اعرض نتيجتي':started?'تابع النشاط':'ابدأ الدرس';
+    button.onclick=completed?()=>teacherView(id):started?(writing?run:()=>startCase(id)):()=>openSubjectLesson(id);
   }
   refreshAction();
   make(card,'button','رابط النشاط').onclick=()=>shareActivity(id);

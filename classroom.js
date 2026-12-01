@@ -124,10 +124,12 @@ function classroom(){
   const tools=el('div',''),summary=el('div',''),individual=el('div',''),later=el('div','');
   while(toolsStart.nextElementSibling!==status)tools.append(toolsStart.nextElementSibling);
   status.after(nav);summary.append(overview);individual.append(filters,detail);
-  const groups=[[summary,'ملخّص الصف'],[individual,'سجلّ الطالب'],[later,'المتابعة والتعويض'],[tools,'أدوات المعلّم']];
+  const library=el('div','');teacherSubjectLibrary(library);
+  const intro=document.createElement('p');intro.textContent='حضّر الحصّة حسب المادة، أو افتح سجلّ الطالب لمراجعة إجابته المستقلة.';status.before(intro);
+  const groups=[[summary,'ملخّص الصف'],[library,'دروس المواد'],[individual,'سجلّ الطالب'],[later,'المتابعة والتعويض'],[tools,'أدوات المعلّم']];
   const choose=target=>groups.forEach(([node],i)=>{node.hidden=node!==target;nav.children[i].setAttribute('aria-pressed',String(node===target))});
   for(const [node,label] of groups)make(nav,'button',label).onclick=()=>choose(node);
-  choose(summary);
+  choose(new URLSearchParams(location.search).get('tab')==='lessons'?library:summary);
   worksheet(tools);powerEntry(tools,'teacher');
   const practice=teacherPractice(overview,filters);
   const upcoming=document.createElement('section');
