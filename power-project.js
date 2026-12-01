@@ -72,7 +72,7 @@ async function openPowerProject(role){
   }catch{status.textContent='تعذّر تحميل التحدّي. تحقّق من الاتصال وصلاحية الحساب.'}
 }
 document.addEventListener('DOMContentLoaded',()=>{
-  powerEntry(document.querySelector('[data-lesson="energy"]'),'student');
+  powerEntry(document.querySelector('[data-lesson="energy"] .lesson-actions'),'student');
   powerEntry(document.querySelector('#hebron .city-services')||document.querySelector('#hebron'),'team');
   if(learner&&sessionStorage.getItem('power-login')){sessionStorage.removeItem('power-login');openPowerProject('student')}
 });

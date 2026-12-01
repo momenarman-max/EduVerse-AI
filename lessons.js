@@ -109,7 +109,8 @@ function lessonCard(entry){
   card.dataset.lesson=id;
 
   make(card,'small',subjectNames[subjectLessons[id].sub]+' · '+domain);make(card,'h3',title);make(card,'p',skill);
-  const button=make(card,'button');
+  const actions=make(card,'div');actions.className='lesson-actions';
+  const button=make(actions,'button');
   function refreshAction(){
     const writing=id==='shelter', log=state.lessons[id];
     const completed=writing?Boolean(independentShelter()):Boolean(log?.transfer);
@@ -118,7 +119,7 @@ function lessonCard(entry){
     button.onclick=completed?()=>teacherView(id):started?(writing?run:()=>startCase(id)):()=>openSubjectLesson(id);
   }
   refreshAction();
-  make(card,'button','رابط النشاط').onclick=()=>shareActivity(id);
+  make(actions,'button','رابط النشاط').onclick=()=>shareActivity(id);
   catalogueActions.push(refreshAction);
 }
 catalogue.forEach(lessonCard);

@@ -1,7 +1,7 @@
 const extraActivities={
   "waitmean": {
     "sub": "math",
-    "art": "crisis",
+    "art": "bus",
     "title": "متوسط انتظار الحافلة",
     "domain": "المواصلات",
     "idea": "لإيجاد المتوسط، اجمع أزمنة الانتظار واقسم على عدد الرحلات.",
@@ -96,9 +96,10 @@ function extraTeacher(host,id){
 for(const [id,lesson] of Object.entries(extraActivities)){
   const card=make(document.querySelector('#lesson-list'),'article');card.dataset.lesson=id;
   make(card,'small',subjectNames[lesson.sub]+' · '+lesson.domain);make(card,'h3',lesson.title);make(card,'p',lesson.idea);
-  make(card,'button','ابدأ الدرس').onclick=()=>openSubjectLesson(id);
+  const actions=make(card,'div');actions.className='lesson-actions';
+  make(actions,'button','ابدأ الدرس').onclick=()=>openSubjectLesson(id);
   const url=new URL(location.pathname,location.origin);url.searchParams.set('lesson',id);
-  const link=make(card,'a','رابط النشاط');link.href=url.href;link.className='extra-link';
+  const link=make(actions,'a','رابط النشاط');link.href=url.href;link.className='extra-link';
 }
 document.addEventListener('DOMContentLoaded',()=>{const id=sessionStorage.getItem('extra-resume');sessionStorage.removeItem('extra-resume');if(learner&&Object.hasOwn(extraActivities,id))extraApplication(id)});
 registerCityTranslations([["الاختيار يحتاج مراجعة","Choice needs review","Вибір потребує перегляду"]]);

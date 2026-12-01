@@ -22,7 +22,13 @@ const storyArt=(()=>{
      readerLayer('book',cover+circle(119,173,10,gold)+circle(226,164,10,gold))+'</span></span>';
  }
  const school=rect(84,115,170,98,10,'#ffe19d')+path('M75 117 L168 58 265 117Z',pink)+rect(152,164,30,49,9,violet)+rect(100,135,30,25,5,blue)+rect(209,135,30,25,5,blue)+circle(169,122,15,'white')+path('M169 112 V122 L178 125')+path('M168 60 V33 L202 42 169 50',green);
- const shapes={energy:path('M165 43 L101 148 H145 L130 218 225 103 H173 L190 43Z',gold),water:path('M166 45 Q83 132 107 177 Q129 219 172 215 Q225 209 229 157 Q230 129 166 45Z',blue)+face(166,150),waste:rect(116,85,103,127,16,green)+rect(104,74,128,18,8,'#5ec66a')+path('M146 68 Q163 42 188 68')+face(167,136),health:rect(95,97,147,107,17,pink)+path('M132 94 V78 Q132 65 146 65 H186 Q199 65 199 79 V96')+path('M153 116 H177 V133 H195 V155 H177 V172 H153 V155 H136 V133 H153Z','white'),crisis:path('M161 57 Q168 44 178 57 L243 176 Q250 192 233 193 H99 Q84 192 92 176Z',gold)+rect(160,95,17,51,8,ink)+circle(169,166,6,ink),shelter:path('M75 143 Q90 72 169 74 Q237 72 260 143 Q235 126 214 145 Q193 125 169 145 Q142 126 120 145 Q99 126 75 143Z',violet)+path('M169 145 V198 Q168 231 143 207')};
+ // A bus at its stop marks the transport statistics lesson.
+ const bus=rect(79,106,147,78,16,'#78ceb4')+rect(89,119,44,30,5,'#e6f7ff')+
+   rect(142,119,36,30,5,'#e6f7ff')+rect(187,119,27,53,5,'#e6f7ff')+
+   path('M90 160 H174')+circle(111,184,13,ink)+circle(196,184,13,ink)+
+   circle(111,184,5,'white')+circle(196,184,5,'white')+
+   path('M243 108 V193 M233 194 H253')+circle(243,89,24,'#fff5ce')+path('M243 75 V89 L253 95');
+ const shapes={bus,energy:path('M165 43 L101 148 H145 L130 218 225 103 H173 L190 43Z',gold),water:path('M166 45 Q83 132 107 177 Q129 219 172 215 Q225 209 229 157 Q230 129 166 45Z',blue)+face(166,150),waste:rect(116,85,103,127,16,green)+rect(104,74,128,18,8,'#5ec66a')+path('M146 68 Q163 42 188 68')+face(167,136),health:rect(95,97,147,107,17,pink)+path('M132 94 V78 Q132 65 146 65 H186 Q199 65 199 79 V96')+path('M153 116 H177 V133 H195 V155 H177 V172 H153 V155 H136 V133 H153Z','white'),crisis:path('M161 57 Q168 44 178 57 L243 176 Q250 192 233 193 H99 Q84 192 92 176Z',gold)+rect(160,95,17,51,8,ink)+circle(169,166,6,ink),shelter:path('M75 143 Q90 72 169 74 Q237 72 260 143 Q235 126 214 145 Q193 125 169 145 Q142 126 120 145 Q99 126 75 143Z',violet)+path('M169 145 V198 Q168 231 143 207')};
  return id=>id==='home'?reader():'<svg class="story-art" viewBox="0 0 340 270" aria-hidden="true" focusable="false"><g stroke="'+ink+'" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">'+sparkle(77,90)+sparkle(263,174)+(id==='school'?school:shapes[id]||school)+path('M105 249 H230','#fff')+'</g></svg>';
 })();
 registerCityTranslations([

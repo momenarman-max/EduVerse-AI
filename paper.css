@@ -53,8 +53,8 @@ body .role-doors h2{font-size:clamp(36px,4vw,52px)}
 body #lessons{max-width:960px;margin-inline:auto}
 body #lessons>.story-back{border:0;padding:4px 0;text-decoration:underline;text-underline-offset:4px}
 body .lesson-filters{padding-block:12px;border-block:1px solid var(--ui-edge);margin-block:20px 4px}
-body #lesson-list article button+button{margin-inline-start:6px}
-body #lesson-list article button:not(:first-of-type){font-size:15px}
+
+
 body #panel .class-sync{font-size:14px;color:var(--ui-muted);margin-block:8px 16px}.class-sync a{display:inline-block;color:var(--ui-link);margin-inline-start:12px;text-decoration:underline}
 .class-desk{display:grid;grid-template-columns:minmax(138px,.32fr) minmax(0,1fr);align-items:start;gap:clamp(16px,3vw,28px)}
 body .class-desk .teacher-sections{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:0;padding:0;border:0;background:white}
@@ -78,7 +78,7 @@ body .offline-task :is(button,select,input){min-height:44px}.offline-task textar
  body .class-desk .teacher-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;border-bottom:1px solid var(--ui-edge);padding-bottom:12px;margin-bottom:16px}
  body #panel .class-desk .teacher-sections button{text-align:center;padding:7px 4px;font-size:14px}
  .cover-preview{margin-top:16px}.city-services>details{flex-basis:100%}
- body #lesson-list article>button{min-height:40px}body .lesson-filters{gap:6px}
+ body .lesson-filters{gap:6px}
 }
 .extra-link{display:inline-block;margin-inline-start:10px;color:var(--ui-link);font-weight:700;text-decoration:underline}.subject-lesson form textarea{width:100%;min-height:6rem}.subject-lesson form label{display:grid;gap:6px;margin-block:12px}
 .demo-link{display:inline-block;color:var(--ui-link);font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:8px 12px}.sample-class article,.class-example{border:2px solid var(--ui-edge);border-radius:12px;padding:12px 16px;margin-block:10px;background:white}.sample-class article h4{margin:0 0 4px}.sample-class article p{margin:0}.sample-class select{max-width:100%;width:100%}.class-example summary{cursor:pointer;color:var(--ui-link);font-weight:700}
