@@ -50,8 +50,11 @@ const storyArt=(()=>{
      detail:path('M153 116 H177 V133 H195 V155 H177 V172 H153 V155 H136 V133 H153Z','white')
    },
    crisis:{
-     body:path('M161 57 Q168 44 178 57 L243 176 Q250 192 233 193 H99 Q84 192 92 176Z',gold),
-     detail:rect(160,95,17,51,8,ink)+circle(169,166,6,ink)
+     body:rect(101,115,13,92,5,'#8ea8b5')+rect(218,115,13,92,5,'#8ea8b5')+
+       rect(87,202,40,9,4,ink)+rect(204,202,40,9,4,ink)+rect(79,118,174,41,7,'#fff6df')+
+       circle(207,78,36,'#86d8dc')+circle(207,78,29,'#fffdf6'),
+     detail:path('M90 152 L109 125 H128 L109 152Z M141 152 L160 125 H179 L160 152Z M192 152 L211 125 H230 L211 152Z','#ed9447')+
+       path('M207 58 V78 L222 85')+circle(207,78,3,ink)
    },
    shelter:{
      body:path('M169 140 V198 Q168 231 143 207')+path('M75 143 Q90 72 169 74 Q237 72 260 143 Q235 126 214 145 Q193 125 169 145 Q142 126 120 145 Q99 126 75 143Z',violet),
