@@ -1,5 +1,6 @@
 // A class has its own roster. Global activity submissions stay in the existing reports.
 function roomLearnerState(s,hasTicket){
+  if(s.practice?.follow){const result=s.practice.follow.result;return [result?(result.correct?'done':'review'):'waiting',roomPracticeStatus(s.practice),result&&!result.correct?'راجع حلّ التمرين مع الطالب':'']}
   if(s.practice){const r=s.practice.result;return [r?(r.correct?'done':'review'):'waiting',roomPracticeStatus(s.practice),r&&!r.correct?'راجع حلّ التمرين مع الطالب':'']}
   const road=s.lab||{};
   if(s.exit&&!s.assessment)return ['review','تفسير بانتظار التقييم','راجع تفسير سؤال الخروج'];
@@ -39,7 +40,10 @@ function mountTeacherDesk(host,begin){
       const row=make(list,'div');row.className='pulse-row';row.dataset.state=r.state;
       const group=make(row,'div');const name=make(group,'strong',r.name);name.translate=guest;
       if(guest)make(group,'small',subjectLessons[r.lesson].title);
-      make(row,'span',r.label);
+      if(r.canHint)roomButton(row,r.label,()=>{
+        const info=targeted.querySelector('[data-learner="'+r.id+'"] .hint-preview');
+        if(info){info.parentElement.closest('details').open=true;info.open=true;info.scrollIntoView({block:'center'});info.querySelector('button').focus({preventScroll:true})}
+      });else make(row,'span',r.label);
       roomButton(row,'التفاصيل',r.open);
     }
   }
@@ -76,11 +80,11 @@ function mountTeacherDesk(host,begin){
       const data=await roomApi('review',selected);if(stale())return;
       source.textContent='رمز الحصّة · '+selected;
       const next=data.students.map(s=>{const [state,label,step]=roomLearnerState(s,!!data.ticket);
-        return {id:s.id,name:s.name,state,label,step,open:()=>reviewRoom(data.room.code,s.id)}});
+        return {id:s.id,name:s.name,state,label,step,canHint:s.practice?.energy&&s.practice.result&&!s.practice.result.correct&&!s.practice.follow,open:()=>reviewRoom(data.room.code,s.id)}});
       next.sort((a,b)=>({review:0,waiting:1,done:2}[a.state]-{review:0,waiting:1,done:2}[b.state])||a.name.localeCompare(b.name));
       const key=selected+JSON.stringify([next,data.students.map(s=>[s.id,s.mistake,s.practice,s.lab?.energy?.reason||s.initial?.reason]),data.issues])+Boolean(data.ticket);if(key===version)return;version=key;
       const code=data.room.code;
-      drawRoomPractice(targeted,data.issues,data.students,async key=>{await roomApi('send-practice',code,{key});if(selected===code)await refresh(true)});
+      drawRoomPractice(targeted,data.issues,data.students,async key=>{await roomApi('send-practice',code,{key});if(selected===code)await refresh(true)},async student=>{await roomApi('send-energy-hint',code,{id:student.id});if(selected===code)await refresh(true)});
       const tally=new Map();for(const r of next)if(r.step)tally.set(r.step,(tally.get(r.step)||0)+1);
       const topStep=[...tally].sort((a,b)=>b[1]-a[1])[0]?.[0];
       const first=topStep?next.find(r=>r.step===topStep):null;

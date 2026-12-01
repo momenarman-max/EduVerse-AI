@@ -154,3 +154,12 @@ body #panel .selected-learner{border-color:#71a644;background:#f5faef}
 .practice-person small{display:block}.practice-tag{font-size:.9rem;color:#4e604d}.practice-tag[data-state=ok]{color:#16623b}.practice-tag[data-state=again]{color:#89401d}
 .practice-evidence{display:flex;gap:.4em;flex-wrap:wrap;grid-column:1/-1}.practice-evidence strong{margin-inline-start:auto}.practice-prompt{line-height:1.7}
 @media(max-width:480px){.practice-person{grid-template-columns:1fr}.practice-evidence strong{margin:0}}
+
+.energy-attempts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+.energy-attempts section{background:#f5f8f2;padding:.8rem;border:1px solid #dce7d8;border-radius:.65rem}
+.energy-attempts section:last-child{background:#edf5e6}
+body #panel .energy-attempts h5{font-size:1rem;margin:0 0 .45rem;color:#335137}
+.energy-attempts section div{display:flex;align-items:baseline;gap:.35em;flex-wrap:wrap}
+.energy-attempts section small{display:inline}
+.pulse-practice .hint-preview{max-width:32rem;margin:0}.hint-preview summary{font-weight:bold;color:#804018}
+@media(max-width:620px){.energy-attempts{grid-template-columns:1fr}}

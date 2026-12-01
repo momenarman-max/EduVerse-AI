@@ -5,7 +5,7 @@ async function lessonSessions(req,url,bucket,owner){
   const read=async k=>(await bucket.get(root+k))?.json();
   const write=(k,data,first=false)=>bucket.put(root+k,JSON.stringify(data),first?{onlyIf:{etagDoesNotMatch:'*'}}:undefined);
   async function list(prefix){let cursor,rows=[];do{const page=await bucket.list({prefix:root+prefix,cursor});rows.push(...await Promise.all(page.objects.map(async o=>(await bucket.get(o.key))?.json())));cursor=page.truncated?page.cursor:undefined}while(cursor);return rows.filter(Boolean)}
-  if(['create','list','review','ticket','verify','assess','send-practice','field-note'].includes(action)&&!owner)return json({},403);
+  if(['create','list','review','ticket','verify','assess','send-practice','send-energy-hint','field-note'].includes(action)&&!owner)return json({},403);
   let d={};if(req.method==='POST'){
     if(req.headers.get('origin')!==url.origin)return json({},403);
     const raw=await req.text();if(raw.length>4000)return json({},413);
@@ -46,7 +46,17 @@ async function lessonSessions(req,url,bucket,owner){
   async function targetFor(id){
     const task=await read(path+'practice/'+id);
     if(!task)return null;
-    return {...practicePrompt(task.key),sent:task.sent,result:await read(path+'practice-answer/'+id)};
+    const result=await read(path+'practice-answer/'+id);
+    const prompt=practicePrompt(task.key);
+    let follow=null;
+    if(prompt.energy&&result&&!result.correct){
+      const hint=await read(path+'energy-hint/'+id);
+      if(hint){
+        const [started,solo]=await Promise.all([read(path+'energy-solo-start/'+id),read(path+'energy-solo-result/'+id)]);
+        follow={sent:hint.time,started:started?.time,result:solo};
+      }
+    }
+    return {...prompt,sent:task.sent,result,follow};
   }
   if(action==='review'||action==='send-practice'){
     const people=await list(path+'people/');
@@ -66,6 +76,13 @@ async function lessonSessions(req,url,bucket,owner){
     }
     return json({room,ticket,notice,issues,fieldNote:room.field?await read(path+'field-note'):null,active:!!active,students});
   }
+  if(action==='send-energy-hint'){
+    if(room.lesson!=='energy'||typeof d.id!=='string'||!/^[a-f0-9]{64}$/.test(d.id))return json({},400);
+    const task=await targetFor(d.id);
+    if(!task?.energy||!task.result||task.result.correct)return json({},409);
+    await write(path+'energy-hint/'+d.id,{time:Date.now()},true);
+    return json({ok:true});
+  }
   if(action==='assess'){
     if(!/^[a-f0-9]{64}$/.test(d.id)||!['understood','again'].includes(d.result)||!await read(path+'exit/'+d.id))return json({},400);
     await write(path+'assess/'+d.id,d.result);return json({ok:true});
@@ -75,6 +92,16 @@ async function lessonSessions(req,url,bucket,owner){
   const personKey=path+'people/'+id;
   if(action==='join'){if(!textOk(d.name,60))return json({},400);await write(personKey,{id,name:room.field?'ط-'+id.slice(0,6).toUpperCase():d.name.trim()},true);return json({ok:true})}
   if(!await read(personKey))return json({},403);
+  if(action==='start-energy-solo'||action==='answer-energy-solo'){
+    const hint=await read(path+'energy-hint/'+id);
+    if(room.lesson!=='energy'||!hint)return json({},409);
+    if(action==='start-energy-solo'){
+      await write(path+'energy-solo-start/'+id,{time:Date.now()},true);return json({ok:true});
+    }
+    if(!await read(path+'energy-solo-start/'+id))return json({},409);
+    const result=scoreRoomSoloEnergy(d);if(!result)return json({},400);
+    await write(path+'energy-solo-result/'+id,result,true);return json(await read(path+'energy-solo-result/'+id));
+  }
   if(action==='answer-practice'){
     const task=await read(path+'practice/'+id);
     if(!task||task.key!==d.key)return json({},409);

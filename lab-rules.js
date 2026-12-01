@@ -22,3 +22,13 @@ function roadStageAllowed(stage,lab,now){
   if(stage==='independent')return !!(lab.first?.correct||lab.corrected?.correct);
   return stage==='delayed'&&!!lab.independent&&now>=lab.independent.time+roadDelay;
 }
+
+
+// The check uses different readings and reverses the higher-energy building.
+const roomEnergyHint='القدرة بالكيلوواط بتخبرك بسرعة استهلاك الجهاز للطاقة. الطاقة بالكيلوواط ساعة بتخبرك كم استهلك خلال التشغيل. اضرب قدرة كل جهاز بعدد ساعات تشغيله، ثم قارن الناتجين. مثلًا، مصباح قدرته ١ كيلوواط يعمل ٣ ساعات يستهلك ٣ كيلوواط ساعة.';
+const roomSoloEnergy={key:'energy-solo-v1',energy:true,prompt:'في يوم جديد، اشتغل جهاز المكتبة بقدرة ٣ كيلوواط لمدة ٦ ساعات، وجهاز المسرح بقدرة ٧ كيلوواط لمدة ساعتين. كم استهلك كل مبنى، وأيّهما استهلك طاقة أكثر؟',choices:['المكتبة','المسرح','الاستهلاك متساوٍ']};
+function scoreRoomSoloEnergy(data){
+  if(data.key!==roomSoloEnergy.key||![0,1,2].includes(data.choice)||![data.library,data.theatre].every(x=>Number.isSafeInteger(x)&&x>=0&&x<=99999))return null;
+  const {choice,library,theatre}=data;
+  return {choice,library,theatre,correct:choice===0&&library===18&&theatre===14,time:Date.now()};
+}

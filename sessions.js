@@ -86,8 +86,14 @@ async function studentRoom(code){
   await roomApi('join',code,{name:identity.name});localStorage.setItem('recent-room-'+identity.token,code);
   const data=await roomApi('mine',code),{room,ticket,initial,exit,notice}=data,l=subjectLessons[room.lesson];show('حصّتي');const h=el('section','');h.className='room-panel';roomHeading(h,room);
   const practiceArea=make(h,'section');
-  const openPractice=task=>studentRoomPractice(practiceArea,task,async answer=>{await roomApi('answer-practice',code,answer);await studentRoom(code)});
+  const submit=async(action,body)=>{await roomApi(action,code,body);await studentRoom(code)};
+  const openPractice=task=>{
+    practiceArea.replaceChildren();
+    if(task.follow)studentEnergyFollow(practiceArea,task,()=>submit('start-energy-solo',{}),answer=>submit('answer-energy-solo',answer));
+    else studentRoomPractice(practiceArea,task,answer=>submit('answer-practice',answer));
+  };
   if(data.practice)openPractice(data.practice);
+  if(data.practice?.follow?.started&&!data.practice.follow.result)return;
   if(data.active){const a=make(h,'article');make(a,'h4','خطة استمرارية التعليم المعتمدة');const decision=hebronDecision(notice);const modes={onsite:'الحضور في الموعد',delay:'تأخير الموعد',offline:'مهمّة دون اتصال',hold:'انتظار تعليمات المؤسسة',remote:'تعليم إلكتروني',reschedule:'إعادة جدولة اللقاء'};
     make(a,'p',modes[decision.mode]+' · '+subjectLessons[notice.subject].title+(decision.hour?' · '+decision.hour+':00':''));
     if(decision.mode==='offline'&&notice.subject==='energy')make(a,'a','افتح مهمّة الطاقة التعويضية').href='/energy-task.html';
@@ -104,13 +110,17 @@ async function studentRoom(code){
   }
   roomButton(h,'تحديث الحصّة',()=>studentRoom(code));
   if(initial||Object.values(data.lab).some(Boolean)){
-    let hasPractice=!!data.practice,hasTicket=!!ticket,loading=false;
+    let practice=data.practice,hasTicket=!!ticket,loading=false;
     const timer=setInterval(async()=>{
-      if(!h.isConnected||!modal.open||hasTicket&&hasPractice){clearInterval(timer);return}
+      if(!h.isConnected||!modal.open||hasTicket&&practice&&(!practice.energy||practice.result?.correct||practice.follow?.result)){clearInterval(timer);return}
       if(loading||document.hidden)return;loading=true;
       try{
         const fresh=await roomApi('mine',code);if(!h.isConnected||!modal.open)return;
-        if(!hasPractice&&fresh.practice){hasPractice=true;openPractice(fresh.practice)}
+        if(fresh.practice&&JSON.stringify(fresh.practice)!==JSON.stringify(practice)){
+          practice=fresh.practice;
+          if(practice.follow?.started&&!practice.follow.result){clearInterval(timer);await studentRoom(code);return}
+          openPractice(practice);
+        }
         if(!hasTicket&&fresh.ticket){hasTicket=true;roomButton(h,'وصل سؤال الخروج · افتحه',()=>studentRoom(code))}
       }catch{}finally{loading=false}
     },5000);

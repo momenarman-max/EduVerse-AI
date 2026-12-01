@@ -1,7 +1,29 @@
 function roomPracticeStatus(practice){
+  if(practice.follow){const f=practice.follow;
+    if(f.result)return f.result.correct?'حلّ المسألة الجديدة لحاله':'تعثّر في المسألة الجديدة';
+    return f.started?'يحلّ المسألة الجديدة':'أُرسل التلميح';
+  }
   return practice.result?(practice.result.correct?'تحسّن في التمرين':'ما زال بحاجة لشرح'):'بانتظار حلّ التمرين';
 }
-function drawRoomPractice(host,issues,students,send){
+function energyAttemptComparison(row,s){
+  const task=s.practice,f=task.follow;
+  const grid=make(row,'div');grid.className='energy-attempts';
+  const first=make(grid,'section');make(first,'h5','إجابة النشاط');
+  const lab=s.lab?.energy;
+  if(lab){make(first,'strong',lab.report.devices[lab.choice]?.name||'الاستهلاك متساوٍ');make(first,'p',lab.reason).translate=false}
+  else if(s.initial)make(first,'p',s.initial.reason).translate=false;
+  function resultCard(title,result){
+    const card=make(grid,'section');make(card,'h5',title);
+    make(card,'p',title==='التمرين قبل التلميح'?task.prompt:roomSoloEnergy.prompt);
+    if(!result){make(card,'p','بانتظار التسليم');return}
+    make(card,'strong',task.choices[result.choice]);
+    for(const [label,value] of [['المكتبة',result.library],['المسرح',result.theatre]]){
+      const line=make(card,'div');make(line,'span',label);make(line,'b',String(value));make(line,'small','كيلوواط ساعة');
+    }
+  }
+  resultCard('التمرين قبل التلميح',task.result);resultCard('مسألة جديدة بدون تلميح',f.result);
+}
+function drawRoomPractice(host,issues,students,send,sendHint){
   const expanded=new Set([...host.querySelectorAll('details[open]')].map(n=>n.dataset.key));
   host.replaceChildren();
   const byKey=new Map(issues.map(item=>[item.key,item]));
@@ -18,9 +40,19 @@ function drawRoomPractice(host,issues,students,send){
     for(const s of group){
       const row=make(details,'div');row.className='practice-person';const who=make(row,'div');
       make(who,'strong',s.name).translate=false;
-      const why=s.lab?.energy?.reason||s.initial?.reason||s.lab?.first?.answer;if(why)make(who,'small',why).translate=false;
-      const practice=s.practice,tag=make(row,'strong',practice?roomPracticeStatus(practice):'لم يُرسل بعد');tag.className='practice-tag';tag.dataset.state=practice?.result?(practice.result.correct?'ok':'again'):'pending';
-      if(practice?.result){
+      row.dataset.learner=s.id||s.name;
+      const why=s.practice?.follow?null:s.lab?.energy?.reason||s.initial?.reason||s.lab?.first?.answer;if(why)make(who,'small',why).translate=false;
+      const practice=s.practice;
+      if(practice?.energy&&practice.result&&!practice.result.correct&&!practice.follow){
+        const info=make(row,'details');info.className='hint-preview';info.dataset.key='hint-'+row.dataset.learner;info.open=expanded.has(info.dataset.key);
+        make(info,'summary','ما زال بحاجة لشرح');make(info,'p',roomEnergyHint);
+        roomButton(info,'أرسل التلميح لهذا الطالب',()=>sendHint(s));
+      }else{
+        const tag=make(row,'strong',practice?roomPracticeStatus(practice):'لم يُرسل بعد');tag.className='practice-tag';
+        const result=practice?.follow?practice.follow.result:practice?.result;tag.dataset.state=result?(result.correct?'ok':'again'):'pending';
+      }
+      if(practice?.follow)energyAttemptComparison(row,s);
+      else if(practice?.result){
         const r=practice.result,evidence=make(row,'div');evidence.className='practice-evidence';
         if(item.energy){make(evidence,'span','المكتبة');make(evidence,'b',String(r.library));make(evidence,'span','والمسرح');make(evidence,'b',String(r.theatre));make(evidence,'span','كيلوواط ساعة')}
         make(evidence,'strong',item.choices[r.choice]);
@@ -29,8 +61,8 @@ function drawRoomPractice(host,issues,students,send){
     if(issues.some(i=>i.key===key)&&group.some(s=>!s.practice))roomButton(details,'أرسل التمرين للطلاب المحدّدين',()=>send(key));
   }
 }
-function studentRoomPractice(host,task,onAnswer){
-  const box=make(host,'article');box.className='room-practice-student';make(box,'h4','تمرين قصير من المعلّم');make(box,'p',task.prompt);
+function studentRoomPractice(host,task,onAnswer,title='تمرين قصير من المعلّم'){
+  const box=make(host,'article');box.className='room-practice-student';make(box,'h4',title);make(box,'p',task.prompt);
   if(task.result){make(box,'strong',roomPracticeStatus(task));return}
   const form=roomForm(box,'سلّم التمرين',async()=>{
     const data={key:task.key,choice:Number(choice.value)};
@@ -44,6 +76,12 @@ function studentRoomPractice(host,task,onAnswer){
   }
   const choice=pickField(fields,'اختياري',[['','اختر إجابة'],...task.choices.map((v,i)=>[String(i),v])]);choice.required=true;
 }
+function studentEnergyFollow(host,task,start,submit){
+  if(task.follow.result){make(host,'strong',roomPracticeStatus(task));return}
+  if(task.follow.started){studentRoomPractice(host,roomSoloEnergy,submit,'مسألة جديدة بدون تلميح');return}
+  const card=make(host,'article');card.className='room-energy-hint';make(card,'h4','تلميح المعلّم');make(card,'p',roomEnergyHint);
+  roomButton(card,'فهمت التلميح · افتح المسألة الجديدة',start);
+}
 function sampleEnergyPractice(host){
   const demo=make(host,'details');demo.className='practice-demo';make(demo,'summary','جرّب إرسال تمرين الطاقة');
   make(demo,'small','محاكاة حصّة طاقة ببيانات توضيحية');
@@ -54,7 +92,16 @@ function sampleEnergyPractice(host){
     sample[0].practice.result={choice:1,library:10,theatre:12,correct:true};sample[1].practice.result={choice:0,library:5,theatre:2,correct:false};draw();after.hidden=true;
   });
   after.hidden=true;
-  function draw(){drawRoomPractice(area,[item],sample,()=>{for(const s of sample)s.practice={...item};draw();after.hidden=false})}
+  const preview=make(demo,'section');
+  function showLearner(s){
+    preview.replaceChildren();make(preview,'h4','شاشة لينا التجريبية');
+    studentEnergyFollow(preview,s.practice,()=>{s.practice.follow.started=Date.now();draw();showLearner(s)},answer=>{
+      s.practice.follow.result=scoreRoomSoloEnergy(answer);draw();preview.replaceChildren();
+    });
+  }
+  function draw(){drawRoomPractice(area,[item],sample,()=>{for(const s of sample)s.practice={...item};draw();after.hidden=false},s=>{
+    s.practice.follow={sent:Date.now()};draw();showLearner(s);preview.scrollIntoView({block:'center'});
+  })}
   draw();
 }
 registerCityTranslations([
@@ -89,4 +136,16 @@ registerCityTranslations([
   ['استهلاك المكتبة بالكيلوواط ساعة','Library energy in kWh','Споживання бібліотеки у кВт·год'],
   ['استهلاك المسرح بالكيلوواط ساعة','Theatre energy in kWh','Споживання театру у кВт·год'],
   ['والمسرح','and theatre','і театр']
+]);
+
+registerCityTranslations([
+ [roomEnergyHint,'Power, in kilowatts, tells you how fast a device uses energy. Energy, in kilowatt-hours, tells you how much it used while running. Multiply each device’s power by its running time, then compare the totals. A 1 kW lamp running for 3 hours uses 3 kWh.','Потужність у кіловатах показує, як швидко прилад споживає енергію. Енергія у кіловат-годинах показує, скільки він спожив за час роботи. Помнож потужність кожного приладу на час роботи й порівняй результати. Лампа потужністю 1 кВт за 3 години споживає 3 кВт·год.'],
+ [roomSoloEnergy.prompt,'On a new day, the library device ran at 3 kW for 6 hours and the theatre device at 7 kW for 2 hours. How much energy did each use, and which used more?','Іншого дня прилад бібліотеки потужністю 3 кВт працював 6 годин, а театру потужністю 7 кВт — 2 години. Скільки енергії спожив кожен і який спожив більше?'],
+ ['أرسل التلميح لهذا الطالب','Send this learner the hint','Надіслати підказку цьому учневі'],
+ ['أُرسل التلميح','Hint sent','Підказку надіслано'],['يحلّ المسألة الجديدة','Working on the new problem','Виконує нове завдання'],
+ ['حلّ المسألة الجديدة لحاله','Solved the new problem independently','Самостійно розв’язано нове завдання'],
+ ['تعثّر في المسألة الجديدة','Needs help with the new problem','Потрібна допомога з новим завданням'],
+ ['إجابة النشاط','Original response','Початкова відповідь'],['التمرين قبل التلميح','Practice before the hint','Вправа до підказки'],
+ ['مسألة جديدة بدون تلميح','New problem without hints','Нове завдання без підказок'],['تلميح المعلّم','Teacher’s hint','Підказка вчителя'],
+ ['فهمت التلميح · افتح المسألة الجديدة','Open the new problem','Відкрити нове завдання'],['شاشة لينا التجريبية','Lina’s demo view','Демонстраційний екран Ліни']
 ]);
