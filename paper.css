@@ -169,3 +169,12 @@ body #panel .energy-attempts h5{font-size:1rem;margin:0 0 .45rem;color:#335137}
 
 .decision-review{grid-column:1/-1;border-inline-start:4px solid #83a454;padding:.5rem .9rem;background:#f4f8ed}.decision-review h5{margin:.3rem 0;font-size:1rem}.decision-review p{margin:.25rem 0 .65rem}
 @media(min-width:1120px){.energy-attempts.with-decision{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+.energy-discussion{max-width:48rem;margin-inline:auto}.energy-discussion table{width:100%;border-collapse:collapse;table-layout:fixed;margin:1rem 0}
+.energy-discussion th,.energy-discussion td{padding:.6rem .3rem;text-align:center;border:1px solid #c7d7ba;overflow-wrap:anywhere}
+.energy-discussion thead th{background:#eff6e7}.energy-discussion td:last-child{background:#f5f9f1}
+body #panel .energy-discussion input{width:100%;max-width:6em;min-width:0;box-sizing:border-box;text-align:center}
+body #panel .energy-discussion input[aria-invalid=true]{border-color:#9d4220}
+body #panel .energy-discussion td button{margin:0;min-width:0}.energy-discussion .selected-building th,.energy-discussion td.selected-energy{background:#d9efb3;font-weight:800}
+.energy-discussion [role=status]:empty{display:none}.energy-discussion textarea{width:100%;box-sizing:border-box}
+@media(max-width:480px){.energy-discussion th,.energy-discussion td{padding:.45rem .2rem;font-size:.92rem}}

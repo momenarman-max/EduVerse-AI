@@ -74,7 +74,7 @@ function drawRoomPractice(host,issues,students,send,sendHint,schedule,sendDecisi
         if(canSendEnergyDecision(check?.result)){
           const next=make(row,'section');next.className='decision-review';
           make(next,'h5','وين رجعت الغلطة؟');make(next,'p',decisionDiagnosis(check.result));
-          make(next,'h5','اقتراح للحصّة الجاية');make(next,'p',decisionLessonFor(check.result));
+          make(next,'h5','اقتراح للحصّة الجاية');make(next,'p',decisionLessonFor(check.result));energyDiscussionLink(next);
           if(!check.decision)roomButton(next,'أرسل تمرينًا على اختيار الجهاز الأعلى قدرة',()=>sendDecision(s));
         }
         if(practice.follow.result?.correct&&!practice.follow.check)roomButton(row,'جدول متابعة بعد يومين',()=>schedule(s));

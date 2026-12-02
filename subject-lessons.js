@@ -380,6 +380,7 @@ function fillSubjectLesson(host,id,teacher){
   const lesson=subjectLessons[id];
   make(host,'h3',lesson.title);curriculumCard(host,id,teacher);
   make(host,'h4','الفكرة');make(host,'p',lesson.idea);
+  if(id==='energy')energyDiscussionLink(host);
   if(!teacher)lessonLab(host,id);
   const model=make(host,'section');model.className='worked-example';
   make(model,'h4','مثال محلول');make(model,'p',lesson.model);
