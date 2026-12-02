@@ -8,9 +8,9 @@ const roomExercises={
   road_clock:['خلط ساعة الفتح بمدّة الإغلاق',...drills.crisis_value.slice(2)],
   power_only:['اختيار الجهاز الأعلى قدرةً رغم استهلاكه طاقة أقلّ',...drills.energy_choice.slice(2)]
 };
-function classExercise(key){
+function classExercise(key,snapshot){
   const [label,prompt,choices,answer]=roomExercises[key]||drills[key].slice(1);
-  return {key,label,prompt,choices,answer,energy:['power_only','energy_choice'].includes(key)};
+  return {key,label,prompt,choices,answer,...(snapshot?drillFromReadings(key,snapshot):{}),energy:['power_only','energy_choice'].includes(key)};
 }
 function roomMistake(lesson,s){
   if(s.assessment==='understood')return null;
@@ -28,18 +28,19 @@ function roomMistake(lesson,s){
   if(!s.initial||s.initial.correct)return null;
   return lesson==='energy'?'power_only':roomExerciseKeys[lesson];
 }
-function practicePrompt(key){
-  const {answer,...item}=classExercise(key);return item;
+function practicePrompt(key,snapshot){
+  const {answer,results,...item}=classExercise(key,snapshot);return item;
 }
-function scoreRoomPractice(key,data){
-  const item=classExercise(key);
+function scoreRoomPractice(key,data,snapshot){
+  const item=classExercise(key,snapshot);
   if(!Number.isInteger(data.choice)||data.choice<0||data.choice>=item.choices.length)return null;
   let correct=data.choice===item.answer;
   const result={choice:data.choice};
   if(item.energy){
     if(![data.library,data.theatre].every(x=>Number.isFinite(x)&&x>=0&&x<=100000))return null;
     Object.assign(result,{library:data.library,theatre:data.theatre});
-    correct=correct&&data.library===10&&data.theatre===12;
+    const expected=item.results||readingRound('energy',[[5,2],[2,6]]).results;
+    correct=correct&&data.library===expected[0]&&data.theatre===expected[1];
   }
   return {...result,correct,time:Date.now()};
 }

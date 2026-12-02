@@ -50,7 +50,7 @@ for (const folder of ['activity-images','experiment-report','experiment-report/e
   for (const name of readdirSync(folder).filter(n => /\.(jpg|pdf)$/.test(n))) binary(folder + '/' + name);
 }
 
-const server = ['hebron-rules.js','energy-follow-server.js','signals.js','practice-server.js','power-project-server.js','lab-rules.js','room-practice-server.js','sessions-server.js','extension-server.js','sector-inbox-server.js','city-service.js','recall-server.js','asset-server.js','server-access.js','server.mjs'];
+const server = ['hebron-rules.js','energy-follow-server.js','signals.js','reading-rules.js','practice-server.js','power-project-server.js','lab-rules.js','room-practice-server.js','sessions-server.js','extension-server.js','sector-inbox-server.js','city-service.js','recall-server.js','asset-server.js','server-access.js','server.mjs'];
 const settings = {
   teacherOwnerEmail: (process.env.TEACHER_OWNER_EMAIL || '').trim().toLowerCase(),
   assets, binaryAssets, assetRevision: revision

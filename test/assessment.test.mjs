@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
 const context=vm.createContext({});
-for(const filename of ['signals.js','practice-server.js','lab-rules.js'])vm.runInContext(readFileSync(new URL('../'+filename,import.meta.url),'utf8'),context);
+for(const filename of ['signals.js','reading-rules.js','practice-server.js','lab-rules.js','room-practice-server.js'])vm.runInContext(readFileSync(new URL('../'+filename,import.meta.url),'utf8'),context);
 const {assessSolo,assessExplanation,learnerReadings,comparisonFacts,scoreRoomSoloEnergy}=context;
 test('original comparison recognises evidence, final weight used as gain, and unclear reasoning',()=>{
   assert.equal(assessExplanation('زاد الورق ٣٠، زاد الزجاج ١٠، وزن الزجاج النهائي ٩٠').kind,'supported');
@@ -33,4 +33,28 @@ test('solo variants are repeatable per learner and both materials can be the hea
 test('energy check uses issued readings and retains earlier fixed questions',()=>{
   assert.equal(scoreRoomSoloEnergy({key:'energy-solo-v1',choice:0,library:24,theatre:10},false,{libraryKW:3,libraryHours:8,theatreKW:5,theatreHours:2}).correct,true);
   assert.equal(scoreRoomSoloEnergy({key:'energy-solo-v1',choice:0,library:18,theatre:14}).correct,true);
+});
+
+test('the same operands determine each question, its numerical answers and its comparison',()=>{
+  const examples=[
+    ['water',[[600,14],[300,27]],[84,81],0],
+    ['energy',[[4,2],[3,5]],[8,15],1],
+    ['waste',[[21,61],[81,98]],[40,17],0],
+    ['health',[[11,12],[8,14]],[11,8],1],
+    ['crisis',[['08:48','09:15'],['09:33','10:22']],[27,49],1]
+  ];
+  for(const [id,data,values,choice] of examples){
+    const card=context.issuedRecall(id,data);
+    assert.deepEqual(Array.from(card.values),values);
+    assert.equal(card.choice,choice);
+    for(const number of data.flat())assert.ok(card.prompt.includes(String(number)));
+    const key=id+'_choice',snapshot={data,order:2};
+    const payload={choice,library:values[0],theatre:values[1]};
+    assert.ok(context.scoreRoomPractice(key,payload,snapshot).correct);
+    assert.equal(context.scoreRoomPractice(key,{...payload,choice:1-choice},snapshot).correct,false);
+    const numeric=context.drillFromReadings(id+'_value',snapshot);
+    assert.equal(Number(numeric.choices[numeric.answer]),values[0]);
+  }
+  const shelter=context.issuedRecall('shelter',[[63,8],[28,16]]);
+  assert.ok(shelter.prompt.includes('63'));assert.equal(shelter.values,undefined);
 });

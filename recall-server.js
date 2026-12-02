@@ -44,6 +44,26 @@ const followTasks={
     {prompt:'عند السوق ٧٥ منتظرًا لمدة ١٤ دقيقة، وعند الملعب ١٢٠ لمدة ٥ دقائق. اختر موقع المظلّة واكتب توصية مدعومة بدليل وتعليل.'}
   ]
 };
+// A missing snapshot identifies an assignment already issued with the original wording.
+function recallTaskFor(record,stage='initial'){
+  const id=record.activity,data=record.readings?.[stage];
+  return data?issuedRecall(id,data):stage==='initial'?recallTasks[id]:followTasks[id][stage==='repair'?0:1];
+}
+function issueRecallRows(id,previous=[]){
+  for(let i=0;i<12;i++){
+    const {data}=learnerRound(id,crypto.randomUUID());
+    if(!previous.some(old=>JSON.stringify(old)===JSON.stringify(data)))return data;
+  }
+  throw Error('Could not issue distinct readings');
+}
+function recallInbox(record,now){
+  return ['initial','repair','recheck'].flatMap(stage=>{
+    const state=stage==='initial'?record:record[stage];
+    if(!state||now<(state.due||record.due))return [];
+    const {prompt,labels}=recallTaskFor(record,stage);
+    return [{activity:record.activity,prompt,labels,status:state.status,recall:true,[stage]:true}];
+  });
+}
 async function recallRequest(req,url,bucket){
   const teacher=url.searchParams.has('class'),id=url.searchParams.get('activity'),method=req.method;
   if(method!=='GET'&&req.headers.get('Origin')!==url.origin)return json({},403);
@@ -59,12 +79,12 @@ async function recallRequest(req,url,bucket){
   const prefix='recall/'+student+'/';
   if(!teacher&&method==='GET'){
     const page=await bucket.list({prefix});const records=await Promise.all(page.objects.map(async o=>(await bucket.get(o.key))?.json()));
-    return json(records.filter(r=>r&&Date.now()>=r.due).flatMap(r=>[{activity:r.activity,prompt:recallTasks[r.activity].prompt,labels:recallTasks[r.activity].labels,status:r.status,recall:true},...(r.repair?[{activity:r.activity,prompt:followTasks[r.activity][0].prompt,labels:followTasks[r.activity][0].labels,status:r.repair.status,recall:true,repair:true}]:[]),...(r.recheck&&Date.now()>=r.recheck.due?[{activity:r.activity,prompt:followTasks[r.activity][1].prompt,labels:followTasks[r.activity][1].labels,status:r.recheck.status,recall:true,recheck:true}]:[])]));
+    return json(records.filter(Boolean).flatMap(r=>recallInbox(r,Date.now())));
   }
   if(!Object.hasOwn(recallTasks,id))return json({},400);
   const key=prefix+id,item=await bucket.get(key),record=item?await item.json():null;
   if(url.searchParams.has('repair')||url.searchParams.has('recheck')){
-    const delayed=url.searchParams.has('recheck'),stage=delayed?'recheck':'repair',task=followTasks[id][delayed?1:0];
+    const delayed=url.searchParams.has('recheck'),stage=delayed?'recheck':'repair';
     if(delayed&&record?.repair?.status!=='retained')return json({},403);
     if(!record?.answer||record.status!=='review')return json({},403);
     const grading=teacher&&method==='PATCH'&&id==='shelter'&&record[stage]?.answer;
@@ -82,6 +102,7 @@ async function recallRequest(req,url,bucket){
       if(record[stage].answer)return json({status:record[stage].status});
       const a=await req.json();
       if(typeof a?.reason!=='string'||!a.reason.trim()||a.reason.length>500)return json({},400);
+      const task=recallTaskFor(record,stage);
       const answer={reason:a.reason.trim()};let status='ungraded';
       if(task.values){
         if(!Array.isArray(a.values)||a.values.length!==2||!a.values.every(Number.isFinite)||![0,1].includes(a.choice))return json({},400);
@@ -91,6 +112,7 @@ async function recallRequest(req,url,bucket){
       repair={...record[stage],submitted:Date.now(),status,answer};
     }
     const next={...record,[stage]:repair};
+    if(teacher&&!grading)next.readings={...record.readings,[stage]:issueRecallRows(id,Object.values(record.readings||{}))};
     const saved=await bucket.put(key,JSON.stringify(next),{onlyIf:{etagMatches:item.etag},customMetadata:{stages:'1',status:next.status,due:String(next.due),repair:next.repair?.status||'',recheck:next.recheck?.status||'',recheckDue:String(next.recheck?.due||0)}});
     return json(repair,saved?200:409);
   }
@@ -100,11 +122,11 @@ async function recallRequest(req,url,bucket){
     const saved=await bucket.put(key,JSON.stringify({...record,reasonReview}),{onlyIf:{etagMatches:item.etag},customMetadata:item.customMetadata});
     return json({reasonReview},saved?200:409);
   }
-  if(teacher&&method==='GET')return json(record?{...record,stagePrompts:followTasks[id].map(t=>t.prompt),prompt:recallTasks[id].prompt,expected:record.answer?recallTasks[id].values:undefined}:null);
+  if(teacher&&method==='GET')return json(record?{...record,stagePrompts:['repair','recheck'].map(stage=>record[stage]?recallTaskFor(record,stage).prompt:'—'),prompt:recallTaskFor(record).prompt,expected:record.answer?recallTaskFor(record).values:undefined}:null);
   if(teacher&&method==='POST'){
     if(record)return json(record);
     if(!await bucket.get('class/'+student+'/'+id))return json({},404);
-    const next={activity:id,due:Date.now()+48*3600000,status:'pending'};
+    const next={activity:id,readings:{initial:issueRecallRows(id)},due:Date.now()+48*3600000,status:'pending'};
     await bucket.put(key,JSON.stringify(next),{onlyIf:{etagDoesNotMatch:'*'},customMetadata:{status:'pending',due:String(next.due)}});
     return json(await (await bucket.get(key)).json());
   }
@@ -115,7 +137,7 @@ async function recallRequest(req,url,bucket){
   if(teacher||method!=='POST')return json({},405);
   if(!record||Date.now()<record.due)return json({},403);
   if(record.answer)return json({status:record.status});
-  const a=await req.json(),task=recallTasks[id];
+  const a=await req.json(),task=recallTaskFor(record);
   if(typeof a?.reason!=='string'||!a.reason.trim()||a.reason.length>500)return json({},400);
   const answer={reason:a.reason.trim()};let status='ungraded';
   if(task.labels){

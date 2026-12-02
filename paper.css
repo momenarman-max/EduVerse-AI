@@ -223,3 +223,17 @@ body .role-doors h2{font-size:clamp(1.35rem,2.25vw,2rem);line-height:1.28}body .
 @media(max-width:760px){body .role-doors{grid-template-columns:1fr;gap:.7rem}body .role-doors>section,body .role-doors>section:nth-child(odd){display:grid;grid-template-columns:minmax(0,1fr) 64px;align-items:center;gap:.7rem}body .role-doors>section .story-art{width:64px;align-self:center;margin:0}}
 
 body .role-doors .demo-link{display:inline-block;margin-inline-start:.6rem;font-size:.95rem}
+
+@media (max-width: 800px) {
+  body > header { position: static; display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr); min-height: 0; gap: 4px 8px; padding: 6px 12px; }
+  body > header .brand { gap: 6px; white-space: normal; font-size: 1.05rem; }
+  body > header .brand-icon { width: 28px; height: 28px; }
+  body > header .language-picker { grid-area: 1 / 2; min-width: 0; margin: 0; }
+  body > header .language-picker span { display:none; }
+  body > header .theme-choice { grid-area: 1 / 3; }
+  body > header :is(.language-picker select,.theme-choice) { max-width: 100%; min-width: 0; width: 100%; font-size: .875rem; }
+  body > header .language-picker select { padding: 5px 8px; }
+  body > header .workspace-nav { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; gap: 4px; padding: 0; margin: 0; }
+  body > header .workspace-nav :is(a,.teacher) { display: grid; align-content: center; text-align: center; white-space: normal; margin: 0; min-height: 36px; padding: 4px; font-size: .875rem; }
+  body main #lessons { scroll-margin-top: 12px; }
+}

@@ -3,47 +3,42 @@ const cases = {
   water: {
     title:'أيّ حديقة توفّر مياهًا أكثر؟', domain:'المياه والخدمات البلدية', skill:'النسبة المئوية من كمية',
     source:'يوفّر فريق المياه استهلاك الريّ. تسمح ميزانية البلدية بتحديث حديقة واحدة. نسب التوفير مفترضة.',
-    columns:['الحديقة','الاستهلاك اليومي','نسبة التوفير'], names:['الزيتون','الورد'],
-    prompt:'احسب الوفر باللتر في كل حديقة، ثم اختر الموقع الذي يوفّر كمية أكبر.',
+    ...readingSkills.water,
     unit:'لتر', hint:'حوّل النسبة إلى كسر من مئة واضربها في استهلاك الحديقة نفسها. قارن الناتجين باللتر.',
     teach:'مثّل ربع ٨٠٠ لتر على شريط، ثم قارن الناتج بثلاثة أعشار ٥٠٠ لتر.',
-    rounds:[{data:[[800,25],[500,30]],results:[200,150]}, {data:[[600,20],[900,15]],results:[120,135]}]
+    rounds:[readingRound('water',[[800,25],[500,30]]), readingRound('water',[[600,20],[900,15]])]
   },
   waste: {
     title:'أين زاد الفرز أكثر؟',domain:'النفايات',skill:'قراءة التغيّر بين قياسين',
     source:'يسجّل فريق النفايات وزن المواد المفروزة في بداية الأسبوع ونهايته.',
-    columns:['المادة','أول الأسبوع (كغ)','آخر الأسبوع (كغ)'],names:['الورق','البلاستيك'],
-    prompt:'احسب الزيادة لكل مادة واختر المادة التي زاد فرزها أكثر.',unit:'كغ',
+    ...readingSkills.waste,unit:'كغ',
     hint:'ابدأ بكل صفّ وحده. اطرح الوزن الأول من الأخير، ثم قارن الزيادتين.',
     teach:'قارن ترتيب المواد حسب الوزن النهائي بترتيبها حسب مقدار الزيادة.',
-    rounds:[{data:[[80,90],[35,55]],results:[10,20]},{data:[[30,65],[90,100]],results:[35,10]}]
+    rounds:[readingRound('waste',[[80,90],[35,55]]),readingRound('waste',[[30,65],[90,100]])]
   },
   health: {
     title:'إعلان واضح لأهالي الحيّ',domain:'الصحة',skill:'استخراج المعلومات من إعلان عام',
     source:'يرسل فريق الصحة إعلانًا تجريبيًا عن لقاء توعوي في مركزين.',
-    columns:['المركز','بدء اللقاء','انتهاء اللقاء'],names:['الشرق','الغرب'],
-    prompt:'تكتب إعلانًا للأهالي. دوّن ساعة بدء اللقاء في كل مركز واختر المركز الذي يبدأ أبكر. استخدم نظام ٢٤ ساعة.',unit:'ساعة البدء',
+    ...readingSkills.health,unit:'ساعة البدء',
     hint:'اقرأ عمود البدء لكل مركز. وقت انتهاء اللقاء يجيب عن سؤال مختلف.',
     teach:'لوّن في إعلان قصير وقت البدء ووقت الانتهاء، ثم اكتب جملة تجيب عن «متى أحضر؟».',
-    rounds:[{data:[[10,12],[9,13]],results:[10,9],lower:true},{data:[[8,11],[11,14]],results:[8,11],lower:true}]
+    rounds:[readingRound('health',[[10,12],[9,13]]),readingRound('health',[[8,11],[11,14]])]
   },
   crisis: {
     title:'متى عاد الطريق للخدمة؟',domain:'الطوارئ والأزمات',skill:'قراءة التسلسل الزمني',
     source:'يرسل فريق الطوارئ سجلّ تمرين بإغلاقات افتراضية صباح اليوم نفسه.',
-    columns:['الطريق','الإغلاق','إعادة الفتح'],names:['طريق السوق','طريق الجامعة'],
-    prompt:'احسب مدة الإغلاق لكل طريق بالدقائق واختر الطريق الذي بقي مغلقًا مدة أطول.',unit:'دقيقة',
+    ...readingSkills.crisis,unit:'دقيقة',
     hint:'احسب الدقائق إلى الساعة التالية ثم أضف ما بقي حتى وقت الفتح.',
     teach:'ارسم خطًا زمنيًا يمتدّ عبر ساعة كاملة وقسّم الفترة عند رأس الساعة.',
-    rounds:[{data:[['08:50','09:10'],['09:15','09:50']],results:[20,35]},{data:[['10:40','11:25'],['11:00','11:30']],results:[45,30]}]
+    rounds:[readingRound('crisis',[['08:50','09:10'],['09:15','09:50']]),readingRound('crisis',[['10:40','11:25'],['11:00','11:30']])]
   },
   energy: {
     title:'أيّ مبنى استهلك طاقة أكثر؟',domain:'الطاقة',skill:'التمييز بين القدرة والطاقة',
     source:'يعطي فريق الطاقة قدرة الأجهزة ومدّة تشغيلها في مبنيين.',
-    columns:['المبنى','القدرة (كيلوواط)','زمن التشغيل (ساعة)'],names:['المكتبة','المسرح'],
-    prompt:'احسب الطاقة المستهلكة في كل مبنى واختر المبنى الأعلى استهلاكًا.',unit:'كيلوواط ساعة',
+    ...readingSkills.energy,unit:'كيلوواط ساعة',
     hint:'اضرب القدرة في عدد ساعات التشغيل لكل مبنى. القدرة الأعلى وحدها لا تحسم الاستهلاك.',
     teach:'استخدم مستطيلًا تمثّل أبعاده الزمن والقدرة، وقارن المساحة بين مبنيين.',
-    rounds:[{data:[[3,2],[2,5]],results:[6,10]},{data:[[2,6],[4,2]],results:[12,8]}]
+    rounds:[readingRound('energy',[[3,2],[2,5]]),readingRound('energy',[[2,6],[4,2]])]
   }
 };
 function make(parent,tag,text=''){
@@ -205,25 +200,6 @@ function studentResult(id,c,log){
   }
   reviewEvidence(c,log);
   action('مراجعة خطواتي',()=>teacherView(id));
-}
-function learnerRound(id,token){
-  const bytes=token.replaceAll('-','').match(/../g).map(v=>parseInt(v,16)),n=i=>bytes[(i+id.length)%bytes.length];
-  let data,results,lower=false;
-  if(id==='water'){
-    data=[[400+100*(n(0)%5),15+n(1)%6],[200+100*(n(2)%2),20+n(3)%6]];
-    results=data.map(([litres,percent])=>litres*percent/100);
-    if(results[0]===results[1]){data[0][0]+=100;results[0]+=data[0][1]}
-  }else if(id==='waste'){
-    const a=60+n(0)%25,b=15+n(1)%20;data=[[a,a+5+n(2)%9],[b,b+20+n(3)%12]];results=data.map(([start,end])=>end-start);
-  }else if(id==='health'){
-    const a=7+n(0)%3,b=11+n(1)%3;data=[[a,a+1+n(2)%3],[b,b+2+n(3)%2]];results=data.map(r=>r[0]);lower=true;
-  }else if(id==='energy'){
-    data=[[2+n(0)%3,9+n(1)%3],[5+n(2)%4,1+n(3)%2]];results=data.map(([kw,h])=>kw*h);
-  }else{
-    const start=[480+n(0)%60,540+n(1)%60];results=[15+n(2)%16,38+n(3)%17];data=start.map((v,i)=>[clockLabel(v),clockLabel(v+results[i])]);
-  }
-  if(n(4)%2){data.reverse();results.reverse()}
-  return {data,results,lower};
 }
 function startCase(id){
   if(!learner){pendingActivity=id;return askName(()=>startCase(id))}

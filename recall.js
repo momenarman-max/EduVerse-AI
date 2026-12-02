@@ -62,9 +62,9 @@ function recallTeacher(parent,record){
               btn.onclick=async()=>{btn.disabled=true;try{await recallApi(query+'&reason','PATCH',{reasonReview:value});await update()}catch{make(review,'p','تعذّر تأكيد الإرسال. أعد المحاولة.')}finally{btn.disabled=false}};
             }
           }
-          if(r.status==='review')make(host,'p',id==='water'?'اطلب منها تحويل ٢٠٪ من ٧٠٠ و٣٠٪ من ٤٠٠ إلى لترات، ثم مقارنة الكميّتين.':task?.teach||'راجع ارتباط الرقم بالموقع وسبب إعطائه الأولوية.');
+          if(r.status==='review')make(host,'p',id==='water'?'لنحوّل نسبة التوفير في كل حديقة إلى لترات، ثم نقارن الكميّتين.':task?.teach||'راجع ارتباط الرقم بالموقع وسبب إعطائه الأولوية.');
           if(r.status==='review'){
-            if(id==='water'&&(r.answer.values?.[0]===20||r.answer.values?.[1]===30))make(host,'p','أدخل النسبة في خانة اللترات.');
+            if(id==='water'&&(r.answer.values?.some((v,i)=>v===(r.readings?.initial?.[i]?.[1]??[20,30][i])&&v!==r.expected?.[i])))make(host,'p','أدخل النسبة في خانة اللترات.');
             if(!r.repair){
               const send=make(host,'button',id==='water'?'إرسال تمرين النسبة واللترات':'إرسال تمرين التصحيح');
               send.onclick=async()=>{send.disabled=true;try{await recallApi(query+'&repair','POST');await update()}catch{send.disabled=false;make(host,'p','تعذّر تأكيد الإرسال. أعد المحاولة.')}};

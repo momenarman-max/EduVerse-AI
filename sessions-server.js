@@ -50,7 +50,7 @@ async function lessonSessions(req,url,bucket,owner){
     const task=await read(path+'practice/'+id);
     if(!task)return null;
     const result=await read(path+'practice-answer/'+id);
-    const prompt=practicePrompt(task.key);
+    const prompt=practicePrompt(task.key,task.readings);
     let follow=null;
     if(prompt.energy&&result&&!result.correct){
       const hint=await read(path+'energy-hint/'+id);
@@ -84,7 +84,7 @@ async function lessonSessions(req,url,bucket,owner){
       if(!issues.some(item=>item.key===d.key))return json({},409);
       const targets=students.filter(s=>s.mistake===d.key&&!s.practice);
       const sent=Date.now();
-      const saved=await Promise.all(targets.map(s=>write(path+'practice/'+s.id,{key:d.key,sent},true)));
+      const saved=await Promise.all(targets.map(s=>write(path+'practice/'+s.id,{key:d.key,sent,readings:issueDrill(d.key)},true)));
       return json({sent:saved.filter(Boolean).length});
     }
     return json({room,ticket,notice,issues,fieldNote:room.field?await read(path+'field-note'):null,active:!!active,students});
@@ -143,7 +143,7 @@ async function lessonSessions(req,url,bucket,owner){
   if(action==='answer-practice'){
     const task=await read(path+'practice/'+id);
     if(!task||task.key!==d.key)return json({},409);
-    const result=scoreRoomPractice(task.key,d);if(!result)return json({},400);
+    const result=scoreRoomPractice(task.key,d,task.readings);if(!result)return json({},400);
     await write(path+'practice-answer/'+id,result,true);return json(await read(path+'practice-answer/'+id));
   }
   if(action==='mine')return json({room:{code:room.code,place:room.place,lesson:room.lesson,time:room.time,field:room.field},practice:await targetFor(id),ticket:ticket?{q:ticket.q}:null,notice,active:!!active,...await work(id)});

@@ -11,7 +11,7 @@ function readLessonState(key){
 }
 let state=readLessonState(key);
 function save(){try{appStore.setItem(key,JSON.stringify(state))}catch{}}
-function show(title){panel.dataset.entrance=modal.open?'slide':'scale';panel.dataset.motionCue=String(Number(panel.dataset.motionCue||0)+1);modal.classList.remove('replay','comparison');panel.replaceChildren();if(typeof explainWindow==='function')explainWindow(title);const h=document.createElement('h2');h.id='dialog-title';h.textContent=title;panel.append(h);modal.scrollTop=0;if(!modal.open)modal.showModal()}
+function show(title,open=true){panel.dataset.entrance=modal.open?'slide':'scale';panel.dataset.motionCue=String(Number(panel.dataset.motionCue||0)+1);modal.classList.remove('replay','comparison');panel.replaceChildren();if(typeof explainWindow==='function')explainWindow(title);const h=document.createElement('h2');h.id='dialog-title';h.textContent=title;panel.append(h);modal.scrollTop=0;if(open&&!modal.open)modal.showModal()}
 function el(tag,label){const n=document.createElement(tag);n.textContent=label;panel.append(n);return n}
 function field(label,value){const l=el('label',label),a=el('textarea','');a.id='field-'+panel.children.length;l.htmlFor=a.id;a.value=value;return a}
 function action(label,fn){el('button',label).onclick=fn}

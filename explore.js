@@ -120,7 +120,7 @@ function editCase(id){
     e.preventDefault();
     const rounds=[];
     for(const [index,rows] of groups.entries()){
-      const data=[],results=[];
+      const data=[];
       for(const row of rows){
         const vals=row.map(input=>input.value.trim().replace(/[٠-٩]/g,n=>'٠١٢٣٤٥٦٧٨٩'.indexOf(n)));
         const invalid=(input,msg)=>{input.setCustomValidity(msg);input.reportValidity();input.setCustomValidity('')};
@@ -134,11 +134,9 @@ function editCase(id){
         if(id==='water' && b>100){invalid(row[1],'النسبة من صفر إلى مئة.');return}
         if(id==='health'&&(a>23||b>23||b<a)){invalid(row[1],'أدخل ساعات اليوم بالترتيب من صفر إلى ٢٣.');return}
         if((id==='waste'||id==='crisis')&&b<a){invalid(row[1],'القيمة النهائية يجب أن تساوي الأولى أو تتجاوزها.');return}
-        const mins=t=>Number(t.slice(0,2))*60+Number(t.slice(3));
-        const result=id==='crisis'?mins(b)-mins(a):id==='water'?a*b/100:id==='energy'?a*b:id==='health'?a:b-a;
-        data.push(vals);results.push(result);
+        data.push(vals);
       }
-      rounds.push({...c.rounds[index],data,results});
+      rounds.push(readingRound(id,data));
     }
     if(JSON.stringify(rounds)===JSON.stringify(c.rounds)){invalidChange();return}
     state.scenarios ||= {};state.scenarios[id]={before:c.rounds,rounds};save();

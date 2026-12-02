@@ -47,8 +47,8 @@ function learnerReadings(student){
   const heavy=[a,a+small],light=[b,b+large];
   return n(8)%2?{paper:heavy,glass:light}:{paper:light,glass:heavy};
 }
-function independentExercise(q,student){
-  const v=learnerReadings(student),[a,b]=v.paper,[c,d]=v.glass;
+function independentExercise(q,student,v=learnerReadings(student)){
+  const [a,b]=v.paper,[c,d]=v.glass;
   if(q.id===independentSort.id)return {...q,variant:v,prompt:'وزن الورق في البداية '+a+' كغ، وفي النهاية '+b+' كغ. كم كيلوغرامًا زاد؟',prompts:{en:'Paper weighed '+a+' kg initially and '+b+' kg at the end. How many kilograms did it gain?',uk:'Спочатку папір важив '+a+' кг, а наприкінці '+b+' кг. На скільки кілограмів зросла вага?'}};
   return {...q,variant:v,prompt:'الورق من '+a+' إلى '+b+' كغ، والزجاج من '+c+' إلى '+d+' كغ. قارن الزيادتين وفسّر اختيارك.',prompts:{en:'Paper went from '+a+' to '+b+' kg, and glass from '+c+' to '+d+' kg. Compare the gains and explain your choice.',uk:'Маса паперу зросла з '+a+' до '+b+' кг, а скла — з '+c+' до '+d+' кг. Порівняй приріст і поясни вибір.'}};
 }
@@ -79,8 +79,12 @@ function assessExplanation(reason,v=originalComparison){
     return {kind:'supported',note:'ربط التفسير بين الوزن النهائي ومقدار الزيادة بالأرقام.'};
   return {kind:'review',note:'يحتاج التفسير إلى مراجعة المعلّم للتحقّق من الربط بين كل مادة وفرق وزنيها.',hint:'لنذكر زيادة كل مادة والوزن النهائي للمادة الأثقل.'};
 }
-function reasonHistory(data){
-  return (data.reasons||[data.answer.reason]).map(reason=>({reason,...assessExplanation(reason)}));
+function comparisonChecks(answer,readings){
+  const f=comparisonFacts(readings);
+  return {choices:answer.heaviest===f.heaviest&&answer.growth===f.growth,values:answer.paper===f.paper&&answer.glass===f.glass};
+}
+function reasonHistory(data,readings){
+  return (data.reasons||[data.answer.reason]).map(reason=>({reason,...assessExplanation(reason,readings)}));
 }
 function question(id){
   if(id===soloComparison.id)return soloComparison;
@@ -97,10 +101,11 @@ async function listPractice(bucket,prefix){
     for(const obj of page.objects){
       const [,student,id]=obj.key.split('/');
       const m=obj.customMetadata,base=question(id);
-      const q=m.variant==='v1'?independentExercise(base,student):base;
+      let q=m.readings&&base.comparison?independentExercise(base,student,JSON.parse(m.readings)):m.variant==='v1'?independentExercise(base,student):base;
+      if(m.drill){const {prompt,choices}=drillFromReadings(id,JSON.parse(m.drill));q={...q,prompt,choices}}
       if(q.comparison){
         const data=m.status==='pending'?null:await (await bucket.get(obj.key)).json();
-        records.push({...q,student,name:decodeURIComponent(m.name),status:m.status,answer:data?.answer,reviews:data&&!q.soloComparison?reasonHistory(data):[],finding:q.soloComparison&&data?assessSolo(data.answer,q.variant||originalSolo):undefined});continue;
+        records.push({...q,student,name:decodeURIComponent(m.name),status:m.status,answer:data?.answer,checks:data&&!q.soloComparison?comparisonChecks(data.answer,q.variant||originalComparison):undefined,reviews:data&&!q.soloComparison?reasonHistory(data,q.variant||originalComparison):[],finding:q.soloComparison&&data?assessSolo(data.answer,q.variant||originalSolo):undefined});continue;
       }
       const answerText=q.independent?Number(m.answer).toLocaleString('ar-EG')+' كغ':q.choices[Number(m.answer)];
       records.push({...q,student,name:decodeURIComponent(m.name),status:m.status,hint:m.hint?decodeURIComponent(m.hint):q.hint,answerText:m.answer!==undefined?answerText:undefined});
@@ -130,7 +135,7 @@ async function practiceRequest(req,url,bucket){
       const prefix='practice/'+students[0]+'/';
       const prior=await bucket.get(prefix+comparison.parent);
       if(prior?.customMetadata.status!=='improved')return json({},409);
-      await bucket.put(prefix+id,'{}',{customMetadata:{name:prior.customMetadata.name,status:'pending'},onlyIf:{etagDoesNotMatch:'*'}});
+      await bucket.put(prefix+id,'{}',{customMetadata:{name:prior.customMetadata.name,status:'pending',readings:JSON.stringify(learnerReadings(crypto.randomUUID().replaceAll('-','')))},onlyIf:{etagDoesNotMatch:'*'}});
       return json({count:1});
     }
     if(!Object.hasOwn(drills,id)||!Array.isArray(students)||students.some(s=>typeof s!=='string'||!/^[0-9a-f]{64}$/.test(s)))return json({},400);
@@ -144,6 +149,8 @@ async function practiceRequest(req,url,bucket){
       const record=await attempt.json();
       if(!learningSignals(record).errors.includes(error))continue;
       const metadata={name:encodeURIComponent(record.name),status:'pending'};
+      const snapshot=issueDrill(id);
+      if(snapshot)metadata.drill=JSON.stringify(snapshot);
       if(q.parent){
         const first=await bucket.get('practice/'+student+'/'+q.parent);
         if(first?.customMetadata.status!=='practice')return json({},409);
@@ -172,22 +179,23 @@ async function practiceRequest(req,url,bucket){
   }
   if(id===comparison.id){
     const item=await bucket.get(prefix+id);if(!item)return json({},404);
+    const readings=item.customMetadata.readings?JSON.parse(item.customMetadata.readings):originalComparison;
     if(revision!==undefined){
       if(item.customMetadata.status==='pending'||typeof revision!=='string'||!revision.trim()||revision.length>800)return json({},400);
       const data=await item.json(),reasons=data.reasons||[data.answer.reason],next=revision.trim();
-      if(reasons.at(-1)===next)return json({review:assessExplanation(next)});
+      if(reasons.at(-1)===next)return json({review:assessExplanation(next,readings)});
       if(reasons.length!==previousCount)return json({},409);
       if(reasons.length>=30)return json({},400);
       const saved=await bucket.put(prefix+id,JSON.stringify({...data,reasons:[...reasons,next]}),{customMetadata:item.customMetadata,onlyIf:{etagMatches:item.etag}});
-      return saved?json({review:assessExplanation(next)}):json({},409);
+      return saved?json({review:assessExplanation(next,readings)}):json({},409);
     }
     if(item.customMetadata.status!=='pending')return json({status:item.customMetadata.status});
     if(!validComparison(answer))return json({},400);
     const {paper,glass,heaviest,growth,reason}=answer;
-    const f=comparisonFacts(originalComparison);
+    const f=comparisonFacts(readings);
     const status=paper===f.paper&&glass===f.glass&&heaviest===f.heaviest&&growth===f.growth?'improved':'practice';
     const saved=await bucket.put(prefix+id,JSON.stringify({answer:{paper,glass,heaviest,growth,reason:reason.trim()}}),{customMetadata:{...item.customMetadata,status},onlyIf:{etagMatches:item.etag}});
-    return saved?json({status,review:assessExplanation(reason)}):json({},409);
+    return saved?json({status,review:assessExplanation(reason,readings)}):json({},409);
   }
   if(id===independentSort.id){
     if(!Number.isSafeInteger(answer)||answer<0)return json({},400);
@@ -197,11 +205,13 @@ async function practiceRequest(req,url,bucket){
     const saved=await bucket.put(key,JSON.stringify({answer}),{customMetadata:{name:previous.customMetadata.name,status,variant:'v1',answer:String(answer)},onlyIf:{etagDoesNotMatch:'*'}});
     return saved?json({status}):json({status:(await bucket.get(key)).customMetadata.status});
   }
-  if(!Object.hasOwn(drills,id)||!Number.isInteger(answer)||answer<0||answer>=drills[id][3].length)return json({},400);
+  if(!Object.hasOwn(drills,id)||!Number.isInteger(answer)||answer<0)return json({},400);
   const key=prefix+id,item=await bucket.get(key);
   if(!item)return json({},404);
   if(item.customMetadata.status!=='pending')return json({status:item.customMetadata.status});
-  const status=answer===drills[id][4]?'improved':'practice';
+  const issued=item.customMetadata.drill?drillFromReadings(id,JSON.parse(item.customMetadata.drill)):null;
+  if(answer>=(issued?.choices||drills[id][3]).length)return json({},400);
+  const status=answer===(issued?.answer??drills[id][4])?'improved':'practice';
   const saved=await bucket.put(key,JSON.stringify({answer}),{customMetadata:{...item.customMetadata,status,answer:String(answer)},onlyIf:{etagMatches:item.etag}});
   if(!saved)return json({},409);
   return json({status});

@@ -52,6 +52,7 @@ function drawRoomPractice(host,issues,students,send,sendHint,schedule,sendDecisi
     if(!group.length)continue;
     const details=make(host,'details');details.dataset.key=key;details.open=expanded.has(key);
     const title=make(details,'summary');make(title,'strong',item.label);make(title,'span',new Intl.NumberFormat(document.documentElement.lang).format(group.length));
+    if(issues.some(i=>i.key===key))make(details,'small','مثال على التمرين');
     const prompt=make(details,'p',item.prompt);prompt.className='practice-prompt';
     if(item.energy)make(details,'small','يحسب الطالب استهلاك المبنيين ثم يختار الأعلى استهلاكًا.');
     for(const s of group){
@@ -60,6 +61,7 @@ function drawRoomPractice(host,issues,students,send,sendHint,schedule,sendDecisi
       row.dataset.learner=s.id||s.name;
       const why=s.practice?.follow?null:s.lab?.energy?.reason||s.initial?.reason||s.lab?.first?.answer;if(why)make(who,'small',why).translate=false;
       const practice=s.practice;
+      if(practice&&practice.prompt!==item.prompt)make(who,'p',practice.prompt);
       if(practice?.energy&&practice.result&&!practice.result.correct&&!practice.follow){
         const info=make(row,'details');info.className='hint-preview';info.dataset.key='hint-'+row.dataset.learner;info.open=expanded.has(info.dataset.key);
         make(info,'summary','ما زال بحاجة لشرح');make(info,'p',roomEnergyHint);
@@ -82,7 +84,7 @@ function drawRoomPractice(host,issues,students,send,sendHint,schedule,sendDecisi
       else if(practice?.result){
         const r=practice.result,evidence=make(row,'div');evidence.className='practice-evidence';
         if(item.energy){make(evidence,'span','المكتبة');make(evidence,'b',String(r.library));make(evidence,'span','والمسرح');make(evidence,'b',String(r.theatre));make(evidence,'span','كيلوواط ساعة')}
-        make(evidence,'strong',item.choices[r.choice]);
+        make(evidence,'strong',practice.choices[r.choice]);
       }
     }
     if(issues.some(i=>i.key===key)&&group.some(s=>!s.practice))roomButton(details,'أرسل التمرين للطلاب المحدّدين',()=>send(key));
