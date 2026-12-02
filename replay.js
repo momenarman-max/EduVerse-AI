@@ -125,7 +125,7 @@ function connectTransport(flow){
   show('ربط خدمة المواصلات');
   const label=el('label','رابط بيانات الفريق أو الخدمة التوضيحية');
   const input=document.createElement('input');input.type='url';input.dir='ltr';input.required=true;
-  input.value=sessionStorage.getItem('transport-feed')||location.origin+'/api/transport-example';label.append(input);
+  input.value=tabStore.getItem('transport-feed')||location.origin+'/api/transport-example';label.append(input);
   const status=el('p','');status.setAttribute('role','status');
   const button=el('button','جلب القراءات وفتح النشاط');
   button.onclick=async()=>{
@@ -147,7 +147,7 @@ function connectTransport(flow){
       if(!modal.open||!button.isConnected)return;
       const readings=Object.fromEntries(stops.map(({stop_id,...values})=>[stop_id,values]));
       const next=buildShelterFlow(readings,{origin:url.origin,mode:data.data_mode==='demo'?'demo':'external',period,stops});
-      if(!url.search&&!url.username&&!url.password)sessionStorage.setItem('transport-feed',url.href);
+      if(!url.search&&!url.username&&!url.password)tabStore.setItem('transport-feed',url.href);
       cityEvent('transport.received','integration',stops.length);
       state.previousTrip=tripSnapshot(flow);state.readings=readings;state.flow=next;
       if(state.stage!=='write'&&state.revision.trim())state.draft=state.revision;

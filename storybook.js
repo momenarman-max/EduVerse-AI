@@ -80,13 +80,7 @@ const storyArt=(()=>{
  }
  return id=>id==='home'?reader():sculpture(id);
 })();
-registerCityTranslations([
- ['الرئيسية','Home','Головна'],['اختَر نافذتك','Choose your workspace','Обери свій простір'],
- ['افتح أنشطة الطالب','Open student activities','Відкрити завдання учня'],['افتح شاشة المعلّم','Open teacher workspace','Відкрити простір учителя'],
- ['تابع محاولات الصف، واعرف أيّ مهارة تحتاج شرحًا في الحصّة القادمة.','Review class attempts and decide what to teach next.','Переглянь спроби класу й визнач, що пояснити на наступному уроці.'],
- ['اربط قراءات الفريق وبلاغاته بدرس أو بخطّة لاستمرار التعليم.','Connect team readings and reports to lessons and continuity plans.','Пов’язуй дані й повідомлення команд з уроками та планами навчання.'],
- ['تابع نشاطًا بدأت به','Resume an activity','Продовжити розпочате завдання'],['العودة للرئيسية','Back to home','На головну']
-]);
+
 (()=>{
  const home=document.querySelector('.student-cover'),heroImg=home.querySelector('[data-hero-art]');
  heroImg.outerHTML=storyArt('home');

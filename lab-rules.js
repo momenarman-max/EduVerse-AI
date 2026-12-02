@@ -28,11 +28,21 @@ function roadStageAllowed(stage,lab,now){
 const roomEnergyHint='القدرة بالكيلوواط بتخبرك بسرعة استهلاك الجهاز للطاقة. الطاقة بالكيلوواط ساعة بتخبرك كم استهلك خلال التشغيل. اضرب قدرة كل جهاز بعدد ساعات تشغيله، ثم قارن الناتجين. مثلًا، مصباح قدرته ١ كيلوواط يعمل ٣ ساعات يستهلك ٣ كيلوواط ساعة.';
 const roomSoloEnergy={key:'energy-solo-v1',energy:true,prompt:'في يوم جديد، اشتغل جهاز المكتبة بقدرة ٣ كيلوواط لمدة ٦ ساعات، وجهاز المسرح بقدرة ٧ كيلوواط لمدة ساعتين. كم استهلك كل مبنى، وأيّهما استهلك طاقة أكثر؟',choices:['المكتبة','المسرح','الاستهلاك متساوٍ']};
 const roomDelayedEnergy={key:'energy-day-two-v1',energy:true,prompt:'اشتغل جهاز المكتبة بقدرة ٨ كيلوواط لمدة ساعتين، واشتغل جهاز المسرح بقدرة ٣ كيلوواط لمدة ٩ ساعات. كم استهلك كل مبنى، وأيّهما استهلك طاقة أكثر؟',choices:roomSoloEnergy.choices};
-function scoreRoomSoloEnergy(data,delayed=false){
+function roomSoloPrompt(readings){
+  if(!readings)return roomSoloEnergy.prompt;
+  const {libraryKW:a,libraryHours:b,theatreKW:c,theatreHours:d}=readings;
+  const lang=document.documentElement.lang;
+  if(lang==='en')return 'The library device ran at '+a+' kW for '+b+' h and the theatre device at '+c+' kW for '+d+' h. Calculate both energy totals and choose the building that used more.';
+  if(lang==='uk')return 'Прилад бібліотеки працював з потужністю '+a+' кВт протягом '+b+' год, а прилад театру — '+c+' кВт протягом '+d+' год. Обчисли споживання кожного та обери будівлю з більшим споживанням.';
+  return 'قدرة جهاز المكتبة '+a+' كيلوواط وزمن تشغيله '+b+' ساعات. قدرة جهاز المسرح '+c+' كيلوواط وزمن تشغيله '+d+' ساعات. ما استهلاك كل جهاز وأيّهما استهلك أكثر؟';
+}
+function scoreRoomSoloEnergy(data,delayed=false,readings){
   const key=delayed?roomDelayedEnergy.key:roomSoloEnergy.key;
   if(data.key!==key||![0,1,2].includes(data.choice)||![data.library,data.theatre].every(x=>Number.isSafeInteger(x)&&x>=0&&x<=99999))return null;
   const {choice,library,theatre}=data;
-  const correct=delayed?choice===1&&library===16&&theatre===27:choice===0&&library===18&&theatre===14;
+  const expectedLibrary=delayed?16:readings?readings.libraryKW*readings.libraryHours:18;
+  const expectedTheatre=delayed?27:readings?readings.theatreKW*readings.theatreHours:14;
+  const correct=choice===(expectedLibrary===expectedTheatre?2:expectedLibrary>expectedTheatre?0:1)&&library===expectedLibrary&&theatre===expectedTheatre;
   return {choice,library,theatre,correct,time:Date.now()};
 }
 

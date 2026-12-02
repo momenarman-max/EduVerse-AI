@@ -49,7 +49,7 @@ async function recallRequest(req,url,bucket){
   if(method!=='GET'&&req.headers.get('Origin')!==url.origin)return json({},403);
   let student=url.searchParams.get('student');
   if(teacher){
-    if(req.headers.get('oai-authenticated-user-email')?.toLowerCase()!==teacherOwnerEmail)return json({},403);
+    if(!siteOwner(req))return json({},403);
     if(method==='GET'&&url.searchParams.has('summary'))return recallSummary(bucket);
     if(!/^[0-9a-f]{64}$/.test(student||'')||!Object.hasOwn(recallTasks,id))return json({},400);
   }else{

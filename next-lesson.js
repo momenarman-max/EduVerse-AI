@@ -1,5 +1,4 @@
-registerCityTranslations([
- ["حصّتي القادمة","My next lesson","Мій наступний урок"],["تفاصيل النتائج حسب النشاط","Results by activity","Результати за завданнями"],["شو لاحظنا؟","What did we notice?","Що ми помітили?"],["شو الدليل؟","What is the evidence?","Які є докази?"],["شو نعمل بالحصة؟","What should we do in class?","Що зробити на уроці?"],["افتح نشاط شرح قصير","Open a short class activity","Відкрити коротку вправу"],["عرض طريقة الحلّ","Show the solution","Показати розв’язання"],["افتح تمرين المجموعة","Open the group exercise","Відкрити групову вправу"],["افتح إجابات مهمّة الطاقة","Open energy task responses","Відкрити відповіді"],["عدد الطلاب الذين ظهر عندهم هذا الخطأ في المحاولة الأولى","Students who made this error on their first attempt","Учні, які припустилися цієї помилки з першої спроби"],["بانتظار إجابة الطالب المستقلة","Awaiting an independent response","Очікується самостійна відповідь"],["حلّ مستقل ناجح","Solved independently","Розв’язано самостійно"],["اختيار القاعة الأعلى قدرة","Choosing the hall with higher power","Вибір зали з більшою потужністю"],["بانتظار التصحيح","Awaiting correction","Очікується виправлення"],["بانتظار أول محاولة لتحديد ما يحتاج شرحًا.","Waiting for the first attempt.","Очікуємо на першу спробу."],["لم يظهر خطأ في المحاولات المسجّلة.","No errors identified in recorded attempts.","У записаних спробах помилок не виявлено."]]);
+
 // Count learners, not attempts, within each activity and misconception.
 function nextLessonGroups(records,energy,recalls){
   const buckets=new Map();
@@ -84,4 +83,3 @@ function nextLessonCard(host,onExercise){
   }
   return {update,clear};
 }
-

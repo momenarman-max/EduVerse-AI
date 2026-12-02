@@ -1,13 +1,4 @@
-registerCityTranslations([
- ['مساحة الطالب','Student space','Простір учня'],['مختبر المدينة','City lab','Лабораторія міста'],
- ['تعلّم من بيانات الخليل','Learn with data from Hebron','Навчайся на даних Хеврона'],
- ['اختر نشاطًا من المدينة، جرّب حلّك، ثم اختبر فهمك بمسألة جديدة.','Choose a city activity, try your solution, then test it on a new problem.','Обери міське завдання, запропонуй розв’язання і перевір себе на новій задачі.'],
- ['الخليل، فلسطين · بيانات ومحاكاة تعليمية','Hebron, Palestine · Educational data and simulations','Хеврон, Палестина · Навчальні дані та симуляції'],
- ['الخريطة والبيانات','Map and data','Карта й дані'],['رحلة الوكلاء','Agent walkthrough','Робота агентів'],
- ['مساحات المنصّة','Workspaces','Простори платформи'],['أقسام مختبر المدينة','City lab sections','Розділи лабораторії'],
- ['ملخّص الصف','Class overview','Огляд класу'],['سجلّ الطالب','Student record','Запис учня'],
- ['المتابعة والتعويض','Follow-up and catch-up','Повторення й надолуження'],['أدوات المعلّم','Teaching tools','Інструменти вчителя']
-]);
+
 (()=>{
  const get=id=>document.getElementById(id);
  const actions=get('student-actions');

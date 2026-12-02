@@ -5,25 +5,25 @@
     energyFollowPanel(null,'',{id:share.get('id'),student:share.get('student'),pass:share.get('follow')});return;
   }
   const form=document.querySelector('form'),status=document.querySelector('#status');
-  let student=JSON.parse(localStorage.getItem('citylab-learner')||'null');
-  if(!student){student={name:'',token:crypto.randomUUID()};localStorage.setItem('hebron-energy-guest',localStorage.getItem('hebron-energy-guest')||student.token);student.token=localStorage.getItem('hebron-energy-guest')}
+  let student=readStore('citylab-learner',null);
+  if(!student){student={name:'',token:crypto.randomUUID()};appStore.setItem('hebron-energy-guest',appStore.getItem('hebron-energy-guest')||student.token);student.token=appStore.getItem('hebron-energy-guest')}
   const key=EnergyDelivery.prefix+student.token,draftKey=key+'-draft';
   const fields=form.elements;
   function net(){document.querySelector('#network').textContent=navigator.onLine?'متصل بالشبكة':'دون اتصال · يمكنك متابعة الحلّ'}
   function paint(){
-    net();const item=JSON.parse(localStorage.getItem(key)||'null');
-    if(!item)return;
+    net();const item=readStore(key,null);
+    if(!item?.answer||!['sent','pending'].includes(item.status))return;
     if(status.dataset.motionCue!==item.status)status.dataset.motionCue=item.status;
     const a=item.answer;for(const k of ['name','science','arts','choice','unit','reason'])fields[k].value=a[k];
     form.querySelector('fieldset').disabled=true;
     status.textContent=item.status==='sent'?'وصلت إجابتك إلى المعلّم.':'إجابتك محفوظة على هذا الجهاز. ستُرسل تلقائيًا عند عودة الاتصال وفتح المنصّة.';
   }
   function values(){return Object.fromEntries(new FormData(form))}
-  const draft=JSON.parse(localStorage.getItem(draftKey)||'{}');
+  const draft=readStore(draftKey,{});
   fields.name.value=student.name;for(const [k,v] of Object.entries(draft))if(fields[k])fields[k].value=v;
-  form.oninput=()=>{localStorage.setItem(draftKey,JSON.stringify(values()));for(const i of form.querySelectorAll('input,textarea'))i.setCustomValidity('')};
+  form.oninput=()=>{appStore.setItem(draftKey,JSON.stringify(values()));for(const i of form.querySelectorAll('input,textarea'))i.setCustomValidity('')};
   form.onsubmit=e=>{
-    e.preventDefault();if(localStorage.getItem(key)){paint();return}
+    e.preventDefault();if(readStore(key,null)?.answer){paint();return}
     const a=values();
     for(const k of ['name','reason']){a[k]=a[k].trim();if(!a[k]){fields[k].setCustomValidity('أكمل هذا الحقل');fields[k].reportValidity();return}}
     for(const k of ['science','arts']){
@@ -31,8 +31,8 @@
       if(!/^\d+(\.\d+)?$/.test(n)||!Number.isFinite(Number(n))){fields[k].setCustomValidity('أدخل عددًا صالحًا');fields[k].reportValidity();return}
       a[k]=Number(n);
     }
-    if(!localStorage.getItem('citylab-learner'))localStorage.setItem('citylab-learner',JSON.stringify({name:a.name,token:student.token}));
-    a.id=crypto.randomUUID();localStorage.setItem(key,JSON.stringify({status:'pending',answer:a,token:student.token}));localStorage.removeItem(draftKey);
+    if(!readStore('citylab-learner',null))appStore.setItem('citylab-learner',JSON.stringify({name:a.name,token:student.token}));
+    a.id=crypto.randomUUID();appStore.setItem(key,JSON.stringify({status:'pending',answer:a,token:student.token}));appStore.removeItem(draftKey);
     paint();EnergyDelivery.flush();
   };
   for(const e of ['offline','online','energy-delivery'])window.addEventListener(e,paint);paint();EnergyDelivery.flush();energyFollowPanel(student,key);

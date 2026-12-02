@@ -6,13 +6,13 @@ const EnergyDelivery=(()=>{
     if(running||!navigator.onLine)return;
     running=true;
     try{
-      for(const key of Object.keys(localStorage).filter(k=>k.startsWith(prefix))){
-        const item=JSON.parse(localStorage.getItem(key));if(!item||item.status!=='pending')continue;
+      for(const key of appStore.keys().filter(k=>k.startsWith(prefix))){
+        const item=readStore(key,null);if(!item||item.status!=='pending')continue;
         try{
           const r=await fetch('/api/hebron-energy',{method:'POST',headers:{'Content-Type':'application/json','X-Learner-Key':item.token},body:JSON.stringify(item.answer)});
           if(!r.ok)continue;
           const ack=await r.json();if(ack.saved!==true)continue;
-          localStorage.setItem(key,JSON.stringify({...item,status:'sent'}));signal();
+          appStore.setItem(key,JSON.stringify({...item,status:'sent'}));signal();
         }catch{}
       }
     }finally{running=false}

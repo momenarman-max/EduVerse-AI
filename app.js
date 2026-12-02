@@ -1,11 +1,16 @@
 const modal=document.querySelector('dialog'),panel=document.querySelector('#panel');
-let learner=JSON.parse(localStorage.getItem('citylab-learner')||'null');
+let learner=readStore('citylab-learner',null);
 const sharedParams=new URLSearchParams(location.hash.slice(1)),sharedId=new URLSearchParams(location.search).get('activity');
 const classLesson=['water','shelter'].includes(sharedId)&&/^[\da-f-]{36}$/i.test(sharedParams.get('lesson')||'')?{id:sharedId,goal:(sharedParams.get('goal')||'').slice(0,500),prompt:(sharedParams.get('prompt')||'').slice(0,800),excerpt:(sharedParams.get('excerpt')||'').slice(0,1000)}:null;
-const key=classLesson?'citylab-custom-'+(learner?.token||'guest')+'-'+sharedParams.get('lesson'):learner?'citylab-progress-'+learner.token:'citylab-shelter-v1';
+let key=classLesson?'citylab-custom-'+(learner?.token||'guest')+'-'+sharedParams.get('lesson'):learner?'citylab-progress-'+learner.token:'citylab-shelter-v1';
 const defaults={goal:'كتابة توصية للمجلس البلدي ودعمها بدليل وشرح سبب الاختيار.',lesson:'',draft:'',revision:'',stage:'write'};
-let state={...defaults};try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+function readLessonState(key){
+  const stored=readStore(key,{});
+  const lessons=stored.lessons&&typeof stored.lessons==='object'&&!Array.isArray(stored.lessons)?stored.lessons:{};
+  return {...defaults,...stored,lessons};
+}
+let state=readLessonState(key);
+function save(){try{appStore.setItem(key,JSON.stringify(state))}catch{}}
 function show(title){panel.dataset.entrance=modal.open?'slide':'scale';panel.dataset.motionCue=String(Number(panel.dataset.motionCue||0)+1);modal.classList.remove('replay','comparison');panel.replaceChildren();if(typeof explainWindow==='function')explainWindow(title);const h=document.createElement('h2');h.id='dialog-title';h.textContent=title;panel.append(h);modal.scrollTop=0;if(!modal.open)modal.showModal()}
 function el(tag,label){const n=document.createElement(tag);n.textContent=label;panel.append(n);return n}
 function field(label,value){const l=el('label',label),a=el('textarea','');a.id='field-'+panel.children.length;l.htmlFor=a.id;a.value=value;return a}

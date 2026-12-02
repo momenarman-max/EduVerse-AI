@@ -28,7 +28,14 @@
   spin.onclick=()=>{orbitWanted=!orbitWanted;spinState();update()};spinState();
   reduced.addEventListener('change',()=>{if(reduced.matches)stopSpin();update()});
   const onscreen=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;previous=0;update()});onscreen.observe(canvas);
-  canvas.style.touchAction='pan-y';
+  canvas.style.touchAction='pan-y';canvas.tabIndex=0;
+  canvas.addEventListener('keydown',event=>{
+    if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key))return;
+    event.preventDefault();
+    if(event.key==='ArrowLeft'||event.key==='ArrowRight')target.angle+=(event.key==='ArrowLeft'?-1:1)*Math.PI/8;
+    else target.pitch=Math.max(.27,Math.min(.97,target.pitch+(event.key==='ArrowUp'?.1:-.1)));
+    update();
+  });
   canvas.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,a:camera.angle,p:camera.pitch,moved:false};suppressClick=false;canvas.setPointerCapture(e.pointerId)};
   canvas.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<6)return;drag.moved=true;target.angle=drag.a+dx*.009;target.pitch=Math.max(.27,Math.min(.97,drag.p+dy*.005));update()};
   canvas.onpointerup=canvas.onpointercancel=()=>{suppressClick=!!drag?.moved;drag=null;update()};
@@ -116,6 +123,7 @@
     }
   }
   function move(now){
+    if(document.hidden||!visible){frame=0;previous=0;return}
     const blend=reduced.matches?1:1-Math.exp(-Math.min(50,now-(previous||now-16))/70);
     const orbit=orbitWanted&&visible&&!document.hidden&&!drag?.moved;
     if(orbit)target.angle+=Math.min(50,now-(previous||now))*.00010;
@@ -123,7 +131,7 @@
     for(const k of Object.keys(home)){camera[k]+=(target[k]-camera[k])*blend;remaining+=Math.abs(target[k]-camera[k])}
     paint();frame=orbit || remaining>.001 || (journey && !journey.done)?requestAnimationFrame(move):0;if(!frame)previous=0;
   }
-  function update(){if(!frame)frame=requestAnimationFrame(move)}
+  function update(){if(visible&&!document.hidden&&!frame)frame=requestAnimationFrame(move)}
   function describe(){
     const i=selected==='school'?0:1;
     if(journey)return;

@@ -1,3 +1,4 @@
+function practicePromptText(q){return q.prompts?.[document.documentElement.lang]||q.prompt}
 const practiceLabels={pending:'بانتظار الحل',improved:'تحسّن في تمرين المتابعة',practice:'لسّه بحاجة لشرح'};
 async function practiceApi(teacher,body){
   const headers=teacher?{}:{'X-Learner-Key':learner.token};
@@ -44,14 +45,14 @@ function teacherPractice(overview,filters){
           const solo=data.records.find(r=>r.independent&&r.student===first.student&&r.parent===second.id);
           if(solo){
             make(outcomes,'h4','التمرين الثالث دون مساعدة · '+first.name);
-            make(outcomes,'p',solo.prompt);
+            make(outcomes,'p',practicePromptText(solo));
             make(outcomes,'p',solo.status==='pending'?'بانتظار الحلّ المستقل':(solo.status==='improved'?'حسب الزيادة باستقلالية':'لم يحسب الزيادة بشكل صحيح دون مساعدة')+' — '+solo.answerText);
             if(solo.status==='practice')make(outcomes,'p','للحصة الجاية: مثّل الوزن الأول والأخير على خطّ أعداد واحسب المسافة بينهما، ثم جرّب مثالًا آخر.');
             if(solo.status==='improved'){
               const exercise=catalog.find(n=>n.comparison),sent=data.records.find(n=>n.id===exercise?.id&&n.student===solo.student);
               if(!sent&&exercise)make(outcomes,'button','توصية الحصّة: قارن زيادة الورق والزجاج وفسّر اختيارك').onclick=()=>{
                 preview.replaceChildren();const h=make(preview,'h3','تمرين المقارنة · '+solo.name);h.tabIndex=-1;h.focus();
-                make(preview,'p',exercise.prompt);
+                make(preview,'p',practicePromptText(exercise));
                 const send=make(preview,'button','إرسال تمرين المقارنة إلى '+solo.name),message=make(preview,'p');
                 send.onclick=async()=>{send.disabled=true;try{await practiceApi(true,{id:exercise.id,students:[solo.student]});message.textContent='وصل التمرين إلى «تماريني».';await refresh()}catch{send.disabled=false;message.textContent='تعذّر تأكيد الإرسال. أعد المحاولة.'}};
               };
@@ -73,7 +74,7 @@ function teacherPractice(overview,filters){
                   const fresh=data.records.find(r=>r.soloComparison&&r.student===solo.student);
                   if(fresh){
                     make(outcomes,'h4','المقارنة الجديدة دون تلميح · '+solo.name);
-                    make(outcomes,'p',fresh.prompt);
+                    make(outcomes,'p',practicePromptText(fresh));
                     if(!fresh.answer)make(outcomes,'p','بانتظار المقارنة المستقلة بعد تعديل التفسير.');
                     else{
                       const b=fresh.answer;
@@ -93,7 +94,7 @@ function teacherPractice(overview,filters){
     preview.replaceChildren();
     const title=make(preview,'h3','متابعة ثانية · '+first.name);title.tabIndex=-1;title.focus();
     const hint=make(make(preview,'label','تلميح المعلّم'),'textarea');hint.value=q.hint;hint.maxLength=160;
-    make(preview,'p',q.prompt);const choices=make(preview,'ul');q.choices.forEach(c=>make(choices,'li',c));
+    make(preview,'p',practicePromptText(q));const choices=make(preview,'ul');q.choices.forEach(c=>make(choices,'li',c));
     const send=make(preview,'button','إرسال التلميح والتمرين الثاني'),notice=make(preview,'p');
     send.onclick=async()=>{
       if(!hint.value.trim()){hint.focus();return}
@@ -112,7 +113,7 @@ function teacherPractice(overview,filters){
       if(!title.isConnected)return;
       const q=catalog.find(item=>item.activity===activity&&item.error===error);
       const targets=records.filter(r=>r.activity===activity&&learningSignals(r).errors.includes(error));
-      make(preview,'p',q.prompt);const list=make(preview,'ul');for(const answer of q.choices)make(list,'li',answer);
+      make(preview,'p',practicePromptText(q));const list=make(preview,'ul');for(const answer of q.choices)make(list,'li',answer);
       make(preview,'p','سيصل إلى '+targets.map(r=>r.name+' · '+r.key.split('/')[1].slice(0,4)).join('، '));
       const send=make(preview,'button','إرسال التمرين للطلاب المحدّدين'),notice=make(preview,'p');notice.setAttribute('role','status');
       send.onclick=async()=>{
@@ -168,7 +169,7 @@ function installPracticeInbox(){
   }
   function revise(q){
     const last=q.reviews.at(-1);
-    show('تعديل تفسير المقارنة');el('p',q.prompt);
+    show('تعديل تفسير المقارنة');el('p',practicePromptText(q));
     el('p','إجابتي المسجّلة: زيادة الورق '+num(q.answer.paper)+' كغ، وزيادة الزجاج '+num(q.answer.glass)+' كغ.');
     el('h3','مراجعة وكيل التقييم');el('p',last.note);if(last.hint)el('blockquote',last.hint);
     const field=make(el('label','تفسيري المعدّل'),'textarea');field.maxLength=800;field.value=last.reason;
@@ -185,7 +186,7 @@ function installPracticeInbox(){
     };
   }
   function compare(q){
-    show(q.soloComparison?'المقارنة الجديدة دون تلميح':'مقارنة زيادة الورق والزجاج');el('p',q.prompt);
+    show(q.soloComparison?'المقارنة الجديدة دون تلميح':'مقارنة زيادة الورق والزجاج');el('p',practicePromptText(q));
     const form=el('form','');
     for(const [key,label] of [['paper','زيادة الورق بالكيلوغرام'],['glass','زيادة الزجاج بالكيلوغرام']]){
       const input=make(make(form,'label',label),'input');input.name=key;input.inputMode='numeric';input.pattern='[0-9٠-٩]+';input.maxLength=8;input.required=true;
@@ -205,7 +206,7 @@ function installPracticeInbox(){
     };
   }
   function solve(q){
-    show(q.independent?'التمرين الثالث دون مساعدة':q.parent?'التمرين الثاني':'تمرين متابعة');if(q.hint){el('h3','تلميح المعلّم');el('p',q.hint)}el('p',q.prompt);
+    show(q.independent?'التمرين الثالث دون مساعدة':q.parent?'التمرين الثاني':'تمرين متابعة');if(q.hint){el('h3','تلميح المعلّم');el('p',q.hint)}el('p',practicePromptText(q));
     const form=el('form',''), group=make(form,'fieldset');make(group,'legend',q.independent?'اكتب إجابتك':'اختر إجابتك');
     if(q.independent){
       const input=make(make(group,'label','الزيادة بالكيلوغرام'),'input');input.name='choice';input.inputMode='numeric';input.pattern='[0-9٠-٩]+';input.maxLength=8;input.required=true;

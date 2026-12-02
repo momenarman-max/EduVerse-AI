@@ -29,40 +29,55 @@ function validComparison(a){
 // Map the comparison vocabulary to the same rubric while retaining the submitted text.
 function comparisonClauses(reason){
   return reason.normalize('NFKC').toLowerCase().replace(/[\u064B-\u065F\u0670ـ]/g,'')
-    .replace(/[أإآ]/g,'ا').replace(/[٠-٩]/g,n=>'٠١٢٣٤٥٦٧٨٩'.indexOf(n))
+    .replace(/لل(ورق|زجاج)/g,'ال$1').replace(/[أإآ]/g,'ا').replace(/[٠-٩]/g,n=>'٠١٢٣٤٥٦٧٨٩'.indexOf(n))
     .replace(/\bpaper\b|пап(?:ір|ер)[а-яіїєґ]*/gu,'الورق')
     .replace(/\bglass\b|(?:скло|скла|склу|склом)(?![а-яіїєґ])/gu,'الزجاج')
     .replace(/\b(?:increased?|grew|gained|added|growth|gain|difference|rose)\b|(?:збільш|зрос|зріс|приріс|дода|приріст|прирост|різниц)[а-яіїєґ]*/gu,'زاد')
     .replace(/\b(?:final|end|ended|heavier|heaviest)\b|(?:кінцев|наприкінці|важч|найважч|підсумков)[а-яіїєґ]*/gu,'النهائي')
     .split(/[.,;،؛!؟\n]|بينما|ولكن|لكن|\b(?:whereas|while|but)\b|(?:^|\s)(?:але|проте|тоді як)\s/u);
 }
-function assessSolo(a){
-  const clauses=comparisonClauses(a.reason);
-  const linked=(material,number,concept)=>clauses.some(s=>s.includes(material)&&new RegExp('\\b'+number+'\\b').test(s)&&concept.test(s));
-  const numbers=a.paper===12&&a.glass===32,choices=a.heaviest==='الورق'&&a.growth==='الزجاج';
-  const evidence=linked('الورق',82,/اثقل|النهاي|النهائي/)&&linked('الورق',12,/زاد|زياد|اضف|الفرق/)&&linked('الزجاج',32,/زاد|زياد|اضف|الفرق/);
-  if(!choices)return 'تحتاج المقارنة بين الوزن النهائي والزيادة إلى مراجعة.';
-  if(!numbers)return 'اختار المادتين بشكل صحيح. راجع حساب الزيادتين معه.';
-  return evidence?'ميّز بين الوزن النهائي والزيادة دون تلميح، ودعم المقارنة بالأرقام.':'الحساب والاختياران صحيحان. اقرأ التفسير للتحقّق من طريقة المقارنة.';
+const originalComparison={paper:[20,50],glass:[80,90]},originalSolo={paper:[70,82],glass:[24,56]};
+function comparisonFacts(v){
+  const paper=v.paper[1]-v.paper[0],glass=v.glass[1]-v.glass[0];
+  return {paper,glass,heaviest:v.paper[1]>v.glass[1]?'الورق':'الزجاج',growth:paper>glass?'الورق':'الزجاج'};
 }
-function assessExplanation(reason){
-  const clauses=comparisonClauses(reason);
-  const swapped=clauses.find(c=>!/ليس|ليست|لم يكن|لا يعني|\bnot\b|(?:^|\s)не\s/.test(c)&&
-    (/الزجاج (?:هو )?(?:الذي )?(?:زاد (?:وزنه )?اكثر|الاكثر زيادة|الاكبر زيادة)/.test(c)||
-     /(?:زيادة (?:وزن )?الزجاج|زاد (?:وزن )?الزجاج)\s*(?:كانت |هي |بمقدار |بـ?\s*)?90(?:\D|$)/.test(c)||
-     /(?:زيادة (?:وزن )?الورق|زاد (?:وزن )?الورق)\s*(?:كانت |هي |بمقدار |بـ?\s*)?50(?:\D|$)/.test(c)||
-     /(?:الزجاج\s+زاد\s+(?:(?:by|на)\s+)?90|الورق\s+زاد\s+(?:(?:by|на)\s+)?50)(?:\D|$)/.test(c)));
-  const mistaken=reason.split(/[.!؟،؛;\n]/u).find(sentence=>{
-    const normalized=comparisonClauses(sentence).join(' ');
-    return /(?:لانه|لانها|لانو|because|оскільки|тому)/iu.test(normalized)&&/اثقل|النهائي|النهاي/.test(normalized)&&/اختر|اختار|الاكبر زياد|اكثر زياد|chose|обра/iu.test(normalized)&&!/ليس|ليست|not|لا اعتمد/.test(normalized);
+function learnerReadings(student){
+  const n=i=>parseInt(student.slice(i,i+2),16);
+  const a=65+n(0)%30,b=12+n(2)%18,small=5+n(4)%11,large=24+n(6)%15;
+  const heavy=[a,a+small],light=[b,b+large];
+  return n(8)%2?{paper:heavy,glass:light}:{paper:light,glass:heavy};
+}
+function independentExercise(q,student){
+  const v=learnerReadings(student),[a,b]=v.paper,[c,d]=v.glass;
+  if(q.id===independentSort.id)return {...q,variant:v,prompt:'وزن الورق في البداية '+a+' كغ، وفي النهاية '+b+' كغ. كم كيلوغرامًا زاد؟',prompts:{en:'Paper weighed '+a+' kg initially and '+b+' kg at the end. How many kilograms did it gain?',uk:'Спочатку папір важив '+a+' кг, а наприкінці '+b+' кг. На скільки кілограмів зросла вага?'}};
+  return {...q,variant:v,prompt:'الورق من '+a+' إلى '+b+' كغ، والزجاج من '+c+' إلى '+d+' كغ. قارن الزيادتين وفسّر اختيارك.',prompts:{en:'Paper went from '+a+' to '+b+' kg, and glass from '+c+' to '+d+' kg. Compare the gains and explain your choice.',uk:'Маса паперу зросла з '+a+' до '+b+' кг, а скла — з '+c+' до '+d+' кг. Порівняй приріст і поясни вибір.'}};
+}
+function comparisonEvidence(clauses,material,value,concept){
+  return clauses.some(c=>c.includes(material)&&concept.test(c)&&new RegExp('\\b'+value+'\\b').test(c));
+}
+function assessSolo(a,v=originalSolo){
+  const expected=comparisonFacts(v);
+  if(a.heaviest!==expected.heaviest||a.growth!==expected.growth)return 'تحتاج المقارنة بين الوزن النهائي والزيادة إلى مراجعة.';
+  if(a.paper!==expected.paper||a.glass!==expected.glass)return 'اختار المادتين بشكل صحيح. راجع حساب الزيادتين معه.';
+  return assessExplanation(a.reason,v).kind==='supported'?'ميّز بين الوزن النهائي والزيادة دون تلميح، ودعم المقارنة بالأرقام.':'الحساب والاختياران صحيحان. اقرأ التفسير للتحقّق من طريقة المقارنة.';
+}
+function assessExplanation(reason,v=originalComparison){
+  const clauses=comparisonClauses(reason),f=comparisonFacts(v);
+  const heavierKey=f.heaviest==='الورق'?'paper':'glass',growth=/زاد|زياد|اضف|الفرق/,end=/اثقل|النهاي|النهائي/;
+  const materialNames={paper:'الورق',glass:'الزجاج'};
+  const mistaken=clauses.find(c=>{
+    if(/ليس|ليست|لم يكن|لا يعني|لا اعتمد|\bnot\b|(?:^|\s)не\s/.test(c))return false;
+    if(/لانه|لانها|لانو|because|оскільки|тому/iu.test(c)&&end.test(c)&&/اختار|اختر|اكبر زياد|اكثر زياد|chose|обра/.test(c))return true;
+    for(const [key,name] of Object.entries(materialNames)){
+      if(key!==(f.growth==='الورق'?'paper':'glass')&&new RegExp(name+' (?:هو )?(?:الذي )?(?:زاد (?:وزنه )?اكثر|الاكثر زيادة|الاكبر زيادة)').test(c))return true;
+      if(new RegExp('(?:زيادة (?:وزن )?'+name+'|زاد (?:وزن )?'+name+'|'+name+' زاد)\\s*(?:كانت |هي |بمقدار |by |на |بـ?\\s*)?'+v[key][1]+'(?:\\D|$)').test(c))return true;
+    }
+    return false;
   });
-  if(mistaken)return {kind:'mixed',note:'«'+mistaken.trim()+'»',hint:'الأثقل في النهاية قد يبدأ بوزن أكبر. اطرحي وزن البداية من النهاية لكل مادة، ثم قارني الزيادتين.'};
-  if(swapped)return {kind:'mixed',note:'التفسير يخلط بين الوزن النهائي ومقدار الزيادة.',hint:'٩٠ كغ وزن الزجاج في النهاية. كم أُضيف إلى الـ٨٠ التي بدأ بها؟ احسبي الفرق للورق أيضًا، ثم قارني الفرقين ووضّحي أيّ مادة بقيت أثقل.'};
-  const paper=clauses.some(c=>/الورق/.test(c)&&/زاد|زياد|اضف|الفرق/.test(c)&&/\b30\b/.test(c));
-  const glass=clauses.some(c=>/الزجاج/.test(c)&&/زاد|زياد|اضف|الفرق/.test(c)&&/\b10\b/.test(c));
-  const finalMass=clauses.some(c=>/الزجاج/.test(c)&&/اثقل|النهاي|النهائي/.test(c)&&/\b90\b/.test(c));
-  if(paper&&glass&&finalMass)return {kind:'supported',note:'ربط النص وزن الزجاج النهائي بقراءة النهاية، وذكر مقدار الزيادة لكل مادة.'};
-  return {kind:'review',note:'يحتاج التفسير إلى مراجعة المعلّم للتحقّق من الربط بين كل مادة وفرق وزنيها.',hint:'اكتبي مقدار ما زاد الورق وما زاد الزجاج. ثم اذكري الوزن النهائي الذي اعتمدتِ عليه لتحديد المادة الأثقل.'};
+  if(mistaken)return {kind:'mixed',note:'التفسير يخلط بين الوزن النهائي ومقدار الزيادة.',hint:'الأثقل في النهاية قد يبدأ بوزن أكبر. لنطرح وزن البداية من وزن النهاية لكل مادة، ثم نقارن الزيادتين.'};
+  if(comparisonEvidence(clauses,'الورق',f.paper,growth)&&comparisonEvidence(clauses,'الزجاج',f.glass,growth)&&comparisonEvidence(clauses,f.heaviest,v[heavierKey][1],end))
+    return {kind:'supported',note:'ربط التفسير بين الوزن النهائي ومقدار الزيادة بالأرقام.'};
+  return {kind:'review',note:'يحتاج التفسير إلى مراجعة المعلّم للتحقّق من الربط بين كل مادة وفرق وزنيها.',hint:'لنذكر زيادة كل مادة والوزن النهائي للمادة الأثقل.'};
 }
 function reasonHistory(data){
   return (data.reasons||[data.answer.reason]).map(reason=>({reason,...assessExplanation(reason)}));
@@ -81,10 +96,11 @@ async function listPractice(bucket,prefix){
     const page=await bucket.list({prefix,cursor,include:['customMetadata']});
     for(const obj of page.objects){
       const [,student,id]=obj.key.split('/');
-      const q=question(id),m=obj.customMetadata;
+      const m=obj.customMetadata,base=question(id);
+      const q=m.variant==='v1'?independentExercise(base,student):base;
       if(q.comparison){
         const data=m.status==='pending'?null:await (await bucket.get(obj.key)).json();
-        records.push({...q,student,name:decodeURIComponent(m.name),status:m.status,answer:data?.answer,reviews:data&&!q.soloComparison?reasonHistory(data):[],finding:q.soloComparison&&data?assessSolo(data.answer):undefined});continue;
+        records.push({...q,student,name:decodeURIComponent(m.name),status:m.status,answer:data?.answer,reviews:data&&!q.soloComparison?reasonHistory(data):[],finding:q.soloComparison&&data?assessSolo(data.answer,q.variant||originalSolo):undefined});continue;
       }
       const answerText=q.independent?Number(m.answer).toLocaleString('ar-EG')+' كغ':q.choices[Number(m.answer)];
       records.push({...q,student,name:decodeURIComponent(m.name),status:m.status,hint:m.hint?decodeURIComponent(m.hint):q.hint,answerText:m.answer!==undefined?answerText:undefined});
@@ -93,11 +109,11 @@ async function listPractice(bucket,prefix){
   }while(cursor);
   const completed=new Set(records.filter(r=>r.independent).map(r=>r.student));
   for(const r of records.filter(r=>r.id===independentSort.parent&&r.status==='improved'&&!completed.has(r.student))){
-    records.push({...independentSort,student:r.student,name:r.name,status:'pending'});
+    records.push({...independentExercise(independentSort,r.student),student:r.student,name:r.name,status:'pending'});
   }
   const done=new Set(records.filter(r=>r.soloComparison).map(r=>r.student));
   for(const r of records.filter(r=>r.id===comparison.id&&r.reviews?.length>1&&!done.has(r.student))){
-    records.push({...soloComparison,student:r.student,name:r.name,status:'pending'});
+    records.push({...independentExercise(soloComparison,r.student),student:r.student,name:r.name,status:'pending'});
   }
   return records;
 }
@@ -105,7 +121,7 @@ async function practiceRequest(req,url,bucket){
   const method=req.method, teacher=url.searchParams.has('class');
   if(method!=='GET'&&req.headers.get('Origin')!==url.origin)return json({},403);
   if(teacher){
-    if(req.headers.get('oai-authenticated-user-email')?.toLowerCase()!==teacherOwnerEmail)return json({},403);
+    if(!siteOwner(req))return json({},403);
     if(method==='GET')return json({catalog:[...Object.keys(drills).map(question),comparison],records:await listPractice(bucket,'practice/')});
     if(method!=='POST')return json({},405);
     const {id,students,hint}=await req.json();
@@ -142,6 +158,7 @@ async function practiceRequest(req,url,bucket){
   if(!/^[a-f0-9-]{36}$/.test(token))return json({},403);
   const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
   const prefix='practice/'+Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')+'/';
+  const student=prefix.split('/')[1];
   if(method==='GET')return json(await listPractice(bucket,prefix));
   if(method!=='POST')return json({},405);
   const {id,answer,revision,previousCount}=await req.json();
@@ -150,7 +167,7 @@ async function practiceRequest(req,url,bucket){
     const prior=await bucket.get(prefix+comparison.id);
     if(!prior||((await prior.json()).reasons?.length||0)<2)return json({},403);
     const key=prefix+id,status='submitted';
-    await bucket.put(key,JSON.stringify({answer:{paper:answer.paper,glass:answer.glass,heaviest:answer.heaviest,growth:answer.growth,reason:answer.reason.trim()}}),{customMetadata:{name:prior.customMetadata.name,status},onlyIf:{etagDoesNotMatch:'*'}});
+    await bucket.put(key,JSON.stringify({answer:{paper:answer.paper,glass:answer.glass,heaviest:answer.heaviest,growth:answer.growth,reason:answer.reason.trim()}}),{customMetadata:{name:prior.customMetadata.name,status,variant:'v1'},onlyIf:{etagDoesNotMatch:'*'}});
     return json({status});
   }
   if(id===comparison.id){
@@ -167,7 +184,8 @@ async function practiceRequest(req,url,bucket){
     if(item.customMetadata.status!=='pending')return json({status:item.customMetadata.status});
     if(!validComparison(answer))return json({},400);
     const {paper,glass,heaviest,growth,reason}=answer;
-    const status=paper===30&&glass===10&&heaviest==='الزجاج'&&growth==='الورق'?'improved':'practice';
+    const f=comparisonFacts(originalComparison);
+    const status=paper===f.paper&&glass===f.glass&&heaviest===f.heaviest&&growth===f.growth?'improved':'practice';
     const saved=await bucket.put(prefix+id,JSON.stringify({answer:{paper,glass,heaviest,growth,reason:reason.trim()}}),{customMetadata:{...item.customMetadata,status},onlyIf:{etagMatches:item.etag}});
     return saved?json({status,review:assessExplanation(reason)}):json({},409);
   }
@@ -175,8 +193,8 @@ async function practiceRequest(req,url,bucket){
     if(!Number.isSafeInteger(answer)||answer<0)return json({},400);
     const previous=await bucket.get(prefix+independentSort.parent);
     if(previous?.customMetadata.status!=='improved')return json({},403);
-    const key=prefix+id,status=answer===31?'improved':'practice';
-    const saved=await bucket.put(key,JSON.stringify({answer}),{customMetadata:{name:previous.customMetadata.name,status,answer:String(answer)},onlyIf:{etagDoesNotMatch:'*'}});
+    const v=learnerReadings(student),key=prefix+id,status=answer===v.paper[1]-v.paper[0]?'improved':'practice';
+    const saved=await bucket.put(key,JSON.stringify({answer}),{customMetadata:{name:previous.customMetadata.name,status,variant:'v1',answer:String(answer)},onlyIf:{etagDoesNotMatch:'*'}});
     return saved?json({status}):json({status:(await bucket.get(key)).customMetadata.status});
   }
   if(!Object.hasOwn(drills,id)||!Number.isInteger(answer)||answer<0||answer>=drills[id][3].length)return json({},400);

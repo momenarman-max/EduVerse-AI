@@ -7,15 +7,19 @@ function askName(resume){
   show('دخول الطالب');
   el('p','اكتب الاسم الذي سيظهر للمعلّم مع إجاباتك. يمكنك استخدام اسم مستعار.');
   const form=el('form',''), label=make(form,'label','اسم الطالب'), input=make(label,'input');
-  input.maxLength=60;input.required=true;input.autocomplete='off';
-  make(form,'button','ابدأ باسمي');
+  input.maxLength=60;input.required=true;input.autocomplete='off';input.autofocus=true;input.focus();
+  make(form,'button','ابدأ باسمي').className='primary-login';
+  const recover=make(form,'details');make(recover,'summary','استرجاع حسابي من جهاز آخر');
+  const secret=make(make(recover,'label','رمز الاسترجاع الخاص'),'input');secret.dir='ltr';secret.maxLength=22;secret.autocomplete='off';
+  if(learner){const own=el('details','');make(own,'summary','رمزي الخاص للانتقال إلى جهاز آخر');make(own,'p','احتفظ بهذا الرمز لنفسك. يفتح محاولاتك من جهاز آخر.');make(own,'code',recoveryCode(learner.token)).translate=false}
+  if(!localNative)el('p','التخزين الدائم غير متاح على هذا الجهاز. احتفظ برمزك لاستعادة المحاولات المرسلة.');
   // On a shared presentation device, resume an existing demo and its assigned work.
   const restore=el('button','استئناف تجربة محفوظة على هذا الجهاز');
   restore.onclick=async()=>{
     restore.disabled=true;
     const saved=el('section','');let found=0;
     try{
-      for(const key of Object.keys(localStorage).filter(k=>k.startsWith('citylab-progress-'))){
+      for(const key of appStore.keys().filter(k=>k.startsWith('citylab-progress-'))){
         const token=key.slice('citylab-progress-'.length);
         if(token===learner?.token)continue;
         const response=await fetch('/api/practice',{headers:{'X-Learner-Key':token}});
@@ -24,7 +28,7 @@ function askName(resume){
         if(!record||!record.name.endsWith('· تجربة')||!saved.isConnected)continue;
         found++;
         make(saved,'button',record.name+' · '+record.student.slice(0,4)).onclick=()=>{
-          localStorage.setItem('citylab-learner',JSON.stringify({name:record.name,token}));
+          appStore.setItem('citylab-learner',JSON.stringify({name:record.name,token}));
           location.reload();
         };
       }
@@ -34,21 +38,30 @@ function askName(resume){
   form.onsubmit=event=>{
     event.preventDefault();
     const name=input.value.trim();if(!name){input.focus();return}
-    const next={name,token:crypto.randomUUID()};
+    const token=secret.value.trim()?recoveryToken(secret.value.trim()):crypto.randomUUID();
+    if(!token){recover.open=true;secret.setCustomValidity(cityLanguage.translated('راجع رمز الاسترجاع'));secret.reportValidity();secret.oninput=()=>secret.setCustomValidity('');return}
+    const next={name,token};
     if(!learner && resume && pendingActivity==='shelter' && state.flow?.events.some(e=>e.payload.method==='GET')){
-      localStorage.setItem('citylab-progress-'+next.token,JSON.stringify({
+      appStore.setItem('citylab-progress-'+next.token,JSON.stringify({
         goal:state.goal,lesson:state.lesson,flow:{...state.flow,events:state.flow.events.filter(e=>e.agent<3),shelterTransfer:null},readings:state.readings
       }));
     }
-    localStorage.setItem('citylab-learner',JSON.stringify(next));
-    if(resume)sessionStorage.setItem('citylab-resume',pendingActivity);
+    appStore.setItem('citylab-learner',JSON.stringify(next));
+    if(!appStore.persistent){
+      learner=next;key='citylab-progress-'+token;state=readLessonState(key);outboxKey='citylab-outbox-'+token;
+      profileButton.textContent=name+' · تبديل الطالب';modal.close();
+      const room=new URLSearchParams(location.search).get('room');
+      if(room)studentRoom(room.toUpperCase());else if(resume){if(cases[pendingActivity])startCase(pendingActivity);else run()}
+      return;
+    }
+    if(resume)tabStore.setItem('citylab-resume',pendingActivity);
     location.reload();
   };
 }
 let pendingActivity='shelter';
 const syncNote=document.createElement('p');
 syncNote.setAttribute('role','status');modal.append(syncNote);
-const outboxKey=learner?'citylab-outbox-'+learner.token:'';
+let outboxKey=learner?'citylab-outbox-'+learner.token:'';
 function evidenceRows(id){
   if(id==='shelter'){
     const coach=state.flow.events.findLast(e=>e.agent===3)?.payload;
@@ -62,25 +75,30 @@ function evidenceRows(id){
   const reasonRows=[['طريقة المقارنة في المحاولة الأولى',log.first],['طريقة المقارنة بعد التلميح',log.guided],['طريقة المقارنة في المسألة الجديدة',log.transfer]].filter(([,a])=>a?.basis).map(([label,a])=>[label,[a.passed?'القيم والاختيار صحيحان.':result(a),a.basis,a.reasonIssue].filter(Boolean).join(' · ')]);
   return [...reasonRows,...photoRows(log),...(log.workedSeen?[['الدعم الإضافي','راجع مثالًا محلولًا قبل المسألة الجديدة.']]:[]),...(log.prediction?[['توقّعي قبل الحلّ',[log.prediction.name,log.prediction.reason].filter(Boolean).join(' · ')]]:[]),...(log.transfer?.explanation?[['تفسيري للمسألة الجديدة',log.transfer.explanation]]:[]),['المحاولة الأولى',answerText(c,log.first)],['مراجعة المحاولة الأولى',result(log.first)],['التلميح الذي أخذه',log.hint||'لم يحتج إلى تلميح'],['بعد التلميح',log.guided?answerText(c,log.guided)+' — '+result(log.guided):log.hint?'بانتظار المحاولة التالية':'حلّها من أول مرة'],['المسألة الجديدة دون تلميح',log.transfer?answerText(c,log.transfer):'لم تُسلّم بعد'],['نتيجة المتابعة',log.transfer?(log.transfer.passed?'حلّ المسألة الجديدة باستقلالية.':result(log.transfer)):'بانتظار المحاولة المستقلة'],['اقتراح للحصة القادمة',log.transfer?.passed?'اطلب من الطالب شرح طريقته في مثال ثالث.':log.transfer?c.teach:'تابع المحاولة المستقلة قبل اختيار التمرين القادم.']];
 }
-const readQueue=()=>JSON.parse(localStorage.getItem(outboxKey)||'{}');
+const readQueue=()=>readStore(outboxKey,{});
 function queueEvidence(activity){
   const queue=readQueue();
   queue[activity]={name:learner.name,activity,rows:evidenceRows(activity)};
-  localStorage.setItem(outboxKey,JSON.stringify(queue));
+  appStore.setItem(outboxKey,JSON.stringify(queue));
   flushEvidence();
 }
-let syncing=false;
+let syncing=false,nextSyncAt=0;
 async function flushEvidence(){
-  if(!learner||syncing)return;
+  if(!learner||syncing||Date.now()<nextSyncAt)return;
   syncing=true;
   try{
     for(let item;(item=Object.values(readQueue())[0]);){
       syncNote.textContent='جارٍ إرسال المحاولة للمعلّم…';
       const response=await fetch('/api/attempt',{method:'POST',headers:{'Content-Type':'application/json','X-Learner-Key':learner.token},body:JSON.stringify(item)});
+      if(response.status===429){
+        const seconds=Math.max(1,Number(response.headers.get('Retry-After'))||60);
+        nextSyncAt=Date.now()+seconds*1000;syncNote.textContent='بلغت المحاولات الحدّ المؤقت. ستُرسل المحاولة بعد انتهاء المهلة.';
+        setTimeout(flushEvidence,seconds*1000+50);return;
+      }
       if(!response.ok)throw Error();
       const queue=readQueue();
       if(JSON.stringify(queue[item.activity])===JSON.stringify(item))delete queue[item.activity];
-      localStorage.setItem(outboxKey,JSON.stringify(queue));
+      appStore.setItem(outboxKey,JSON.stringify(queue));
       syncNote.textContent='وصلت المحاولة إلى شاشة المعلّم.';
     }
   }catch{syncNote.textContent='المحاولة محفوظة على الجهاز. سنعيد إرسالها عند الاتصال.';setTimeout(flushEvidence,15000)}
@@ -113,6 +131,24 @@ function renderOverview(host,records,onError){
     make(row,'td',advice);
   }
 }
+function teacherAccounts(host){
+  const box=make(host,'details');const title=make(box,'summary','صلاحيات المعلّمين');let ready=false;
+  box.ontoggle=async()=>{
+    if(!box.open||ready)return;
+    const response=await fetch('/api/teachers',{cache:'no-store'});if(!response.ok){box.hidden=true;return}
+    ready=true;
+    make(box,'p','المعلّم المضاف يدير حصصه وطلاب تلك الحصص بعد تسجيل الدخول.');
+    const form=make(box,'form'),email=roomField(form,'بريد حساب المعلّم');email.type='email';make(form,'button','أضف المعلّم');
+    const list=make(box,'div'),note=make(box,'p');note.setAttribute('role','status');
+    async function change(action,value){
+      const saved=await fetch('/api/teachers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:value,action})});
+      if(!saved.ok){note.textContent='تعذّر حفظ التغيير.';return}
+      const refreshed=await fetch('/api/teachers');render(await refreshed.json());email.value='';note.textContent='تم حفظ التغيير.';
+    }
+    function render(emails){list.replaceChildren();for(const address of emails){const row=make(list,'p');make(row,'bdi',address).translate=false;roomButton(row,'سحب الصلاحية',()=>change('revoke',address))}}
+    form.onsubmit=e=>{e.preventDefault();change('grant',email.value.trim()).catch(()=>{note.textContent='تعذّر حفظ التغيير.'})};render(await response.json());
+  };
+}
 function classroom(){
   show('شاشة المعلّم');
   const demoAccess=demoLink(panel);
@@ -133,7 +169,7 @@ function classroom(){
   const startRoom=roomButton(commands,'ابدأ حصّة',teacherRooms);startRoom.disabled=true;
   const browse=make(commands,'button','تصفّح الدروس');browse.onclick=()=>choose(library);
   const illustration=make(banner,'img');illustration.src='/city-lab-icon.png';illustration.alt='';
-  tools.prepend(demoAccess);
+  tools.prepend(demoAccess);teacherAccounts(tools);
   let pulse,authorized=false;
   const groups=[[summary,'ملخّص الصف'],[library,'دروس المواد'],[individual,'سجلّ الطالب'],[later,'المتابعة والتعويض'],[tools,'أدوات المعلّم']];
   for(const [node] of groups)node.dataset.entrance='slide';
@@ -241,6 +277,12 @@ function classroom(){
       }
       if(!response.ok)throw Error();
       authorized=true;startRoom.disabled=false;void pulse.refresh();
+      if(response.headers.get('X-Class-Scope')==='rooms'){
+        overall.hidden=true;status.textContent='تظهر هنا حصصك وتسليمات طلابها.';
+        for(const [i,[node]] of groups.entries())if(node!==summary&&node!==library)nav.children[i].hidden=true;
+        for(const child of summary.children)if(child!==dashboard)child.hidden=true;
+        timer=setTimeout(poll,5000);return;
+      }
       const list=await response.json(),next=new Map();
       for(const entry of list){
         if(!active())return;
@@ -271,7 +313,7 @@ function classroom(){
 }
 document.querySelector('#teacher').onclick=()=>classroom();
 if(learner)installPracticeInbox();
-const resumeId=sessionStorage.getItem('citylab-resume');
-sessionStorage.removeItem('citylab-resume');
+const resumeId=tabStore.getItem('citylab-resume');
+tabStore.removeItem('citylab-resume');
 if(new URLSearchParams(location.search).get('view')==='class')document.addEventListener('DOMContentLoaded',classroom,{once:true});
 else if(learner&&resumeId){if(cases[resumeId])startCase(resumeId);else run()}

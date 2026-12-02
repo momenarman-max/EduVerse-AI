@@ -46,7 +46,6 @@ const cases = {
     rounds:[{data:[[3,2],[2,5]],results:[6,10]},{data:[[2,6],[4,2]],results:[12,8]}]
   }
 };
-state.lessons ||= {};
 function make(parent,tag,text=''){
   const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;
 }
@@ -207,10 +206,33 @@ function studentResult(id,c,log){
   reviewEvidence(c,log);
   action('مراجعة خطواتي',()=>teacherView(id));
 }
+function learnerRound(id,token){
+  const bytes=token.replaceAll('-','').match(/../g).map(v=>parseInt(v,16)),n=i=>bytes[(i+id.length)%bytes.length];
+  let data,results,lower=false;
+  if(id==='water'){
+    data=[[400+100*(n(0)%5),15+n(1)%6],[200+100*(n(2)%2),20+n(3)%6]];
+    results=data.map(([litres,percent])=>litres*percent/100);
+    if(results[0]===results[1]){data[0][0]+=100;results[0]+=data[0][1]}
+  }else if(id==='waste'){
+    const a=60+n(0)%25,b=15+n(1)%20;data=[[a,a+5+n(2)%9],[b,b+20+n(3)%12]];results=data.map(([start,end])=>end-start);
+  }else if(id==='health'){
+    const a=7+n(0)%3,b=11+n(1)%3;data=[[a,a+1+n(2)%3],[b,b+2+n(3)%2]];results=data.map(r=>r[0]);lower=true;
+  }else if(id==='energy'){
+    data=[[2+n(0)%3,9+n(1)%3],[5+n(2)%4,1+n(3)%2]];results=data.map(([kw,h])=>kw*h);
+  }else{
+    const start=[480+n(0)%60,540+n(1)%60];results=[15+n(2)%16,38+n(3)%17];data=start.map((v,i)=>[clockLabel(v),clockLabel(v+results[i])]);
+  }
+  if(n(4)%2){data.reverse();results.reverse()}
+  return {data,results,lower};
+}
 function startCase(id){
   if(!learner){pendingActivity=id;return askName(()=>startCase(id))}
   const log=state.lessons[id] ||= {};
-  log.rounds ||= structuredClone(log.first?cases[id].rounds:activeCase(id).rounds);
+  if(!log.rounds){
+    log.rounds=structuredClone(log.first?cases[id].rounds:activeCase(id).rounds);
+    if(!log.first&&!state.scenarios?.[id]?.rounds)log.rounds[1]=learnerRound(id,learner.token);
+    save();
+  }
   const c={...cases[id],rounds:log.rounds};
   if(log.transfer){teacherView(id);return}
   const following=Boolean(log.guided||(log.first?.passed&&!log.first.reasonIssue));

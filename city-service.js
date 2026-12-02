@@ -1,5 +1,5 @@
 async function cityService(request,url,env){
-  const owner=request.headers.get('oai-authenticated-user-email')?.toLowerCase()===teacherOwnerEmail;
+  const owner=siteOwner(request);
   const bucket=env.BUCKET, key='city/transport';
   if(url.pathname==='/api/sessions')return lessonSessions(request,url,bucket,owner);
   if(url.pathname==='/api/extension')return extensionWork(request,url,bucket,owner);

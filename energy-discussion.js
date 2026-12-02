@@ -53,21 +53,3 @@ function energyDiscussion(){
   }
 }
 if(new URLSearchParams(location.search).get('view')==='energy-discussion')document.addEventListener('DOMContentLoaded',energyDiscussion,{once:true});
-registerCityTranslations([
- [energyTalkTitle,'Which building used more energy?','Яка будівля спожила більше енергії?'],
- ['افتح جدول القدرة والطاقة للصف','Open the class power and energy table','Відкрити таблицю потужності й енергії для класу'],
- ['احسب طاقة كل مبنى بضرب القدرة في ساعات التشغيل، واكتب الناتجين في عمود الطاقة.','Multiply each device’s power by its operating hours. Enter both totals in the energy column.','Помнож потужність кожного приладу на час роботи. Запиши обидва результати у стовпці енергії.'],
- ['المبنى','Building','Будівля'],['القدرة (كيلوواط)','Power (kW)','Потужність (кВт)'],['زمن التشغيل (ساعة)','Run time (h)','Час роботи (год)'],['الطاقة (كيلوواط ساعة)','Energy (kWh)','Енергія (кВт·год)'],
- ['طاقة المكتبة','Library energy','Енергія бібліотеки'],['طاقة المسرح','Theatre energy','Енергія театру'],['تحقّق من الحساب','Check calculations','Перевірити обчислення'],
- ['راجع القدرة وساعات التشغيل في الصفّ المحدّد، ثم اضربهما معًا.','Check the power and hours in the marked row, then multiply them.','Перевір потужність і час у позначеному рядку та перемнож їх.'],
- ['حدّد القيمة الأكبر في عمود الطاقة.','Select the larger value in the energy column.','Обери більше число у стовпці енергії.'],
- ['قارن القيمتين في عمود الطاقة، ثم اختر الأكبر.','Compare the two energy totals and select the larger one.','Порівняй обидва значення енергії та обери більше.'],
- ['سمّ المبنى صاحب القيمة الأكبر.','Name the building with the larger energy total.','Назви будівлю з більшим споживанням енергії.'],
- ['اتبع صفّ القيمة الأكبر من عمود الطاقة إلى اسم المبنى.','Follow the row with the larger total to the building name.','Знайди назву будівлі в рядку з більшим значенням.'],
- ['ناقش تفسيرك مع الصفّ.','Discuss your explanation with the class.','Обговори своє пояснення з класом.'],
- [theatreQuestion,'How did the theatre use more energy when its device had a lower power rating?','Чому театр спожив більше енергії, хоча його прилад мав меншу потужність?'],
- ['قارن تفسيرك بالمثال','Compare your explanation with an example','Порівняти своє пояснення з прикладом'],['اكتب تفسيرك أولًا.','Write your explanation first.','Спершу запиши своє пояснення.'],
- ['تفسير ممكن','One possible explanation','Можливе пояснення'],
- ['كل ساعة، يستهلك جهاز المسرح طاقة أقلّ. لكنّه اشتغل ٩ ساعات فبلغ استهلاكه ٢٧ كيلوواط ساعة، بينما اشتغل جهاز المكتبة ساعتين واستهلك ١٦ كيلوواط ساعة.','The theatre device used less energy each hour. Over nine hours it used 27 kWh, while the library device ran for two hours and used 16 kWh.','Щогодини прилад театру споживав менше енергії. За дев’ять годин він спожив 27 кВт·год, а прилад бібліотеки за дві години — 16 кВт·год.'],
- ['ابدأ النقاش من جديد','Restart the discussion','Розпочати обговорення знову']
-]);

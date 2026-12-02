@@ -11,7 +11,7 @@ const classCards={
 };
 const roomActions={ready:'وصلتني وبقدر أنفّذها',paper:'بحاجة لنسخة ورقية'};
 async function roomApi(action,code='',body){
-  const identity=learner||(!learner&&code&&JSON.parse(localStorage.getItem('field-guest-'+code)||'null'));
+  const identity=learner||(!learner&&code&&readStore('field-guest-'+code,null));
   const response=await fetch('/api/sessions?'+new URLSearchParams({action,code}),{cache:'no-store',method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(identity?{'X-Learner-Key':identity.token}:{})},body:body?JSON.stringify(body):undefined});
   if(!response.ok)throw Error(response.status===404?'رمز الحصّة غير موجود.':response.status===403?'تحقّق من حساب الدخول.':response.status===409?'تغيّرت الحالة. حدّث الحصّة للاطّلاع على آخر تسليم.':'تعذّر الحفظ أو التحميل. راجع الحقول والاتصال.');return response.json();
 }
@@ -42,7 +42,7 @@ const roomUrl=code=>location.origin+'/?room='+encodeURIComponent(code);
 function roomJoin(){
   show('انضمّ إلى حصّة');const h=el('section','');const form=roomForm(h,'افتح حصّتي',()=>{const code=input.value.trim().toUpperCase();location.assign(roomUrl(code))});
   const input=roomField(roomInputs(form),'رمز الحصّة');input.pattern='[a-fA-F0-9]{7}';input.maxLength=7;input.dir='ltr';
-  const recent=learner&&localStorage.getItem('recent-room-'+learner.token);if(recent)roomButton(h,'العودة إلى حصّتي · '+recent,()=>studentRoom(recent));
+  const recent=learner&&appStore.getItem('recent-room-'+learner.token);if(recent)roomButton(h,'العودة إلى حصّتي · '+recent,()=>studentRoom(recent));
 }
 function roomHeading(host,room){make(host,'h3',subjectLessons[room.lesson].title);make(host,'p',(room.place==='university'?'جامعة في الخليل':'مدرسة في الخليل')+' · '+new Date(room.time).toLocaleDateString()+' · '+room.code)}
 async function teacherRooms(){
@@ -81,9 +81,9 @@ async function studentRoom(code,openCheck=false){
   let identity=learner;
   if(!identity){
     if(!(await roomApi('entry',code)).field){history.replaceState(null,'',roomUrl(code));askName();return}
-    const key='field-guest-'+code;identity=JSON.parse(localStorage.getItem(key)||'null')||{token:crypto.randomUUID(),name:'مشارك'};localStorage.setItem(key,JSON.stringify(identity));
+    const key='field-guest-'+code;identity=readStore(key,null)||{token:crypto.randomUUID(),name:'مشارك'};appStore.setItem(key,JSON.stringify(identity));
   }
-  await roomApi('join',code,{name:identity.name});localStorage.setItem('recent-room-'+identity.token,code);
+  await roomApi('join',code,{name:identity.name});appStore.setItem('recent-room-'+identity.token,code);
   const data=await roomApi('mine',code),{room,ticket,initial,exit,notice}=data,l=subjectLessons[room.lesson];show('حصّتي');const h=el('section','');h.className='room-panel';roomHeading(h,room);
   const practiceArea=make(h,'section');
   const submit=async(action,body)=>{await roomApi(action,code,body);await studentRoom(code)};
@@ -135,5 +135,3 @@ async function studentRoom(code,openCheck=false){
   }
 }
 document.addEventListener('DOMContentLoaded',()=>{roomButton(document.querySelector('#student-actions'),'انضمّ إلى حصّة',roomJoin);const code=new URLSearchParams(location.search).get('room')?.toUpperCase();if(code)setTimeout(()=>studentRoom(code).catch(e=>{show('انضمّ إلى حصّة');el('p',e.message);action('أدخل رمزًا آخر',roomJoin)}),0)});
-
-registerCityTranslations([["تشغيل الدوران","Start rotation","Почати обертання"],["إيقاف الدوران","Pause rotation","Зупинити обертання"],["انضمّ إلى حصّة","Join a class","Приєднатися до уроку"],["افتح حصّتي","Open my class","Відкрити мій урок"],["رمز الحصّة","Class code","Код уроку"],["حصصي","My classes","Мої уроки"],["ابدأ حصّة","Start class","Почати урок"],["درس الحصّة","Lesson","Тема уроку"],["المؤسسة","Institution","Заклад"],["الحصص المحفوظة","Saved classes","Збережені уроки"],["سجلّ الحصّة","Class record","Журнал уроку"],["حصّتي","My class","Мій урок"],["إجابتي الأولى","My first answer","Моя перша відповідь"],["سؤال الخروج","Exit ticket","Підсумкове завдання"],["قبل الشرح","Before the explanation","До пояснення"],["حصصي · ابدأ حصّة أو راجعها","My classes · start or review","Мої уроки · почати або переглянути"],["سجلّ الحصّة","Class record","Журнал уроку"],["إرسال سؤال الخروج لهذه الحصّة","Send this class an exit ticket","Надіслати класу підсумкове завдання"],["بعد شرح الغلطة للصف","After discussing the mistake","Після розбору помилки"],["الغلطة التي شرحتها","Mistake discussed","Помилка, яку розібрали"],["مسألة جديدة للطلاب","New problem","Нове завдання"],["دليل الفهم المتوقع للمراجعة","Expected evidence of learning","Очікувані ознаки розуміння"],["تحديث سجلّ الحصّة","Refresh class record","Оновити журнал уроку"],["كل حصصي","All my classes","Усі мої уроки"],["تحديث الحصّة","Refresh class","Оновити урок"],["كيف عرفت؟","How did you work it out?","Як ти це визначив?"],["اختياري","My choice","Мій вибір"],["اختر إجابة","Choose an answer","Обери відповідь"],["سلّم إجابتي","Submit my answer","Надіслати мою відповідь"],["سلّم تفسيرك الجديد","Submit your new explanation","Надіслати нове пояснення"],["إجابتي وتفسيري","My answer and reasoning","Моя відповідь і пояснення"],["وصلتني وبقدر أنفّذها","Received, I can follow the plan","План отримано, можу його виконати"],["بحاجة لنسخة ورقية","I need a paper copy","Мені потрібна паперова копія"],["بانتظار تأكيد وصول الخطة","Awaiting plan acknowledgement","Очікуємо підтвердження плану"],["بطاقة الدرس والمنهاج الفلسطيني","Lesson and Palestinian curriculum","Картка уроку та палестинська програма"],["ربط مقترح بانتظار مطابقة المعلّم مع الكتاب","Suggested alignment, awaiting textbook review","Пропонована відповідність, очікує звірки з підручником"],["راجعه المعلّم مع الكتاب المستخدم","Checked against the class textbook","Учитель звірив із підручником класу"],["اعتماد مطابقة الكتاب","Confirm textbook alignment","Підтвердити відповідність підручнику"],["فهم الفكرة","Understands the idea","Розуміє поняття"],["يحتاج مثالًا آخر","Needs another example","Потребує ще одного прикладу"],["توثيق ما نُفّذ","Record implementation","Записати виконану дію"],["نشر نتيجة التنفيذ","Publish measured outcome","Опублікувати виміряний результат"],["نتيجة التنفيذ","Measured outcome","Виміряний результат"],["تسليم تفسيري","Submit my reflection","Надіслати мій висновок"]]);

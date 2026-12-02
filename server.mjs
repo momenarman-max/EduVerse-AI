@@ -1,7 +1,9 @@
 const activities = new Set(['shelter','water','waste','health','crisis','energy']);
 const json = (data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
-export default {async fetch(request,env){
+export default {async fetch(request,env){return secureResponse(await serve(request,env))}};
+async function serve(request,env){
   const url=new URL(request.url), path=url.pathname;
+  if(path==='/api/teachers')return manageTeachers(request,url,env.BUCKET);
   if(Object.hasOwn(binaryAssets,path)){
     if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
     const pdf=path.endsWith('.pdf');
@@ -13,7 +15,12 @@ export default {async fetch(request,env){
       const names={ar:'تجارب المنصة الستة بالصور.pdf',en:'City Learning Lab - Experiment Report.pdf',uk:'Міська лабораторія - Звіт про випробування.pdf'};
       headers['Content-Disposition']='attachment; filename="experiments-'+lang+'.pdf"; filename*=UTF-8\'\''+encodeURIComponent(names[lang]);
     }
-    const body=request.method==='HEAD'?null:Uint8Array.from(atob(binaryAssets[path]),char=>char.charCodeAt(0));
+    const file=binaryAssets[path];
+    headers.ETag='"'+file.hash+'"';
+    headers['Content-Length']=String(file.size);
+    if(request.headers.get('If-None-Match')===headers.ETag)return new Response(null,{status:304,headers});
+    const body=request.method==='HEAD'?null:await readBinaryAsset(path,file,env);
+    if(request.method==='GET'&&body==null)return new Response(null,{status:503,headers:{'Retry-After':'15'}});
     return new Response(body,{headers});
   }
   if(['/api/sessions','/api/extension','/api/power-project','/api/sector-inbox','/api/transport','/api/transport/key','/api/education/events'].includes(path))return cityService(request,url,env);
@@ -23,7 +30,7 @@ export default {async fetch(request,env){
   ]});
   if(path==='/api/hebron-notice'||path==='/api/hebron-energy'){
     const email=request.headers.get('oai-authenticated-user-email');
-    const owner=Boolean(email && email.toLowerCase()===teacherOwnerEmail);
+    const owner=siteOwner(request);
     if(path==='/api/hebron-energy'){
       const prefix='education/hebron/energy-v1/';
       if(url.searchParams.has('follow'))return energyFollow(request,url,env.BUCKET,prefix,owner);
@@ -75,8 +82,9 @@ export default {async fetch(request,env){
   if(!path.startsWith('/api/')){
     const filename=path==='/'?'/index.html':path;
     if(!Object.hasOwn(assets,filename))return new Response(null,{status:404});
-    const mime=filename.endsWith('.html')?'text/html':filename.endsWith('.js')?'text/javascript':'text/css';
-    return new Response(assets[filename],{headers:{'Content-Type':mime+'; charset=utf-8','Cache-Control':'no-cache'}});
+    const mime=filename.endsWith('.html')?'text/html':filename.endsWith('.js')?'text/javascript':filename.endsWith('.json')?'application/json':'text/css';
+    const cache=filename.startsWith('/assets/')?'public, max-age=31536000, immutable':'no-cache';
+    return new Response(request.method==='HEAD'?null:assets[filename],{headers:{'Content-Type':mime+'; charset=utf-8','Cache-Control':cache}});
   }
   if(path==='/api/attempt' && request.method==='POST'){
     if(request.headers.get('Origin')!==url.origin)return json({},403);
@@ -88,6 +96,10 @@ export default {async fetch(request,env){
     if(!body || !activities.has(body.activity)||typeof body.name!=='string'||!body.name.trim()||body.name.length>60||!Array.isArray(body.rows)||body.rows.length>18||body.rows.some(r=>!Array.isArray(r)||r.length!==2||r.some(s=>typeof s!=='string')))return json({},400);
     const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
     const student=Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
+    const ip=request.headers.get('cf-connecting-ip')||'shared-ingress';
+    const ipWait=await takeQuota(env.BUCKET,'limits/ip/'+await digestKey(ip),300,60000);
+    const wait=ipWait||await takeQuota(env.BUCKET,'limits/student/'+student,80,86400000);
+    if(wait)return Response.json({error:'rate_limited'},{status:429,headers:{'Retry-After':String(wait),'Cache-Control':'no-store'}});
     const name=body.name.trim(), activity=body.activity;
     const recordKey='class/'+student+'/'+activity;
     const record={name,activity,rows:body.rows},options={customMetadata:{name:encodeURIComponent(name)}};
@@ -106,12 +118,13 @@ export default {async fetch(request,env){
   if(path==='/api/class' && ['GET','PATCH'].includes(request.method)){
     const email=request.headers.get('oai-authenticated-user-email');
     if(!email)return json({},401);
-    if(email.toLowerCase()!==teacherOwnerEmail)return json({},403);
+    const role=await teacherRole(request,env.BUCKET);if(!role)return json({},403);
+    if(!role.admin)return request.method==='GET'&&!url.searchParams.has('key')?Response.json([],{headers:{'X-Class-Scope':'rooms','Cache-Control':'no-store'}}):json({},403);
     const key=url.searchParams.get('key');
     if(request.method==='PATCH'){
       if(request.headers.get('Origin')!==url.origin||!/^class\/[0-9a-f]{64}\/shelter$/.test(key))return json({},403);
-      const body=await request.json();
-      if(!['pass','practice',''].includes(body.grade))return json({},400);
+      const body=await request.json().catch(()=>null);
+      if(!body||!['pass','practice',''].includes(body.grade))return json({},400);
       const item=await env.BUCKET.get(key);
       if(!item||body.version!==item.version)return json({},409);
       const record=await item.json();
@@ -132,4 +145,4 @@ export default {async fetch(request,env){
     return json(list);
   }
   return json({},404);
-}};
+}

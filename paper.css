@@ -178,3 +178,38 @@ body #panel .energy-discussion input[aria-invalid=true]{border-color:#9d4220}
 body #panel .energy-discussion td button{margin:0;min-width:0}.energy-discussion .selected-building th,.energy-discussion td.selected-energy{background:#d9efb3;font-weight:800}
 .energy-discussion [role=status]:empty{display:none}.energy-discussion textarea{width:100%;box-sizing:border-box}
 @media(max-width:480px){.energy-discussion th,.energy-discussion td{padding:.45rem .2rem;font-size:.92rem}}
+
+body .hero .intro,body .hero .intro .entry-tools{background:#183f33;color:white}
+body .hero .intro :is(h2,small,p,em){color:#fff}
+body .hero .intro :is(a,summary){color:#e7ffb9;text-decoration:underline}
+body .hero .intro button.outline{color:#143d32;background:#f5ffe6}
+body main #lessons{scroll-margin-top:90px}
+body #lessons>h2,body .role-doors h2,body .city-heading h1{color:#286528}
+body #panel form button.primary-login{background:#236326;border-color:#16491a;color:#fff}
+body #lesson-list .lesson-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+#map:focus-visible{outline:3px solid #076a97;outline-offset:2px}
+html[data-theme=dark]{color-scheme:dark;--ui-paper:#16231d;--ui-ink:#f0f5ee;--ui-muted:#c3cec4;--ui-edge:#526356;--ui-link:#9dd8ff;--ink:#f0f5ee;--paper:#16231d}
+html[data-theme=dark] body,html[data-theme=dark] body :is(header,main,dialog,#panel,article,details,fieldset,blockquote,section,.class-content,.class-desk,.pulse-row,.energy-attempts section,.practice-person,.room-panel,.entry-tools,.hero,.lesson-sheet,.worked-example,.teacher-banner,.pulse-priority,.pulse-stats>div,.decision-review,.story-entry,.story-home,.practice-results,table,td,th){background-color:#18251f;color:#edf4ec;border-color:#536859}
+html[data-theme=dark] body :is(h1,h2,h3,h4,h5,p,small,label,summary,legend,span,strong,li,b,em,#lessons>h2){color:inherit}
+html[data-theme=dark] body :is(a,.story-back,.trace-link){color:#a5dfff}
+html[data-theme=dark] body :is(input,textarea,select,button,.map-pin){background-color:#293c32;color:#f0f5ef;border-color:#748577}
+html[data-theme=dark] body :is(.teacher-commands,#panel,.intro) button{background-color:#2f583b;color:#f1fae9;border-color:#7d9d77}
+html[data-theme=dark] body :is(input,textarea)::placeholder{color:#b7c8bc}
+html[data-theme=dark] body .pulse-stats strong{color:#c2ed98}
+body .theme-choice{max-width:8rem;font:inherit;font-size:.85rem}
+
+/* The classroom paper theme also has light surfaces on non-semantic containers. */
+html[data-theme=dark] body :is(.student-cover,.story-footer,.workspace-nav,.city-sections,.teacher-sections,.lesson-filters,.city-tools,.team-work,.district-nav,.story-back,.skip,.map,.camera-controls,.site-pin,.map-title,#map-info,.power-intro,.scene-reader-image,.sample-class article,.class-example,.room-comparison section,.lesson-lab,.lab-reports p,.lab-energy,.report-tools,.next-lesson,.activity-picker button,.city-domain-picker button,.hebron-output article){
+  background-color:#1c2c23;color:#edf4ec;border-color:#536859
+}
+html[data-theme=dark] body :is(.workspace-nav,.city-sections,.teacher-sections,.lesson-filters,#student-actions,.camera-controls,.scene-reader-controls) :is(button,a),
+html[data-theme=dark] body :is(.story-link,.story-back,.skip,.site-pin,.activity-link){
+  background-color:#293d32;color:#d2edff;border-color:#718b77
+}
+html[data-theme=dark] body :is(.workspace-nav,.city-sections,.teacher-sections,.lesson-filters) :is([aria-current],[aria-pressed=true]),
+html[data-theme=dark] body :is(.site-pin.campus,.site-pin[aria-pressed=true]){
+  background-color:#34543a;color:#e0ffbf;border-color:#8ba87e
+}
+html[data-theme=dark] body .role-doors h2,html[data-theme=dark] body .city-heading h1,html[data-theme=dark] body #lessons>h2{color:#b4e88b}
+html[data-theme=dark] body .hero .intro,html[data-theme=dark] body .hero .intro .entry-tools{background-color:#193a2f;color:#f0f5ee}
+html[data-theme=dark] body .story-footer a{color:#d2edff}

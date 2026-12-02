@@ -5,7 +5,9 @@ async function lessonSessions(req,url,bucket,owner){
   const read=async k=>(await bucket.get(root+k))?.json();
   const write=(k,data,first=false)=>bucket.put(root+k,JSON.stringify(data),first?{onlyIf:{etagDoesNotMatch:'*'}}:undefined);
   async function list(prefix){let cursor,rows=[];do{const page=await bucket.list({prefix:root+prefix,cursor});rows.push(...await Promise.all(page.objects.map(async o=>(await bucket.get(o.key))?.json())));cursor=page.truncated?page.cursor:undefined}while(cursor);return rows.filter(Boolean)}
-  if(['create','list','review','ticket','verify','assess','send-practice','send-energy-hint','schedule-energy-check','send-energy-decision','field-note'].includes(action)&&!owner)return json({},403);
+  const teacherOnly=['create','list','review','ticket','verify','assess','send-practice','send-energy-hint','schedule-energy-check','send-energy-decision','field-note'].includes(action);
+  const teacher=teacherOnly?await teacherRole(req,bucket):null;
+  if(teacherOnly&&!teacher||action==='verify'&&!owner)return json({},403);
   let d={};if(req.method==='POST'){
     if(req.headers.get('origin')!==url.origin)return json({},403);
     const raw=await req.text();if(raw.length>4000)return json({},413);
@@ -18,14 +20,15 @@ async function lessonSessions(req,url,bucket,owner){
     if(!Object.hasOwn(lessonKeys,d.lesson)||!['grade','unit','book','page'].every(k=>textOk(d[k],140)))return json({},400);
     await write('cards/'+d.lesson,{lesson:d.lesson,grade:d.grade,unit:d.unit,book:d.book,page:d.page,date:Date.now()});return json({ok:true});
   }
-  if(action==='list')return json((await list('rooms/')).sort((a,b)=>b.time-a.time));
+  if(action==='list')return json((await list('rooms/')).filter(r=>owner||r.teacher===teacher.id).sort((a,b)=>b.time-a.time));
   if(action==='create'){
     if(!Object.hasOwn(lessonKeys,d.lesson)||!hebronPlaces.includes(d.place))return json({},400);
-    for(let n=0;n<5;n++){const code=crypto.randomUUID().replaceAll('-','').slice(0,7).toUpperCase(),room={code,lesson:d.lesson,place:d.place,field:d.lesson==='crisis'&&d.field===true,time:Date.now()};
+    for(let n=0;n<5;n++){const code=crypto.randomUUID().replaceAll('-','').slice(0,7).toUpperCase(),room={code,teacher:teacher.id,lesson:d.lesson,place:d.place,field:d.lesson==='crisis'&&d.field===true,time:Date.now()};
       if(await write('rooms/'+code,room,true))return json(room)}return json({},503);
   }
   const code=url.searchParams.get('code');if(!/^[A-F0-9]{7}$/.test(code||''))return json({},400);
   const room=await read('rooms/'+code);if(!room)return json({},404);
+  if(teacherOnly&&!owner&&room.teacher!==teacher.id)return json({},403);
   if(action==='entry')return json({field:!!room.field});
   const path='work/'+code+'/',ticket=await read(path+'ticket');
   const notice=await (await bucket.get('education/hebron/notices/'+room.place))?.json();
@@ -53,7 +56,7 @@ async function lessonSessions(req,url,bucket,owner){
       const hint=await read(path+'energy-hint/'+id);
       if(hint){
         const [started,solo]=await Promise.all([read(path+'energy-solo-start/'+id),read(path+'energy-solo-result/'+id)]);
-        follow={sent:hint.time,started:started?.time,result:solo};
+        follow={sent:hint.time,started:started?.time,result:solo,readings:hint.readings};
         if(solo?.correct){
           const schedule=await read(path+'energy-check/'+id);
           if(schedule){
@@ -102,7 +105,9 @@ async function lessonSessions(req,url,bucket,owner){
     if(room.lesson!=='energy'||typeof d.id!=='string'||!/^[a-f0-9]{64}$/.test(d.id))return json({},400);
     const task=await targetFor(d.id);
     if(!task?.energy||!task.result||task.result.correct)return json({},409);
-    await write(path+'energy-hint/'+d.id,{time:Date.now()},true);
+    const n=i=>parseInt(d.id.slice(i,i+2),16);
+    const readings={libraryKW:2+n(0)%3,libraryHours:7+n(2)%5,theatreKW:5+n(4)%3,theatreHours:1+n(6)%2};
+    await write(path+'energy-hint/'+d.id,{time:Date.now(),readings},true);
     return json({ok:true});
   }
   if(action==='assess'){
@@ -121,7 +126,7 @@ async function lessonSessions(req,url,bucket,owner){
       await write(path+'energy-solo-start/'+id,{time:Date.now()},true);return json({ok:true});
     }
     if(!await read(path+'energy-solo-start/'+id))return json({},409);
-    const result=scoreRoomSoloEnergy(d);if(!result)return json({},400);
+    const result=scoreRoomSoloEnergy(d,false,hint.readings);if(!result)return json({},400);
     await write(path+'energy-solo-result/'+id,result,true);return json(await read(path+'energy-solo-result/'+id));
   }
   if(action==='answer-energy-decision'){
@@ -141,7 +146,7 @@ async function lessonSessions(req,url,bucket,owner){
     const result=scoreRoomPractice(task.key,d);if(!result)return json({},400);
     await write(path+'practice-answer/'+id,result,true);return json(await read(path+'practice-answer/'+id));
   }
-  if(action==='mine')return json({room,practice:await targetFor(id),ticket:ticket?{q:ticket.q}:null,notice,active:!!active,...await work(id)});
+  if(action==='mine')return json({room:{code:room.code,place:room.place,lesson:room.lesson,time:room.time,field:room.field},practice:await targetFor(id),ticket:ticket?{q:ticket.q}:null,notice,active:!!active,...await work(id)});
   if(action==='road'){
     const lab=await labWork(id),stage=d.stage,now=Date.now();
     if(room.lesson!=='crisis'||!roadStageAllowed(stage,lab,now))return json({},409);

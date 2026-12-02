@@ -5,7 +5,7 @@ function energyFollowPanel(student,key,invite=null){
   const focus={choice:'اخترت القاعة ذات القدرة الأعلى. قارن ساعات التشغيل أيضًا، ثم احسب استهلاك كل قاعة.',unit:'راجع الفرق بين وحدة القدرة ووحدة الطاقة المستهلكة خلال الزمن.',values:'احسب طاقة كل قاعة بضرب قدرتها في عدد ساعات التشغيل.'};
   function add(parent,tag,text){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
   async function refresh(){
-    const item=JSON.parse(localStorage.getItem(key)||'null');
+    const item=readStore(key,null);
     if(busy||!navigator.onLine||(!invite&&item?.status!=='sent'))return;
     const endpoint='/api/hebron-energy?id='+encodeURIComponent(invite?invite.id:item.answer.id)+(invite?'&student='+encodeURIComponent(invite.student):'')+'&follow=';
     const headers={...(invite?{'X-Energy-Invite':invite.pass}:{'X-Learner-Key':student.token}),'Content-Type':'application/json'};
