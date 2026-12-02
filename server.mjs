@@ -3,6 +3,7 @@ const json = (data,status=200)=>Response.json(data,{status,headers:{'Cache-Contr
 export default {async fetch(request,env){return secureResponse(await serve(request,env))}};
 async function serve(request,env){
   const url=new URL(request.url), path=url.pathname;
+  if(path==='/api/water-study')return waterStudyRequest(request,url,env);
   if(path==='/api/teachers')return manageTeachers(request,url,env.BUCKET);
   if(Object.hasOwn(binaryAssets,path)){
     if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});

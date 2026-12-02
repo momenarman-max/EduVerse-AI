@@ -169,6 +169,7 @@ function classroom(){
   make(copy,'p','تابع إجابات حصّتك واختر الخطوة القادمة لكل طالب.');
   const commands=make(copy,'div');commands.className='teacher-commands';
   const startRoom=roomButton(commands,'ابدأ حصّة',teacherRooms);startRoom.disabled=true;
+  roomButton(commands,'تجربة المياه · متابعة أسبوعية',()=>waterStudy.teacher());
   const browse=make(commands,'button','تصفّح الدروس');browse.onclick=()=>choose(library);
   const illustration=make(banner,'img');illustration.src='/city-lab-icon.png';illustration.alt='';
   tools.prepend(demoAccess);teacherAccounts(tools);

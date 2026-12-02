@@ -88,6 +88,7 @@ function demoClass(section='cases',initial=''){
   show('صفّ العرض');
   const body=el('section','');body.className='sample-class';
   make(body,'p','خمسة طلاب افتراضيين. كل الإجابات والبلاغات هنا أمثلة للعرض.');
+  roomButton(body,'تجربة المياه · مثال للعرض',()=>waterStudy.demo());
   const tabs=make(body,'div');tabs.className='subject-tabs';
   const panes=[['cases','جميع الحالات'],['activities','أمثلة الأنشطة التسعة'],['city','رحلة بيانات المدينة'],['guide','أدوات المعلّم']];
   const content=make(body,'section');let index=Math.max(0,presentationCases.findIndex(s=>s[1]===initial));
