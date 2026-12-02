@@ -89,10 +89,12 @@ const storyArt=(()=>{
  const door=(title,desc,label,art,href,action)=>{
    const row=make(launch,'section');const copy=make(row,'div');make(copy,'h2',title);make(copy,'p',desc);
    const c=make(copy,href?'a':'button',label);c.className='story-link';if(href)c.href=href;else c.onclick=action;
-   row.insertAdjacentHTML('beforeend',storyArt(art));
+   row.insertAdjacentHTML('beforeend',storyArt(art));return copy;
  };
- door('شاشة المعلّم','تابع محاولات الصف، واعرف أيّ مهارة تحتاج شرحًا في الحصّة القادمة.','افتح شاشة المعلّم','school',null,()=>document.querySelector('#teacher').click());
- door('مختبر المدينة','اربط قراءات الفريق وبلاغاته بدرس أو بخطّة لاستمرار التعليم.','الخريطة والبيانات','water','#city');
+ door('أزور المنصّة لأول مرّة','جرّب مقارنة استهلاك المكتبة والمسرح خطوة بخطوة. تقدر تفتح المثال مباشرة بدون تسجيل.','جرّب مثال الطاقة','energy','?view=energy-discussion');
+ const teacherDoor=door('شاشة المعلّم','ابدأ حصّة وأعطِ طلابك رمز الدخول، ثم تابع إجاباتهم. للزوّار صفّ تجريبي يوضّح ما يراه المعلّم.','افتح شاشة المعلّم','school',null,()=>document.querySelector('#teacher').click());
+ demoLink(teacherDoor).textContent='شاهد صفًّا تجريبيًا';
+ door('أشارك مع فريق المدينة','اختر مجال فريقك على خريطة الخليل وعدّل بياناته، ثم افتح المدرسة لترى كيف تغيّر نشاط الطلاب.','استكشف خريطة المدينة','water','#city');
  catalogueWindow.before(launch);
  const back=make(catalogueWindow,'a','العودة للرئيسية');back.href='#home';back.className='story-back';catalogueWindow.prepend(back);
  for(const article of document.querySelectorAll('#lesson-list article'))article.insertAdjacentHTML('afterbegin',storyArt(subjectLessons[article.dataset.lesson]?.art||article.dataset.lesson));

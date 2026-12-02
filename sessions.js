@@ -40,8 +40,9 @@ async function curriculumCard(host,id,teacher){
 }
 const roomUrl=code=>location.origin+'/?room='+encodeURIComponent(code);
 function roomJoin(){
-  show('انضمّ إلى حصّة');const h=el('section','');const form=roomForm(h,'افتح حصّتي',()=>{const code=input.value.trim().toUpperCase();location.assign(roomUrl(code))});
-  const input=roomField(roomInputs(form),'رمز الحصّة');input.pattern='[a-fA-F0-9]{7}';input.maxLength=7;input.dir='ltr';
+  show('انضمّ إلى حصّة');const h=el('section','');const guide=make(h,'p','أدخل الرمز المكوّن من ٧ خانات الذي أعطاك إيّاه المعلّم. إذا وصلك رابط الحصّة، افتحه مباشرة.');guide.id='join-guide';const form=roomForm(h,'افتح حصّتي',()=>{const code=input.value.trim().toUpperCase();location.assign(roomUrl(code))});
+  const input=roomField(roomInputs(form),'رمز الحصّة');input.pattern='[a-fA-F0-9]{7}';input.maxLength=7;input.dir='ltr';input.setAttribute('aria-describedby','join-guide');input.autocapitalize='characters';input.addEventListener('input',()=>{input.value=labDigits(input.value).toUpperCase()});input.focus();
+  make(h,'a','تصفّح الأنشطة بدون رمز').href='/#lessons';h.lastElementChild.onclick=()=>modal.close();
   const recent=learner&&appStore.getItem('recent-room-'+learner.token);if(recent)roomButton(h,'العودة إلى حصّتي · '+recent,()=>studentRoom(recent));
 }
 function roomHeading(host,room){make(host,'h3',subjectLessons[room.lesson].title);make(host,'p',(room.place==='university'?'جامعة في الخليل':'مدرسة في الخليل')+' · '+new Date(room.time).toLocaleDateString()+' · '+room.code)}
@@ -134,4 +135,4 @@ async function studentRoom(code,openCheck=false){
     },5000);
   }
 }
-document.addEventListener('DOMContentLoaded',()=>{roomButton(document.querySelector('#student-actions'),'انضمّ إلى حصّة',roomJoin);const code=new URLSearchParams(location.search).get('room')?.toUpperCase();if(code)setTimeout(()=>studentRoom(code).catch(e=>{show('انضمّ إلى حصّة');el('p',e.message);action('أدخل رمزًا آخر',roomJoin)}),0)});
+document.addEventListener('DOMContentLoaded',()=>{document.querySelector('#student-actions .choose-activity').after(roomButton(document.querySelector('#student-actions'),'معي رمز حصّة',roomJoin));const code=new URLSearchParams(location.search).get('room')?.toUpperCase();if(code)setTimeout(()=>studentRoom(code).catch(e=>{show('انضمّ إلى حصّة');el('p',e.message);action('أدخل رمزًا آخر',roomJoin)}),0)});

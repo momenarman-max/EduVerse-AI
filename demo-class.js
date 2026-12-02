@@ -125,7 +125,6 @@ function demoClass(section='cases',initial=''){
   draw();
 }
 document.addEventListener('DOMContentLoaded',()=>{
-  demoLink(document.getElementById('student-actions'));
   for(const [id,section] of [['city','city'],['hebron','city'],['agents','cases']]){const h=document.querySelector('#'+id+' h2');if(h){const l=demoLink(h.parentNode,section);h.after(l)}}
   const params=new URLSearchParams(location.search);
   if(params.get('view')==='demo'){document.querySelector('#teacher').onclick=()=>demoClass();demoClass(params.get('section')||'cases',params.get('example')||'')}
@@ -135,6 +134,14 @@ function explainWindow(title){
   if(!help){help=make(modal,'details');help.className='window-help'}
   help.hidden=title==='صفّ العرض';help.open=false;help.replaceChildren();if(help.hidden)return;
   make(help,'summary','ماذا أعمل في هذه النافذة؟');
+  const steps={
+    'دخول الطالب':'اكتب الاسم الذي تريد أن يراه المعلّم واضغط «ابدأ باسمي». إذا انتقلت إلى جهاز آخر، افتح خيار الاسترجاع واكتب رمزك الخاص.',
+    'انضمّ إلى حصّة':'رمز الحصّة يفتحه طلاب الصفّ نفسه. أمّا رمز الاسترجاع فخاص بك وتستعمله في شاشة دخول الطالب.',
+    'شاشة المعلّم':'في «نبض الحصّة»، اختر حصّتك لتعرف من سلّم ومن يحتاج متابعة. اضغط على زرّ التفاصيل بجانب اسم الطالب لقراءة محاولته.',
+    'حصّتي':'اقرأ سؤال الحصّة، اختر إجابتك واكتب كيف توصّلت إليها، ثم اضغط زرّ التسليم. التمرين الذي يرسله المعلّم يظهر في هذه النافذة.',
+    'حصصي':'اختر درسًا ومؤسسة واضغط «ابدأ حصّة». شارك الرمز مع الطلاب، أو افتح حصّة محفوظة للعودة إلى نتائجها.'
+  };
+  if(steps[title]){make(help,'p',steps[title]);return}
   const lessons=Object.entries(subjectLessons);const match=lessons.find(([id,l])=>title===l.title||cases[id]?.title===title);
   let instruction='افتح صفّ العرض لاختيار طالب، ثم قارن إجابته الأولى بنتيجته المستقلة وقرار المعلّم.';
   let section='cases';

@@ -272,8 +272,8 @@ function classroom(){
       if(response.status===401||response.status===403){
         lessonPlan.clear();overview.replaceChildren();retention.replaceChildren();sampleRecord.hidden=false;practice.clear();filters.hidden=true;detail.replaceChildren();
         authorized=false;pulse.example();startRoom.disabled=false;startRoom.textContent='افتح صفّ العرض';startRoom.onclick=()=>demoClass('cases');
-        overall.hidden=true;status.textContent='نتائج الصف متاحة لحساب مالك الموقع.';
-        if(response.status===401){const a=make(status,'a','دخول المعلّم');a.href='/signin-with-chatgpt?return_to=%2F%3Fview%3Dclass';a.target='_top'}return;
+        overall.hidden=true;status.textContent=response.status===401?'أنت تشاهد صفًّا تجريبيًا. لمتابعة طلابك، سجّل الدخول بحساب المعلّم.':'هذا الحساب يعرض الصفّ التجريبي. اطلب من مالك المنصّة إضافة بريدك إلى المعلّمين لفتح حصصك.';
+        if(response.status===401){const a=make(commands,'a','تسجيل الدخول لمتابعة طلابي');a.className='story-link';a.href='/signin-with-chatgpt?return_to=%2F%3Fview%3Dclass';a.target='_top'}return;
       }
       if(!response.ok)throw Error();
       authorized=true;startRoom.disabled=false;void pulse.refresh();

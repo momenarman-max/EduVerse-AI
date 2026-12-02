@@ -213,3 +213,13 @@ html[data-theme=dark] body :is(.site-pin.campus,.site-pin[aria-pressed=true]){
 html[data-theme=dark] body .role-doors h2,html[data-theme=dark] body .city-heading h1,html[data-theme=dark] body #lessons>h2{color:#b4e88b}
 html[data-theme=dark] body .hero .intro,html[data-theme=dark] body .hero .intro .entry-tools{background-color:#193a2f;color:#f0f5ee}
 html[data-theme=dark] body .story-footer a{color:#d2edff}
+
+body .student-cover p{max-width:48ch;line-height:1.65}
+body .role-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:1rem;margin-block:1rem 2.5rem}
+body .role-doors>section,body .role-doors>section:nth-child(odd){display:flex;flex-direction:column-reverse;align-items:flex-start;justify-content:space-between;min-height:0;text-align:start;padding:clamp(1rem,2vw,1.6rem);border:1px solid var(--ui-edge);border-radius:18px;background:var(--ui-paper)}
+body .role-doors>section>div{width:100%}body .role-doors>section .story-art{width:84px;height:auto;max-width:100%;margin:0 0 .4rem;align-self:flex-start}
+body .role-doors h2{font-size:clamp(1.35rem,2.25vw,2rem);line-height:1.28}body .role-doors p{font-size:1rem;line-height:1.6;margin:.5rem 0 1rem}
+.catalogue-hint{max-width:65ch}
+@media(max-width:760px){body .role-doors{grid-template-columns:1fr;gap:.7rem}body .role-doors>section,body .role-doors>section:nth-child(odd){display:grid;grid-template-columns:minmax(0,1fr) 64px;align-items:center;gap:.7rem}body .role-doors>section .story-art{width:64px;align-self:center;margin:0}}
+
+body .role-doors .demo-link{display:inline-block;margin-inline-start:.6rem;font-size:.95rem}

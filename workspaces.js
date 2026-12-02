@@ -10,6 +10,7 @@
  function route(move){
    const hash=location.hash.slice(1),city=Object.hasOwn(sections,hash);
    get('student-space').hidden=city;get('city-space').hidden=!city;
+   if(city)get('city-route-hint').textContent={city:'اختر موقعًا على الخريطة لتشاهد كيف تتحوّل بياناته إلى سؤال للطلاب.',hebron:'تابع بلاغات المدينة، ثم راجع خطة المؤسسة وكيف يصل البديل التعليمي للطلاب.',agents:'تتبّع الطلب من فريق المدينة إلى المدرسة، ثم شاهد كيف يستفيد الطالب والمعلّم من الردّ.'}[hash];
    for(const [id,node] of Object.entries(sections))node.hidden=id!==hash;
    document.querySelectorAll('.workspace-nav a,.city-sections a').forEach(a=>{
      const active=a.dataset.work?(city?a.dataset.work==='city':a.hash===location.hash):a.hash===location.hash;
