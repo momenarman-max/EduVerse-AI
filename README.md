@@ -10,6 +10,8 @@ EduVerse-AI is a trilingual smart education platform set in Hebron, Palestine. S
 
 ## دليل المستودع
 
+**اختبار النموذج الأولي مع قطاع النفايات (R24).** من الصفحة الرئيسية افتح [اختبار النفايات والتعليم](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/education-v8.html#r24)، ثم نزّل [مثال القبول](integration/review/r24-accepted.json) أو [مثال الرفض](integration/review/r24-rejected.json) وارفعه. في مثال القبول تتغيّر القراءة من 40 إلى 67 كغ. جرّب 27 كغ للزيادة ثم 67.5٪. يجمع [سجلّ مراجعة النسخة 73](docs/R24-REVIEW.md) معرّف الإصدار، ونتائج اللغات الثلاث والعمل دون اتصال، وحالة الاختبار المشترك، و[سجلّ مساهمات الفريق](docs/R24-REVIEW.md#contribution-register).
+
 | أين أذهب؟ | ماذا أجد؟ |
 |---|---|
 | [واجهة الموقع](web/) | [الصفحة الرئيسية](web/index.html)، [مختبر التعليم](web/education-v8.html)، [أنشطة المنهاج](web/activities/) وأدوات [الصف والمعلّم](web/classroom/). |
