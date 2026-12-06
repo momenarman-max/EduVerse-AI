@@ -47,6 +47,14 @@ On 6 December 2026, we opened the published homepage in a fresh browser session,
 
 ![Teacher guide after recovery showing all three correct answers](r24-review/screenshots/recovered-teacher.png)
 
+## R24 bundle replay from the README
+
+On 6 December 2026, we started at the GitHub README in a fresh browser session, downloaded the [tested ZIP](https://raw.githubusercontent.com/momenarman-max/EduVerse-AI/5bfac31c796fc091e5d538d5c29653f333fbaafb/docs/education-json-demo.zip) and followed the guide inside it. On the published Arabic site, we opened R24 from the homepage and uploaded both files from the extracted bundle. The accepted pair showed 40 and 67 kg. Entering 27 advanced the activity to guided practice. The rejected pair paused the activity and identified the missing second `weight_kg` value.
+
+A truncated JSON file triggered the syntax diagnostic. A separate copy of the accepted pair, with only `schema_version` changed to `"1.0"` in both events, parsed successfully and triggered the contract diagnostic. Re-uploading the accepted file in the same session resumed guided practice. The teacher guide recorded 27, 67.5 and 25 as correct.
+
+**All six new screenshots matched the report images inside the downloaded ZIP pixel for pixel.** We compared each image at its original dimensions. The download panel, accepted readings, rejected unit, JSON syntax error, contract error and recovered teacher guide each had zero differing RGB pixels.
+
 ## What was verified
 
 The homepage link, both downloads, their JSON contents, the three failure paths, recovery, the timestamped trace and the saved lesson passed in separate Arabic, English and Ukrainian browser sessions. In each language, we also completed eight scenario/source paths: waste, energy, all five city-lab sources, and harvest for market. The 24 runs reached the expected numerical or approval outcomes. The English and Ukrainian homepage dictionaries contain the same 1,659 keys. These checks cover functional parity on the reviewed paths. A full linguistic and accessibility review of every screen remains open.
