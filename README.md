@@ -10,13 +10,13 @@ EduVerse-AI is a trilingual smart education platform set in Hebron, Palestine. S
 
 ## جرّب قسم التعليم بملفات JSON
 
-1. [نزّل حزمة التجربة](https://raw.githubusercontent.com/momenarman-max/EduVerse-AI/main/docs/education-json-demo.zip) وفكّ الضغط عنها. ستجد [أمثلة القطاعات السبعة](docs/education-json-demo/inputs) داخل مجلد `inputs`.
-2. [افتح قسم التعليم المنشور](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/education-v8.html)، واختر **النفايات** من قائمة **مصدر النشاط**، ثم ارفع ملف `inputs/waste/both.json`.
-3. قارن القراءتين: من 40 إلى 55 كغ. أدخل **15** في سؤال الزيادة، ثم **37.5** في سؤال النسبة المئوية. بعد الاختبار المستقل افتح **دليل المعلّم على هذا الجهاز** لمراجعة إجاباتك.
+1. [نزّل حزمة التجربة](https://raw.githubusercontent.com/momenarman-max/EduVerse-AI/main/docs/education-json-demo.zip) وفكّ الضغط عنها. داخل مجلد `inputs` ستجد [أمثلة القطاعات السبعة](docs/education-json-demo/inputs).
+2. في جلسة متصفح خاصة جديدة، [افتح قسم التعليم المنشور](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/education-v8.html)، واضغط **عرض اللجنة** ثم **رفع البيانات**. اختر **النفايات** وارفع `inputs/waste/both.json` لتظهر القراءتان 40 و55 كغ.
+3. من **التحقّق** جرّب اختلاف المادة، وقارن قيمتَي `material`، ثم اضغط **العودة إلى القراءات السليمة**.
+4. افتح **ماذا لو تغيّرت القراءة الثانية؟** وأدخل **40** كتوقّع للفرق إذا أصبحت الثانية 82.5 كغ. بعد المقارنة يظهر الفرق المحسوب **42.5 كغ**.
+5. في النشاط المبني على القراءتين الأصليتين أدخل **55**، ثم صحّحها إلى **15**، وأكمل التدريب بـ**37.5** والاختبار المستقل بـ**25**. افتح **دليل المعلّم على هذا الجهاز** لترى المحاولات الأربع والتلميحين.
 
-لتجربة النفايات أو الطاقة أو المياه بملفين، ارفع `reading-1.json` ثم `reading-2.json` من مجلد القطاع نفسه، أو اختر الملفين معًا. يعرض [تقرير التجارب بالصور](docs/education-json-demo/RESULTS.md) نتيجة كل طريقة رفع.
-
-بعد رفع مثال النفايات، افتح «ماذا لو تغيّرت القراءة الثانية؟» وجرّب 60 كغ. قارن النتيجة مع القراءتين الأصليتين، ثم راجع [لقطة المحاكاة](docs/education-json-demo/screenshots/waste-what-if.png) و[لقطة دليل المعلّم](docs/education-json-demo/screenshots/waste-teacher.png).
+يمكن تجربة النفايات أو الطاقة أو المياه بملفين أيضًا. ارفع `reading-1.json` ثم `reading-2.json`، أو اخترهما معًا. يتضمّن [التقرير المصوّر للنسخة 71](docs/education-json-demo/RESULTS.md) صور مسار اللجنة والتشخيص والتوقّع قبل المقارنة وبعدها ودليل المعلّم، ثم نتائج تجارب القطاعات السابقة.
 
 ## جرّب حصّة المياه في الخليل
 
