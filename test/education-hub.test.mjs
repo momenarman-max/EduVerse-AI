@@ -45,6 +45,12 @@ test('seven education links: registration, scoped polling, rejection, restart-sa
   }
  }
  const schedules=[...hub.events.values()].filter(e=>e.event_type==='education.facility.context');
+ const contextPath='/api/education/hub/context';
+ const energyIds=fixtures.filter(e=>e.event_type==='energy.consumption.summary').map(e=>e.message_id);
+ assert.equal((await call(contextPath,{ids:energyIds},false)).status,403);
+ assert.deepEqual((await (await call(contextPath,{ids:energyIds})).json()).event,schedules[0]);
+ assert.equal((await (await call(contextPath,{ids:[...energyIds].reverse()})).json()).event,null);
+ assert.equal((await call(contextPath,{ids:[energyIds[0],energyIds[0]]})).status,400);
  assert.equal(schedules[0]?.incident_id,incident);
  assert.ok([...hub.events.values()].some(e=>e.message_type==='agent_activity'&&e.incident_id===incident));
  assert.equal(schedules.length,1);assert.deepEqual(Object.keys(schedules[0].payload).sort(),['facility_group','schedule_label','source_ref','window_end','window_start']);

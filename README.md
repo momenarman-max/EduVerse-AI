@@ -10,6 +10,8 @@ EduVerse-AI is a trilingual smart education platform set in Hebron, Palestine. S
 
 ## دليل المستودع
 
+**جاهزية النسخة 74.** يشمل [سجلّ فحص التعليم](docs/EDUCATION-READINESS.md) نتائج القطاعات السبعة واللغات الثلاث، والدروس التسعة، ومسار اللجنة، والعمل دون اتصال، والتحقّق من رسالة الطاقة عبر مركز المحاكاة. [افتح المختبر المنشور](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/education-v8.html).
+
 **اختبار النموذج الأولي مع قطاع النفايات (R24).** من الصفحة الرئيسية افتح [اختبار النفايات والتعليم](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/education-v8.html#r24)، ثم نزّل [مثال القبول](integration/review/r24-accepted.json) أو [مثال الرفض](integration/review/r24-rejected.json) وارفعه. في مثال القبول تتغيّر القراءة من 40 إلى 67 كغ. جرّب 27 كغ للزيادة ثم 67.5٪. يجمع [سجلّ مراجعة النسخة 73](docs/R24-REVIEW.md) معرّف الإصدار، ونتائج اللغات الثلاث والعمل دون اتصال، وحالة الاختبار المشترك، و[سجلّ مساهمات الفريق](docs/R24-REVIEW.md#contribution-register).
 
 جرّبنا مسار R24 من الصفحة الرئيسية بجلسة جديدة ووثّقناه بستّ لقطات. بتشوف فيها قبول 40 و67 كغ، ورفض القراءة اللي أُرسلت بالغرام، ورسالتين مختلفتين عند رفع JSON ناقص الصياغة وملف سليم الصياغة بإصدار عقد غير مدعوم. وتُظهر اللقطة الأخيرة استئناف النشاط بعد إعادة رفع ملف القبول. [اتبع التجربة بالصور في تقرير النسخة 73](docs/R24-REVIEW.md#homepage-walkthrough-in-screenshots)

@@ -337,7 +337,6 @@ const copy={
 const get=id=>document.getElementById(id);
 const languages=['ar','en','uk'];
 let lang='ar', topic=0, mode='valid';
-try{const homeLanguage=localStorage.getItem('citylab-language');if(languages.includes(homeLanguage))lang=homeLanguage}catch{}
 if(location.hash==='#r24')document.getElementById('r24').open=true;
 try{const pref=localStorage.getItem('citylab-language');if(languages.includes(pref))lang=pref}catch{}
 const t=k=>copy[k][languages.indexOf(lang)];
@@ -347,6 +346,7 @@ try{const active=JSON.parse(localStorage.getItem('citylab-learner'));if(typeof a
 const actualTrace=new Map(),hubIDs=new Set();
 let hubGroups=[],hubChain=Promise.resolve();
 const pendingReadings=new Map(),imported=new Map(),scheduleMessages=new Map();
+const confirmedSchedules=new Map();
 let importIssue=false, rejectedComparison=[], guideStep=0;
 const predictions=new Map(),readingOrigins=new Map();
 try{for(const item of JSON.parse(sessionStorage.getItem('edu-source-records')||'[]'))readingOrigins.set(...item)}catch{}
@@ -435,7 +435,8 @@ function question(events,stage){
  const prefix=(i?t('fresh')+' · ':'')+v+' '+unit+' — ';
  if(topic===3)return {text:prefix+t('beds')+' '+Math.min(v,i+1)+'?',expected:v-Math.min(v,i+1),hint:'hintBeds'};
  const prompt={2:'delay',4:'water',6:'harvest'}[topic];
- return {text:prefix+t(prompt),expected:topic===2?v/60:v*1000,hint:topic===2?'hintDelay':'hintScale'};
+ const result=topic===2?v/60:v*1000,rounded=Number(result.toFixed(2));
+ return {text:prefix+t(prompt)+(Math.abs(result-rounded)>0.000001?' '+t('round'):''),expected:rounded,hint:topic===2?'hintDelay':'hintScale'};
 }
 function diagnosticRows(key,events,issue){
  const fields={badMaterial:['material'],badGroup:['zone_id','facility_group'],badSpan:['window_start','window_end'],badTime:['window_start','window_end'],badUnit:[topics.find(r=>r[0]===key)[4]],badApproval:['approval_ref'],badSource:['event_type','source_agent_id','target_module','source_ref','data_kind','dataset_id'],duplicate:['message_id'],workflowMismatch:['scenario_id','correlation_id','incident_id']};
@@ -498,7 +499,7 @@ function updateGuide(key,failure,waiting,rows){
  names.forEach((name,i)=>{const btn=el('button',(i+1)+' · '+name);
  if(i===guideStep)btn.setAttribute('aria-current','step');
  btn.onclick=()=>{guideStep=i;updateGuide(key,failure,waiting,rows);
- const target=i===0?get('incoming'):i===1||((failure||waiting)&&i>1)?get('sample'):i===2?get('activity'):get('teacher');
+ const target=i===0||waiting||importIssue?get('incoming'):i===1||failure?get('sample'):i===2?get('activity'):get('teacher');
  if(target===get('teacher'))target.parentElement.open=true;
  target.scrollIntoView({block:'center'});if(target===get('activity'))target.tabIndex=-1;target.focus({preventScroll:true})};
  nav.append(btn)});
@@ -589,7 +590,7 @@ function render(){
  options(get('sample'),modes.map(k=>[k,t(k)]),mode);
  const pending=pendingReadings.get(key),waiting=pending&&bundle.events.length===2;
  const events=waiting?[pending]:samples(key),failure=importIssue||validate(key,events);
- renderScenario(events);get('sample').disabled=!!waiting;
+ renderScenario(events);get('sample').disabled=!!(waiting||importIssue);
  get('offline').hidden=!!(failure||waiting);get('wire').parentElement.hidden=!!importIssue;
  get('packet').textContent=bundle.from+' → '+bundle.to+' · '+key+'\n'+bundle.contract+'\n'+JSON.stringify(events,null,2);
  const chartValues=events.map(e=>e.payload[field]);
@@ -635,10 +636,23 @@ function render(){
  if(!stage){
   box.append(el('h2',t('check')+' · '+t('yes')));
   if(topic===1){
-   const detail=el('details',''),message=scheduleEvent(events),encoded=JSON.stringify(message,null,2);
-   const download=el('button',t('exportContext'));
-   download.onclick=()=>downloadFile(encoded,'application/json','education.facility.context.json');
-   detail.append(el('summary',t('context')),el('pre',encoded),download);box.append(detail);
+   const ids=events.map(e=>e.message_id),hub=events.every(e=>readingOrigins.get(JSON.stringify(e))==='hub')&&location.protocol!=='file:';
+   const message=hub?confirmedSchedules.get(ids.join('_')):scheduleEvent(events);
+   if(message){
+    const detail=el('details',''),encoded=JSON.stringify(message,null,2),download=el('button',t('exportContext'));
+    download.onclick=()=>downloadFile(encoded,'application/json','education.facility.context.json');
+    detail.append(el('summary',t('context')),el('pre',encoded),download);box.append(detail);
+   }else{
+    const status=el('p',local('لم يصل إقرار ترحيل الجدول بعد.','Schedule acknowledgement pending.','Очікуємо підтвердження надсилання розкладу.'));
+    status.setAttribute('role','status');
+    const check=el('button',local('تحقّق من رسالة المركز','Check the Hub schedule','Перевірити розклад у центрі'));
+    check.onclick=async()=>{check.disabled=true;try{
+     const {event}=await hubPost('context',{ids});
+     if(event){confirmedSchedules.set(ids.join('_'),event);render()}
+     else status.textContent=local('لا توجد رسالة جدول مؤكّدة لهاتين القراءتين بعد.','No acknowledged schedule for these readings yet.','Для цих показань ще немає підтвердженого розкладу.');
+    }catch(err){status.textContent=t(err.message==='hubOwner'?'hubOwner':'hubMissing')}finally{check.disabled=false}};
+    box.append(status,check);
+   }
   }
   const reset=el('button',t('restart'));reset.onclick=()=>{save(key,[]);render()};box.append(reset);return;
  }
@@ -709,7 +723,15 @@ function recordStep(key,step,complete=true){
  const items=actualTrace.get(id)||[];items.push(new Date().toLocaleTimeString()+' · '+label);actualTrace.set(id,items.slice(-20));
  if(!complete||!rows.every(e=>hubIDs.has(e.message_id)&&readingOrigins.get(JSON.stringify(e))==='hub'))return;
  hubChain=hubChain.then(async()=>{
-  try{const result=await hubPost('step',{ids:rows.map(e=>e.message_id),step});for(const e of result.trace)items.push(e.timestamp+' · '+e.source_agent_id+' · '+(e.status||e.event_type));actualTrace.set(id,items.slice(-20));if(version(topics[topic][0])===id)render()}
+  try{
+   const ids=rows.map(e=>e.message_id),result=await hubPost('step',{ids,step});
+   const trace=actualTrace.get(id)||[];
+   for(const e of result.trace){
+    trace.push(e.timestamp+' · '+e.source_agent_id+' · '+(e.status||e.event_type));
+    if(e.event_type==='education.facility.context')confirmedSchedules.set(ids.join('_'),e);
+   }
+   actualTrace.set(id,trace.slice(-20));if(version(topics[topic][0])===id)render();
+  }
   catch{get('hubState').textContent=t('hubMissing')}
  });
 }
@@ -732,7 +754,7 @@ get('hubSync').onclick=async()=>{
 };
 get('hubUse').onclick=()=>{
  const rows=hubGroups[Number(get('hubChoice').value)];if(!rows)return;
- const key=rows[0].event_type;topic=topics.findIndex(r=>r[0]===key);mode='valid';
+ const key=rows[0].event_type;importSequence++;setPending(key,null);topic=topics.findIndex(r=>r[0]===key);mode='valid';
  try{acceptFiles(key,rows,'hub');importIssue=false}catch(err){rejectedComparison=err.comparison||[];importIssue=Object.hasOwn(copy,err.message)?err.message:'invalid'}
  render();
 };
@@ -754,7 +776,7 @@ function acceptFiles(key,rows,source='file',startLesson=true){
  }
  rememberSource(events,source);if(result.length===2)setPending(key,null);
  imported.set(key,result);if(startLesson)recordStep(key,'design');
- try{localStorage.setItem(storedDataset(key),JSON.stringify(result))}catch{}
+ persistDataset(key,result);
 }
 let importSequence=0,importQueue=Promise.resolve();
 get('incoming').onchange=e=>{
@@ -782,7 +804,19 @@ get('incoming').onchange=e=>{
  return importQueue;
 };
 function storedDataset(key){return 'education-v8.dataset/'+key}
-for(const [key] of topics){try{const raw=localStorage.getItem(storedDataset(key));if(raw)imported.set(key,loadEvents(key,JSON.parse(raw)))}catch{}}
+function persistDataset(key,events){
+ const origins=events.map(e=>readingOrigins.get(JSON.stringify(e))||null);
+ try{localStorage.setItem(storedDataset(key),JSON.stringify({events,origins}))}catch{}
+}
+for(const [key] of topics){try{
+ const saved=JSON.parse(localStorage.getItem(storedDataset(key)));if(!saved)continue;
+ const events=loadEvents(key,Array.isArray(saved)?saved:saved.events);
+ imported.set(key,events);
+ for(const [i,e] of events.entries()){
+  const source=saved.origins?.[i];
+  if(['hub','file','example'].includes(source))readingOrigins.set(JSON.stringify(e),source);
+ }
+}catch{}}
 for(const [key] of topics){
  try{const raw=sessionStorage.getItem('education-v8.pending/'+key);if(raw)pendingReadings.set(key,loadEvents(key,JSON.parse(raw),true)[0])}catch{}
 }
@@ -803,7 +837,7 @@ get('waterPair').onclick=()=>{
  second.payload={...first.payload,dataset_id:'WATER-PRACTICE-02',volume_m3:12,
   window_start:shift(first.payload.window_start),window_end:shift(first.payload.window_end)};
  const events=loadEvents(key,[first,second]);rememberSource(events,'example');importSequence++;setPending(key,null);imported.set(key,events);
- try{localStorage.setItem(storedDataset(key),JSON.stringify(events))}catch{}
+ persistDataset(key,events);
  importIssue=false;mode='valid';get('incoming').value='';render();
 };
 get('restore').onclick=()=>{importSequence++;setPending(topics[topic][0],null);imported.delete(topics[topic][0]);try{localStorage.removeItem(storedDataset(topics[topic][0]))}catch{}importIssue=false;mode='valid';get('incoming').value='';render()};

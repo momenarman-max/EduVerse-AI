@@ -122,6 +122,14 @@ async function educationIntegration(request,url,env){
   }
   if(!siteOwner(request))throw eduFault('FORBIDDEN',403);
   if(request.method!=='POST'||request.headers.get('origin')!==url.origin)throw eduFault('FORBIDDEN',403);
+  if(url.pathname==='/api/education/hub/context'){
+   const {ids}=await request.json();
+   if(!Array.isArray(ids)||ids.length!==2||!ids.every(id=>typeof id==='string'&&eduUUID.test(id))||ids[0]===ids[1])throw eduFault('INVALID_MESSAGE');
+   const key=ids.join('_')+'/assess/context';
+   const ack=await env.BUCKET.get(eduPrefix+'ack/'+key);
+   const stored=ack&&await env.BUCKET.get(eduPrefix+'out/'+key);
+   return json({event:stored?await stored.json():null});
+  }
   await eduRegister(env);
   if(url.pathname==='/api/education/hub/step')return json({trace:await eduStep(env,await request.json())});
   if(url.pathname!=='/api/education/hub/sync')throw eduFault('NOT_FOUND',404);
