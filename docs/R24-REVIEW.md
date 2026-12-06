@@ -55,6 +55,12 @@ A truncated JSON file triggered the syntax diagnostic. A separate copy of the ac
 
 **All six new screenshots matched the report images inside the downloaded ZIP pixel for pixel.** We compared each image at its original dimensions. The download panel, accepted readings, rejected unit, JSON syntax error, contract error and recovered teacher guide each had zero differing RGB pixels.
 
+### Updated bundle verification
+
+On 6 December 2026 we repeated the walkthrough in a fresh browser session using the [updated ZIP linked from the README](https://raw.githubusercontent.com/momenarman-max/EduVerse-AI/5023bd47bc686f426cfe6b1763032147f3e2c69e/docs/education-json-demo.zip). We uploaded the extracted R24 fixtures to the published prototype. It accepted 40 and 67 kg, rejected the second reading with the missing `weight_kg` field, and gave distinct messages for truncated JSON and a valid document with schema version `1.0`. After we uploaded the accepted pair again, the teacher guide showed 27, 67.5 and 25 as correct.
+
+**Result: 6 of 6 screenshots matched pixel for pixel.** We used the six report images extracted from this updated ZIP as the references. The download panel, accepted readings, rejected unit, JSON syntax error, contract error and recovered teacher guide each had zero differing RGB pixels.
+
 ## What was verified
 
 The homepage link, both downloads, their JSON contents, the three failure paths, recovery, the timestamped trace and the saved lesson passed in separate Arabic, English and Ukrainian browser sessions. In each language, we also completed eight scenario/source paths: waste, energy, all five city-lab sources, and harvest for market. The 24 runs reached the expected numerical or approval outcomes. The English and Ukrainian homepage dictionaries contain the same 1,659 keys. These checks cover functional parity on the reviewed paths. A full linguistic and accessibility review of every screen remains open.
