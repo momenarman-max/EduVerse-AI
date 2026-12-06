@@ -28,7 +28,16 @@ await packEntry(/<script src="([^"]+)"><\/script>/g, 'js', url => '<script src="
 await packEntry(/<link rel="stylesheet" href="([^"]+)">/g, 'css', url => '<link rel="stylesheet" href="' + url + '">');
 assets['/index.html'] = html;
 const coverPhoto=readFileSync('web/activity-images/energy-scene.jpg').toString('base64');
-const educationPage=readWeb('education-v8.html')
+// Embed the repository fixtures so the review downloads also work in a saved lesson.
+function r24Downloads(html) {
+  for (const outcome of ['accepted', 'rejected']) {
+    const name = 'integration/review/r24-' + outcome + '.json';
+    const data = readFileSync(name).toString('base64');
+    html = html.replace('href="../' + name + '"', 'href="data:application/json;base64,' + data + '"');
+  }
+  return html;
+}
+const educationPage=r24Downloads(readWeb('education-v8.html'))
   .replace('src="activity-images/energy-scene.jpg"', 'src="data:image/jpeg;base64,'+coverPhoto+'"')
   .replace(/<script>\r?\n/, () => '<script>\n'+readWeb('nm-site.js')+'\n;\n');
 assets['/education-offline.html'] = educationPage;
