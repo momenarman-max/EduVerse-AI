@@ -1,0 +1,626 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>مختبر بيانات التعليم | مدينتي مختبر</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f5ed;color:#193f38;font:1rem/1.65 Tahoma,Arial,sans-serif}main,header{max-width:64rem;margin:auto;padding:1rem clamp(1rem,4vw,3rem)}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #b9c7bb}a{color:#17594a}h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.15;margin:.65em 0 .35em}h2{font-size:1.35rem}select,input,button{font:inherit;padding:.48em .8em;border:1px solid #738a7e;border-radius:.45rem;max-width:100%}button{cursor:pointer;background:#145749;color:white}button:disabled{opacity:.5}article,details{background:#fffdf6;border:1px solid #c4cfc5;border-radius:.7rem;padding:1rem 1.2rem;margin:1rem 0}summary{cursor:pointer;font-weight:bold}.readings{display:flex;flex-wrap:wrap;gap:1rem}.reading{flex:1 1 14rem;border-inline-start:4px solid #b77924;padding-inline:1rem}.reading strong{display:block;font-size:1.6rem}.reading small{display:block}code,pre,bdi{overflow-wrap:anywhere}pre{white-space:pre-wrap;direction:ltr;text-align:left;font-size:.83rem}label{display:inline-block;margin:.35rem}input{width:8em}form{margin:.65rem 0}#notice{font-weight:bold;color:#814513}ol{padding-inline-start:1.5rem}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #cb8e2e;outline-offset:3px}
+</style></head><body><header><a href="index.html#city" id="home"></a><select id="lang" aria-label="Language"><option value="ar">العربية</option><option value="en">English</option><option value="uk">Українська</option></select></header><main><h1 id="heading"></h1><p id="intro"></p><details id="hubBox"><summary id="hubTitle"></summary><button id="hubSync" type="button"></button> <select id="hubChoice" aria-label="Hub datasets" hidden></select> <button id="hubUse" type="button" hidden></button><p id="hubState" role="status"></p></details><label><span id="choose"></span> <select id="sector"></select></label><article><h2 id="source"></h2><div id="readings" class="readings"></div><details><summary id="wire"></summary><pre id="packet"></pre></details><label><span id="importLabel"></span> <input type="file" multiple id="incoming" accept="application/json,.json" style="width:auto"></label><button id="waterPair" type="button" hidden></button> <button id="restore" type="button"></button><label><span id="verify"></span> <select id="sample"></select></label><p id="notice" role="status"></p></article><article id="activity"></article><details><summary id="trace"></summary><ol id="agents"></ol><ul id="activityTrace"></ul></details><details><summary id="teacher"></summary><ol id="evidence"></ol></details><p><a href="education-v8.html" download id="offline"></a></p></main>
+<script type="application/json" id="savedLesson">null</script>
+<script type="application/json" id="fixtures">{
+  "energy.consumption.summary": {
+    "contract": "dataset_id:str; facility_group:str; energy_kwh:num; window_start:time; window_end:time; source_ref:str; data_kind:str",
+    "from": "E2",
+    "to": "ED1",
+    "events": [
+      {
+        "schema_version": "3.0",
+        "message_id": "5c291752-f452-4d44-abe0-1f0455b180ff",
+        "message_type": "event",
+        "source_module": "energy",
+        "source_agent_id": "energy.energy-analysis",
+        "target_module": "education",
+        "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "scenario_id": "SCN-energy-learning",
+        "payload": {
+          "dataset_id": "ENERGY-DEMO-01",
+          "facility_group": "SCHOOL-DEMO",
+          "energy_kwh": 100,
+          "window_start": "2026-12-04T09:00:00+02:00",
+          "window_end": "2026-12-04T10:00:00+02:00",
+          "source_ref": "FIX-LEARN-01",
+          "data_kind": "observed"
+        },
+        "relationship_id": "R15",
+        "event_type": "energy.consumption.summary"
+      },
+      {
+        "schema_version": "3.0",
+        "message_id": "c51fcffd-0b28-4dd1-bf51-7511b367e4b5",
+        "message_type": "event",
+        "source_module": "energy",
+        "source_agent_id": "energy.energy-analysis",
+        "target_module": "education",
+        "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "scenario_id": "SCN-energy-learning",
+        "payload": {
+          "dataset_id": "ENERGY-DEMO-02",
+          "facility_group": "SCHOOL-DEMO",
+          "energy_kwh": 120,
+          "window_start": "2026-12-05T09:00:00+02:00",
+          "window_end": "2026-12-05T10:00:00+02:00",
+          "source_ref": "FIX-LEARN-01",
+          "data_kind": "observed"
+        },
+        "relationship_id": "R15",
+        "event_type": "energy.consumption.summary"
+      }
+    ]
+  },
+  "education.facility.context": {
+    "contract": "facility_group:str; window_start:time; window_end:time; schedule_label:str; source_ref:str",
+    "from": "ED1",
+    "to": "E2",
+    "events": [
+      {
+        "schema_version": "3.0",
+        "message_id": "2afebc2b-abfd-40fb-8388-432a31ba1aad",
+        "message_type": "event",
+        "source_module": "education",
+        "source_agent_id": "education.city-data",
+        "target_module": "energy",
+        "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "scenario_id": "SCN-energy-learning",
+        "payload": {
+          "facility_group": "SCHOOL-DEMO",
+          "window_start": "2026-12-05T10:00:00+02:00",
+          "window_end": "2026-12-05T10:52:00+02:00",
+          "schedule_label": "class session",
+          "source_ref": "FIX-MAP-01"
+        },
+        "relationship_id": "R15",
+        "event_type": "education.facility.context"
+      }
+    ]
+  },
+  "waste.collection.summary": {
+    "contract": "dataset_id:str; zone_id:str; material:str; weight_kg:num; window_start:time; window_end:time; source_ref:str; data_kind:str",
+    "from": "B5",
+    "to": "ED1",
+    "events": [
+      {
+        "schema_version": "3.0",
+        "message_id": "5289e075-fec6-467d-9dab-d5fa006b6dca",
+        "message_type": "event",
+        "source_module": "waste",
+        "source_agent_id": "waste.coordination",
+        "target_module": "education",
+        "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "scenario_id": "SCN-waste-learning",
+        "payload": {
+          "dataset_id": "WASTE-DEMO-01",
+          "zone_id": "ZONE-DEMO-01",
+          "material": "organic",
+          "weight_kg": 40,
+          "window_start": "2026-12-04T09:00:00+02:00",
+          "window_end": "2026-12-04T10:00:00+02:00",
+          "source_ref": "FIX-LEARN-01",
+          "data_kind": "observed"
+        },
+        "relationship_id": "R24",
+        "event_type": "waste.collection.summary"
+      },
+      {
+        "schema_version": "3.0",
+        "message_id": "80065361-0023-448f-9a4f-27b7219ecbd5",
+        "message_type": "event",
+        "source_module": "waste",
+        "source_agent_id": "waste.coordination",
+        "target_module": "education",
+        "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "scenario_id": "SCN-waste-learning",
+        "payload": {
+          "dataset_id": "WASTE-DEMO-02",
+          "zone_id": "ZONE-DEMO-01",
+          "material": "organic",
+          "weight_kg": 55,
+          "window_start": "2026-12-05T09:00:00+02:00",
+          "window_end": "2026-12-05T10:00:00+02:00",
+          "source_ref": "FIX-LEARN-01",
+          "data_kind": "observed"
+        },
+        "relationship_id": "R24",
+        "event_type": "waste.collection.summary"
+      }
+    ]
+  },
+  "transportation.delay.summary": {
+    "contract": "dataset_id:str; zone_id:str; window_start:time; window_end:time; mean_delay_s:num; source_ref:str; data_kind:str",
+    "from": "T3",
+    "to": "ED1",
+    "events": [
+      {
+        "schema_version": "3.0",
+        "message_id": "7ceecacc-8efe-483e-940f-ea7c743072f9",
+        "message_type": "event",
+        "source_module": "transportation",
+        "source_agent_id": "transportation.traffic-prediction",
+        "target_module": "education",
+        "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "scenario_id": "SCN-city-learning",
+        "payload": {
+          "dataset_id": "DATA-DEMO-01",
+          "zone_id": "ZONE-DEMO-01",
+          "window_start": "2026-12-05T10:00:00+02:00",
+          "window_end": "2026-12-05T10:52:00+02:00",
+          "mean_delay_s": 120,
+          "source_ref": "FIX-MAP-01",
+          "data_kind": "observed"
+        },
+        "relationship_id": "R04",
+        "event_type": "transportation.delay.summary"
+      }
+    ]
+  },
+  "healthcare.capacity.summary": {
+    "contract": "dataset_id:str; facility_group:str; available_beds:int; window_start:time; window_end:time; source_ref:str; data_kind:str",
+    "from": "H2",
+    "to": "ED1",
+    "events": [
+      {
+        "schema_version": "3.0",
+        "message_id": "4ac26537-6a9a-4df2-b6d1-420e0914fc65",
+        "message_type": "event",
+        "source_module": "healthcare",
+        "source_agent_id": "healthcare.hospital-monitoring",
+        "target_module": "education",
+        "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "scenario_id": "SCN-city-learning",
+        "payload": {
+          "dataset_id": "DATA-DEMO-01",
+          "facility_group": "SCHOOL-DEMO",
+          "available_beds": 4,
+          "window_start": "2026-12-05T10:00:00+02:00",
+          "window_end": "2026-12-05T10:52:00+02:00",
+          "source_ref": "FIX-MAP-01",
+          "data_kind": "observed"
+        },
+        "relationship_id": "R10",
+        "event_type": "healthcare.capacity.summary"
+      }
+    ]
+  },
+  "water.consumption.summary": {
+    "contract": "dataset_id:str; zone_id:str; volume_m3:num; window_start:time; window_end:time; source_ref:str; data_kind:str",
+    "from": "W3",
+    "to": "ED1",
+    "events": [
+      {
+        "schema_version": "3.0",
+        "message_id": "9dfad426-5265-4e25-99b5-198069aa82c3",
+        "message_type": "event",
+        "source_module": "water",
+        "source_agent_id": "water.distribution-load",
+        "target_module": "education",
+        "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "scenario_id": "SCN-city-learning",
+        "payload": {
+          "dataset_id": "DATA-DEMO-01",
+          "zone_id": "ZONE-DEMO-01",
+          "volume_m3": 8,
+          "window_start": "2026-12-05T10:00:00+02:00",
+          "window_end": "2026-12-05T10:52:00+02:00",
+          "source_ref": "FIX-MAP-01",
+          "data_kind": "observed"
+        },
+        "relationship_id": "R19",
+        "event_type": "water.consumption.summary"
+      }
+    ]
+  },
+  "emergency.teaching.summary": {
+    "contract": "dataset_id:str; category:str; window_start:time; window_end:time; summary:str; approval_ref:str; source_ref:str; data_kind:str",
+    "from": "C5",
+    "to": "ED1",
+    "events": [
+      {
+        "schema_version": "3.0",
+        "message_id": "cfe426bd-fc5f-4f3e-941d-c1366d5c54e2",
+        "message_type": "event",
+        "source_module": "emergency",
+        "source_agent_id": "emergency.public-warning",
+        "target_module": "education",
+        "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "scenario_id": "SCN-city-learning",
+        "payload": {
+          "dataset_id": "DATA-DEMO-01",
+          "category": "road_accident",
+          "window_start": "2026-12-05T10:00:00+02:00",
+          "window_end": "2026-12-05T10:52:00+02:00",
+          "summary": "Synthetic aggregate scenario for learning",
+          "approval_ref": "APR-DEMO-01",
+          "source_ref": "FIX-MAP-01",
+          "data_kind": "observed"
+        },
+        "relationship_id": "R23",
+        "event_type": "emergency.teaching.summary"
+      }
+    ]
+  },
+  "agriculture.harvest.summary": {
+    "contract": "dataset_id:str; zone_id:str; harvest_kg:num; window_start:time; window_end:time; source_ref:str; data_kind:str",
+    "from": "A3",
+    "to": "ED1",
+    "events": [
+      {
+        "schema_version": "3.0",
+        "message_id": "6c5e1220-2da2-4644-8978-55576f89740c",
+        "message_type": "event",
+        "source_module": "agriculture",
+        "source_agent_id": "agriculture.yield-prediction",
+        "target_module": "education",
+        "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "scenario_id": "SCN-city-learning",
+        "payload": {
+          "dataset_id": "DATA-DEMO-01",
+          "zone_id": "ZONE-DEMO-01",
+          "harvest_kg": 30,
+          "window_start": "2026-12-05T10:00:00+02:00",
+          "window_end": "2026-12-05T10:52:00+02:00",
+          "source_ref": "FIX-MAP-01",
+          "data_kind": "forecast"
+        },
+        "relationship_id": "R25",
+        "event_type": "agriculture.harvest.summary"
+      }
+    ]
+  }
+}</script>
+<script>
+'use strict';
+const fixtures=JSON.parse(document.getElementById('fixtures').textContent);
+const offlineTemplate=location.protocol==='file:'?'<!doctype html>\n'+document.documentElement.outerHTML:null;
+const schedule='education.facility.context';
+const topics=[
+ ['waste.collection.summary','النفايات','Waste','Відходи','weight_kg','kg'],
+ ['energy.consumption.summary','الطاقة','Energy','Енергія','energy_kwh','kWh'],
+ ['transportation.delay.summary','المواصلات','Transport','Транспорт','mean_delay_s','s'],
+ ['healthcare.capacity.summary','الصحة','Health','Охорона здоров’я','available_beds',''],
+ ['water.consumption.summary','المياه','Water','Вода','volume_m3','m³'],
+ ['emergency.teaching.summary','الطوارئ','Emergency','Надзвичайні ситуації','approval_ref',''],
+ ['agriculture.harvest.summary','الزراعة','Agriculture','Сільське господарство','harvest_kg','kg']
+];
+const copy={
+ waiting:['حُفظت قراءة واحدة. اختر ملف القراءة الثانية لإكمال المقارنة.','One reading saved. Choose the second reading to complete the comparison.','Одне показання збережено. Виберіть друге для порівняння.'],waterSingle:['يمكنك حلّ نشاط القراءة الواحدة أو إضافة ملف القراءة الثانية للمقارنة.','Solve the single-reading activity or add a second file to compare periods.','Виконайте вправу з одним показанням або додайте другий файл для порівняння.'],workflowMismatch:['القراءتان من سيناريوهين أو مسارين مختلفين','The readings belong to different scenarios or workflows','Показання належать до різних сценаріїв або процесів'],duplicate:['تكرّر معرّف الرسالة. اختر قراءة أخرى.','Repeated message ID. Choose a different reading.','Повторний ідентифікатор повідомлення. Виберіть інше показання.'],importLabel:['اختر مصدر النشاط ثم استورد رسالة JSON. للمقارنة، ارفع القراءتين في ملف واحد أو ملفين، معًا أو بالتتابع.','Choose the activity source and import a JSON event. For a comparison, load both readings in one file or two files, together or one at a time.','Виберіть джерело та імпортуйте подію JSON. Для порівняння завантажте обидва показання одним чи двома файлами, разом або по черзі.'],restore:['استخدم قراءات المرجع','Use reference readings','Використати еталонні дані'],invalid:['الرسالة لا تطابق عقد القطاع. راجع الحقول والمصدر والفترة.','The message does not match the sector contract. Check fields, source and period.','Повідомлення не відповідає контракту сектору. Перевірте поля, джерело та період.'],badGroup:['منطقة أو مجموعة منشآت مختلفة','Different zone or facility group','Інша зона або група закладів'],badSpan:['فترتان مختلفتا الطول','Unequal window lengths','Періоди різної тривалості'],hubTitle:['ربط المعلّم بمركز التكامل','Teacher Hub connection','Зв’язок учителя з центром інтеграції'],hubSync:['مزامنة رسائل القطاع','Sync sector messages','Синхронізувати повідомлення'],hubUse:['استخدم القراءات','Use readings','Використати показання'],hubMissing:['الربط غير متاح. يمكن متابعة النشاط بملفات JSON.','Hub unavailable. Continue with JSON files.','Центр недоступний. Використовуйте файли JSON.'],hubOwner:['المزامنة تتطلب دخول مسؤول الموقع.','Sign in as the site owner to sync.','Для синхронізації увійдіть як власник сайту.'],hubCount:['مجموعات القراءات','Reading groups','Групи показань'],hubRejected:['رسائل مرفوضة','Rejected messages','Відхилені повідомлення'],waterPair:['جرّب مقارنة فترتين للمياه','Compare two water periods','Порівняти два періоди водоспоживання'],exportContext:['تنزيل رسالة الجدول للطاقة','Download schedule event for Energy','Завантажити подію розкладу для енергетики'],saveError:['تعذّر تنزيل النشاط. حاول مجددًا.','Could not download the activity. Please try again.','Не вдалося завантажити вправу. Спробуйте ще раз.'],change:['احسب التغيّر: القراءة الثانية ناقص الأولى.','Calculate the change: second reading minus first.','Обчисліть зміну: друге значення мінус перше.'],changePct:['احسب نسبة التغيّر إلى القراءة الأولى.','Calculate the percentage change from the first reading.','Обчисліть відсоткову зміну відносно першого значення.'],zero:['قيمة البداية صفر. احسب الفرق بوحدة القياس.','The starting value is zero. Calculate the difference in the original unit.','Початкове значення дорівнює нулю. Обчисліть різницю у вихідних одиницях.'],round:['قرّب إلى منزلتين عشريتين.','Round to two decimal places.','Округліть до сотих.'],home:['مدينتي مختبر','City Learning Lab','Міська навчальна лабораторія'],
+ heading:['مختبر بيانات التعليم','Education data lab','Лабораторія освітніх даних'],
+ intro:['افحص قراءات المدينة التجريبية، ثم استخدمها لحلّ نشاط واختبار مستقل.','Inspect simulated city readings, then solve an activity and an independent check.','Перевірте змодельовані міські дані, виконайте вправу та самостійну перевірку.'],
+ choose:['مصدر النشاط','Activity source','Джерело вправи'],source:['قراءات القطاع','Sector readings','Дані сектору'],wire:['عقد الربط ورسائل المحاكاة','Contract and simulated messages','Контракт і змодельовані повідомлення'],
+ verify:['اختبر تدقيق البيانات','Test data validation','Перевірка даних'],valid:['قراءات المرجع','Reference readings','Еталонні дані'],badSource:['مصدر مفقود','Missing source','Відсутнє джерело'],badTime:['فترة غير صالحة','Invalid time window','Неприпустимий період'],badUnit:['وحدة مختلفة','Different unit','Інша одиниця'],badMaterial:['مادة مختلفة','Different material','Інший матеріал'],badApproval:['موافقة مفقودة','Missing approval','Відсутнє погодження'],
+ hold:['أوقف وكيل بيانات المدينة النشاط','City Data paused the activity','Агент міських даних призупинив вправу'],ready:['اجتازت القراءات التدقيق.','Readings passed validation.','Дані пройшли перевірку.'],observed:['رصد تجريبي','Simulated observation','Змодельоване спостереження'],forecast:['توقّع تجريبي','Simulated forecast','Змодельований прогноз'],
+ first:['السؤال الأول','First question','Перше запитання'],practice:['تدريب موجّه','Guided practice','Вправа з підказкою'],check:['اختبار مستقل','Independent check','Самостійна перевірка'],submit:['تحقّق من إجابتي','Check my answer','Перевірити відповідь'],answer:['إجابتك','Your answer','Ваша відповідь'],yes:['صحيح','Correct','Правильно'],no:['تحتاج الإجابة إلى مراجعة','Review your answer','Перегляньте відповідь'],restart:['أعد النشاط','Restart activity','Почати знову'],
+ trace:['رحلة وكلاء التعليم','Education agent workflow','Робота освітніх агентів'],teacher:['دليل المعلّم على هذا الجهاز','Teacher evidence on this device','Дані для вчителя на цьому пристрої'],empty:['لم تُسجّل إجابة بعد.','No answer recorded yet.','Відповідей ще немає.'],offline:['تنزيل النشاط للعمل دون اتصال','Download for offline use','Завантажити для роботи офлайн'],context:['رسالة سياق الجدول من التعليم إلى الطاقة','Schedule context from Education to Energy','Контекст розкладу від освіти до енергетики'],
+ diff:['ما مقدار الزيادة بين القراءتين؟','How much did the reading increase?','На скільки збільшився показник?'],pct:['ما نسبة الزيادة إلى القراءة الأولى؟','What is the increase as a percentage of the first reading?','На скільки відсотків зріс початковий показник?'],fresh:['تطبيق جديد بأرقام تدريبية','New practice readings','Нові навчальні дані'],hintDiff:['اطرح القراءة الأولى من الثانية.','Subtract the first reading from the second.','Відніміть перше значення від другого.'],hintPct:['اقسم الفرق على القراءة الأولى واضرب في 100.','Divide the increase by the first reading and multiply by 100.','Поділіть приріст на перше значення та помножте на 100.'],
+ delay:['حوّل مدة التأخير من ثوانٍ إلى دقائق.','Convert the delay from seconds to minutes.','Переведіть затримку із секунд у хвилини.'],beds:['كم سريرًا يتبقّى بعد حجز','How many beds remain after reserving','Скільки ліжок залишиться після резервування'],water:['حوّل حجم المياه إلى لترات.','Convert the volume to litres.','Переведіть об’єм води в літри.'],harvest:['ما الوزن المتوقع بالغرام؟','What is the forecast weight in grams?','Якою є прогнозована маса в грамах?'],
+ approval:['أي مرجع يثبت الموافقة على استخدام الملخص؟','Which reference approves use of the summary?','Яке посилання підтверджує дозвіл на використання зведення?'],missing:['هل يمكن بناء نشاط من ملخص بلا موافقة؟','Can an unapproved summary be used for an activity?','Чи можна використати непогоджене зведення для вправи?'],allow:['قبول','Accept','Прийняти'],reject:['رفض','Reject','Відхилити'],
+ hintDelay:['الدقيقة تساوي 60 ثانية.','One minute is 60 seconds.','Одна хвилина має 60 секунд.'],hintBeds:['اطرح المحجوز من المتاح.','Subtract reserved beds from available beds.','Відніміть зарезервовані ліжка від доступних.'],hintScale:['اضرب القيمة في 1000.','Multiply the value by 1000.','Помножте значення на 1000.'],hintApproval:['راجع حقل approval_ref.','Inspect approval_ref.','Перевірте поле approval_ref.'],
+ agents1:['تدقيق المصدر والوحدة والفترة والموافقة المطلوبة','Validate source, units, periods and required approval','Перевірка джерела, одиниць, періодів і погодження'],agents2:['اختيار المهارة وتوحيد الأرقام بين اللغات','Select the skill and keep numbers consistent across languages','Вибір навички та однакових чисел для всіх мов'],agents3:['إعداد السؤال والتدريب والتطبيق الجديد','Prepare the question, practice and transfer task','Підготовка запитання, вправи та нового завдання'],agents4:['تقديم تلميح مرتبط بنسخة النشاط','Give a hint for this activity version','Підказка для цієї версії вправи'],agents5:['تسجيل المحاولات ونتيجة الاختبار محليًا','Record attempts and independent results locally','Локальний запис спроб і результату перевірки']
+};
+const get=id=>document.getElementById(id);
+const languages=['ar','en','uk'];
+let lang='ar', topic=0, mode='valid';
+try{const pref=localStorage.getItem('citylab-language');if(languages.includes(pref))lang=pref}catch{}
+const t=k=>copy[k][languages.indexOf(lang)];
+const stages=['first','practice','check'];
+let learnerKey='guest';
+try{const active=JSON.parse(localStorage.getItem('citylab-learner'));if(typeof active?.token==='string')learnerKey=active.token}catch{}
+const actualTrace=new Map(),hubIDs=new Set();
+let hubGroups=[],hubChain=Promise.resolve();
+const pendingReadings=new Map(),imported=new Map(),scheduleMessages=new Map();
+let importIssue=false;
+function datasetVersion(key){
+ const events=imported.get(key);
+ return events?'/'+JSON.stringify(events.map(e=>e.payload)):'';
+}
+const version=key=>'education-v8.1/'+learnerKey+'/'+key+datasetVersion(key);
+const logs=new Map();
+function history(key){
+ const cacheKey=version(key);
+ if(!logs.has(cacheKey)){
+  let rows=[];try{rows=JSON.parse(localStorage.getItem(version(key))||'[]')}catch{}
+  logs.set(cacheKey,Array.isArray(rows)?rows.filter(r=>r&&stages.includes(r.stage)&&typeof r.value==='string'&&typeof r.correct==='boolean'):[]);
+ }
+ return logs.get(cacheKey);
+}
+function save(key,rows){logs.set(version(key),rows);try{localStorage.setItem(version(key),JSON.stringify(rows))}catch{}}
+function options(select,items,value){select.replaceChildren(...items.map(([id,name])=>new Option(name,id)));select.value=value}
+function el(tag,value){const node=document.createElement(tag);node.textContent=value;return node}
+function samples(key){
+ const events=structuredClone(imported.get(key)||fixtures[key].events),last=events.at(-1).payload;
+ if(mode==='badSource')last.source_ref='';
+ if(mode==='badTime')last.window_end=last.window_start;
+ if(mode==='badGroup')last[last.zone_id?'zone_id':'facility_group']+='-2';
+ if(mode==='badSpan')last.window_end=new Date(Date.parse(last.window_end)+60000).toISOString();
+ if(mode==='badMaterial')last.material=last.material==='glass'?'organic':'glass';
+ if(mode==='badUnit'){const field=topics[topic][4];delete last[field]}
+ if(mode==='badApproval')delete last.approval_ref;
+ return events;
+}
+function validTime(value){
+ return typeof value==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(value)&&Number.isFinite(Date.parse(value));
+}
+function validate(key,events){
+ const contract=fixtures[key],fields=contract.contract.split('; ').map(s=>s.split(':'));
+ for(const [index,event] of events.entries()){
+  const p=event?.payload,original=contract.events[index]||contract.events[0];
+  if(!p||typeof p!=='object'||Array.isArray(p)||!original)return 'invalid';
+  const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  if(!uuid.test(event.message_id)||!uuid.test(event.correlation_id)||typeof event.scenario_id!=='string'||!/^SCN-[A-Za-z0-9_-]+$/.test(event.scenario_id)||!validTime(event.timestamp))return 'invalid';
+  if('incident_id' in event&&(typeof event.incident_id!=='string'||!/^INC-\d{8}-\d{4}$/.test(event.incident_id)))return 'invalid';
+  if(event.schema_version!=='3.0'||event.message_type!=='event'||event.simulated!==true||event.relationship_id!==original.relationship_id||event.source_module!==original.source_module)return 'invalid';
+  const allowedKinds=key==='transportation.delay.summary'?['observed','forecast']:[original.payload.data_kind];
+  if(!allowedKinds.includes(p.data_kind))return 'invalid';
+  if(event.event_type!==key||event.source_agent_id!==original.source_agent_id||event.target_module!=='education'||!(typeof p.source_ref==='string'&&p.source_ref.trim()))return 'badSource';
+  if(!validTime(p.window_start)||!validTime(p.window_end)||!(Date.parse(p.window_end)>Date.parse(p.window_start)))return 'badTime';
+  if(key.startsWith('emergency.')&&!(typeof p.approval_ref==='string'&&p.approval_ref.trim()))return 'badApproval';
+  for(const [name,type] of fields){
+   if(type==='num'||type==='int'){if(!Number.isFinite(p[name])||p[name]<0||(type==='int'&&!Number.isInteger(p[name])))return 'badUnit'}
+   else if(typeof p[name]!=='string'||!p[name].trim())return 'badSource';
+  }
+ }
+ if(events.length===2){
+  if(events[0].message_id===events[1].message_id)return 'duplicate';
+  if(events[0].incident_id!==events[1].incident_id||events[0].scenario_id!==events[1].scenario_id||events[0].correlation_id!==events[1].correlation_id)return 'workflowMismatch';
+  const [a,b]=events.map(e=>e.payload);
+  if(a.material!==b.material)return 'badMaterial';
+  if(a.zone_id!==b.zone_id||a.facility_group!==b.facility_group)return 'badGroup';
+  if(a.source_ref!==b.source_ref||a.data_kind!==b.data_kind||a.dataset_id===b.dataset_id)return 'badSource';
+  const span=p=>Date.parse(p.window_end)-Date.parse(p.window_start);
+  if(span(a)!==span(b))return 'badSpan';
+  if(Date.parse(b.window_start)<Date.parse(a.window_end))return 'badTime';
+ }
+ return '';
+}
+function question(events,stage){
+ const [key,,,,field,unit]=topics[topic],p=events[0].payload;
+ if(events.length===2){
+  const a=p[field],b=events[1].payload[field],fresh=stage==='check';
+  const base=fresh?80:a,end=fresh?(topic===0?100:112):b,percent=stage!=='first'&&base!==0;
+  const result=percent?(end-base)*100/base:end-base;
+  const prompt=stage==='practice'&&base===0?'zero':end>base?(percent?'pct':'diff'):(percent?'changePct':'change');
+  const rounded=Number(result.toFixed(2));
+  return {text:(fresh?t('fresh')+' ('+base+' → '+end+' '+unit+'). ':'')+t(prompt)+' '+(percent?'(%)':'('+unit+')')+(Math.abs(result-rounded)>0.000001?' '+t('round'):''),expected:rounded,hint:percent?'hintPct':'hintDiff'};
+ }
+ if(key.startsWith('emergency.')){
+  const check=stage==='check';return {text:t(check?'missing':'approval'),expected:check?'reject':p.approval_ref,choices:check?[['allow',t('allow')],['reject',t('reject')]]:[[p.source_ref,p.source_ref],[p.approval_ref,p.approval_ref]],hint:'hintApproval'};
+ }
+ const i=stages.indexOf(stage),base=p[field],v=[base,base*2,base*3][i];
+ const prefix=(i?t('fresh')+' · ':'')+v+' '+unit+' — ';
+ if(topic===3)return {text:prefix+t('beds')+' '+Math.min(v,i+1)+'?',expected:v-Math.min(v,i+1),hint:'hintBeds'};
+ const prompt={2:'delay',4:'water',6:'harvest'}[topic];
+ return {text:prefix+t(prompt),expected:topic===2?v/60:v*1000,hint:topic===2?'hintDelay':'hintScale'};
+}
+function render(){
+ const index=languages.indexOf(lang);
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';get('lang').value=lang;
+ for(const id of ['hubTitle','hubSync','hubUse','home','heading','intro','importLabel','restore','choose','source','wire','verify','trace','teacher','offline'])get(id).textContent=t(id);
+ options(get('sector'),topics.map((row,i)=>[i,row[index+1]]),topic);
+ const [key,,,,field,unit]=topics[topic],bundle=fixtures[key];
+ get('waterPair').hidden=topic!==4;get('waterPair').textContent=t('waterPair');
+ const modes=['valid','badSource','badTime'];if((imported.get(key)||bundle.events).length===2)modes.push('badUnit','badGroup','badSpan');if(topic===0)modes.push('badMaterial');if(topic===5)modes.push('badApproval');
+ options(get('sample'),modes.map(k=>[k,t(k)]),mode);
+ const pending=pendingReadings.get(key),waiting=pending&&bundle.events.length===2;
+ const events=waiting?[pending]:samples(key),failure=importIssue||validate(key,events);
+ get('sample').disabled=!!waiting;
+ get('offline').hidden=!!(failure||waiting);get('wire').parentElement.hidden=!!importIssue;
+ get('packet').textContent=bundle.from+' → '+bundle.to+' · '+key+'\n'+bundle.contract+'\n'+JSON.stringify(events,null,2);
+ const readings=get('readings');readings.replaceChildren();
+ for(const {payload:p} of importIssue?[]:events){
+  const row=el('div','');row.className='reading';
+  row.append(el('strong',(p[field]??'—')+' '+(p[field]==null?'':unit)),el('small',t(p.data_kind==='forecast'?'forecast':'observed')+' · '+(p.source_ref||'—')),el('small',p.dataset_id+' · '+(p.material||p.facility_group||p.category||p.zone_id)),el('bdi',p.window_start+' → '+p.window_end));
+  if(p.summary)row.append(el('p',p.summary));
+  readings.append(row);
+ }
+ get('notice').textContent=[failure?t('hold')+' · '+t(failure):'',pending?t(waiting?'waiting':'waterSingle'):''].filter(Boolean).join(' ')||t('ready');
+ const nextAgents=['ED2, ED3','ED3, ED4, ED5','ED4, ED5','ED5',''];
+ get('agents').replaceChildren(...nextAgents.map((next,i)=>el('li','ED'+(i+1)+' · '+t('agents'+(i+1))+(next?' → '+next:''))));
+ get('activityTrace').replaceChildren(...(actualTrace.get(version(key))||[]).map(item=>el('li',item)));
+ const rows=history(key),evidence=get('evidence');
+ const showValue=v=>['allow','reject'].includes(v)?t(v):v;
+ evidence.parentElement.hidden=!!(waiting||failure);
+ evidence.replaceChildren(...rows.map(r=>el('li',t(r.stage)+' · '+showValue(r.value)+' · '+t(r.correct?'yes':'no')+(r.hint&&copy[r.hint]?' · '+t(r.hint):''))));
+ if(!rows.length)evidence.append(el('li',t('empty')));
+ const box=get('activity');box.replaceChildren();box.hidden=!!(failure||waiting);if(box.hidden)return;
+ const stage=stages.find(s=>!rows.some(r=>r.stage===s&&r.correct));
+ if(!stage){
+  box.append(el('h2',t('check')+' · '+t('yes')));
+  if(topic===1){
+   const detail=el('details',''),message=scheduleEvent(events),encoded=JSON.stringify(message,null,2);
+   const download=el('button',t('exportContext'));
+   download.onclick=()=>downloadFile(encoded,'application/json','education.facility.context.json');
+   detail.append(el('summary',t('context')),el('pre',encoded),download);box.append(detail);
+  }
+  const reset=el('button',t('restart'));reset.onclick=()=>{save(key,[]);render()};box.append(reset);return;
+ }
+ const q=question(events,stage),last=rows.at(-1),retry=last?.stage===stage&&!last.correct;
+ box.append(el('h2',t(stage)),el('p',q.text));
+ if(retry)box.append(el('p',t('no')+(stage==='check'?'':' · '+t(q.hint))));
+ else if(stage==='practice')box.append(el('p',t(q.hint)));
+ const form=el('form',''),label=el('label',t('answer')+' '),input=el(q.choices?'select':'input','');
+ if(q.choices)options(input,[['','—'],...q.choices],'');else{input.inputMode='decimal';input.maxLength=24}
+ input.required=true;label.append(input);form.append(label,el('button',t('submit')));
+ form.onsubmit=e=>{e.preventDefault();const value=input.value.trim();if(!value)return;
+  const numeric=value.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٫,]/,'.');
+  const correct=typeof q.expected==='number'?/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(numeric)&&Math.abs(Number(numeric)-q.expected)<0.000001:value===q.expected;
+  if(stage==='first'||stage==='practice')recordStep(key,'guide');else recordStep(key,'assess',correct);
+  save(key,[...rows,{stage,value,correct,hint:stage==='practice'||(!correct&&stage==='first')?q.hint:null}]);render();
+  const next=box.querySelector('input,select,button');next?.focus();
+ };box.append(form);
+}
+function scheduleEvent(events){
+ const event=structuredClone(fixtures[schedule].events[0]);
+ if(!imported.has(topics[1][0]))return event;
+ const last=events.at(-1),start=Date.parse(last.payload.window_end);
+ const identity=JSON.stringify([last.message_id,last.correlation_id,last.payload]);
+ if(scheduleMessages.has(identity))return scheduleMessages.get(identity);
+ event.message_id=crypto.randomUUID();event.correlation_id=last.correlation_id;event.scenario_id=last.scenario_id;if(last.incident_id)event.incident_id=last.incident_id;
+ event.timestamp=new Date().toISOString();event.payload.facility_group=last.payload.facility_group;
+ event.payload.window_start=new Date(start).toISOString();
+ event.payload.window_end=new Date(start+52*60000).toISOString();
+ scheduleMessages.set(identity,event);
+ return event;
+}
+function downloadFile(content,type,name){
+ const href=URL.createObjectURL(new Blob([content],{type})),link=document.createElement('a');
+ link.href=href;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(href),30000);
+}
+get('offline').onclick=async e=>{
+ e.preventDefault();
+ const key=topics[topic][0],lesson={key,lang,events:imported.get(key)||null};
+ try{
+  let template=offlineTemplate;
+  if(!template){const response=await fetch('education-offline.html');if(!response.ok)throw Error('download');template=await response.text()}
+  const marker=/<script type="application\/json" id="savedLesson">[^<]*<\/script>/;
+  if(!marker.test(template))throw Error('offline template');
+  const json=JSON.stringify(lesson).replaceAll('<','\\u003c');
+  const output=template.replace(marker,()=>'<script type="application/json" id="savedLesson">'+json+'<\/script>');
+  downloadFile(output,'text/html;charset=utf-8','education-v8.html');
+ }catch{get('notice').textContent=t('saveError')}
+};
+function loadEvents(key,raw,allowSingle=false){
+ const events=Array.isArray(raw)?raw:[raw], bundle=fixtures[key];
+ const waterPair=key==='water.consumption.summary'&&events.length===2;
+ if(!waterPair&&!(allowSingle&&events.length===1)&&events.length!==bundle.events.length)throw Error('invalid');
+ if(events.length===2)events.sort((a,b)=>Date.parse(a?.payload?.window_start)-Date.parse(b?.payload?.window_start));
+ const issue=validate(key,events);if(issue)throw Error(issue);
+ const names=bundle.contract.split('; ').map(s=>s.split(':')[0]);
+ for(const e of events){
+  if(Object.keys(e.payload).some(k=>!names.includes(k))||Object.keys(e).some(k=>k!=='incident_id'&&!Object.hasOwn(bundle.events[0],k)))throw Error('fields');
+ }
+ return events;
+}
+async function hubPost(path,body){
+ const response=await fetch('/api/education/hub/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(!response.ok)throw Error(response.status===403?'hubOwner':'hubMissing');return response.json();
+}
+function recordStep(key,step,complete=true){
+ const rows=imported.get(key)||fixtures[key].events,id=version(key);
+ const label={design:'ED1 → ED2 → ED3',guide:'ED3 → ED4',assess:'ED4 → ED5'}[step];
+ const items=actualTrace.get(id)||[];items.push(new Date().toLocaleTimeString()+' · '+label);actualTrace.set(id,items.slice(-20));
+ if(!complete||!rows.every(e=>hubIDs.has(e.message_id)))return;
+ hubChain=hubChain.then(async()=>{
+  try{const result=await hubPost('step',{ids:rows.map(e=>e.message_id),step});for(const e of result.trace)items.push(e.timestamp+' · '+e.source_agent_id+' · '+(e.status||e.event_type));actualTrace.set(id,items.slice(-20));if(version(topics[topic][0])===id)render()}
+  catch{get('hubState').textContent=t('hubMissing')}
+ });
+}
+get('hubBox').hidden=location.protocol==='file:';
+get('hubSync').onclick=async()=>{
+ const button=get('hubSync');button.disabled=true;
+ try{
+  const result=await hubPost('sync',{}),groups=new Map();
+  for(const e of result.items){hubIDs.add(e.message_id);const k=JSON.stringify([e.event_type,e.correlation_id,e.scenario_id,e.incident_id,e.payload.zone_id,e.payload.facility_group,e.payload.material]);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)}
+  hubGroups=[];
+  for(const rows of groups.values()){
+   rows.sort((a,b)=>Date.parse(a.payload.window_start)-Date.parse(b.payload.window_start));
+   const pair=fixtures[rows[0].event_type].events.length===2||rows[0].event_type==='water.consumption.summary'&&rows.length>1;
+   if(pair&&rows.length>1){for(let i=1;i<rows.length;i++)hubGroups.push(rows.slice(i-1,i+1))}else hubGroups.push(...rows.map(e=>[e]));
+  }
+  options(get('hubChoice'),hubGroups.map((r,i)=>[i,r[0].event_type+' · '+r.map(e=>e.payload.dataset_id).join(' / ')]),0);
+  get('hubChoice').hidden=get('hubUse').hidden=!hubGroups.length;
+  get('hubState').textContent=t('hubCount')+' '+hubGroups.length+' · '+t('hubRejected')+' '+result.rejected.length;
+ }catch(err){get('hubState').textContent=t(err.message==='hubOwner'?'hubOwner':'hubMissing')}finally{button.disabled=false}
+};
+get('hubUse').onclick=()=>{
+ const rows=hubGroups[Number(get('hubChoice').value)];if(!rows)return;
+ const key=rows[0].event_type;topic=topics.findIndex(r=>r[0]===key);mode='valid';
+ try{acceptFiles(key,rows);importIssue=false}catch(err){importIssue=Object.hasOwn(copy,err.message)?err.message:'invalid'}
+ render();
+};
+function setPending(key,event){
+ if(event)pendingReadings.set(key,event);else pendingReadings.delete(key);
+ try{const name='education-v8.pending/'+key;if(event)sessionStorage.setItem(name,JSON.stringify(event));else sessionStorage.removeItem(name)}catch{}
+}
+function acceptFiles(key,rows){
+ const events=loadEvents(key,rows,true);
+ const comparable=fixtures[key].events.length===2||key==='water.consumption.summary';
+ let result=events;
+ if(comparable&&events.length===1){
+  const first=pendingReadings.get(key);
+  if(first)result=loadEvents(key,[first,events[0]]);
+  else{
+   setPending(key,events[0]);
+   if(fixtures[key].events.length===2)return;
+  }
+ }
+ if(result.length===2)setPending(key,null);
+ imported.set(key,result);recordStep(key,'design');
+ try{localStorage.setItem(storedDataset(key),JSON.stringify(result))}catch{}
+}
+let importSequence=0,importQueue=Promise.resolve();
+get('incoming').onchange=e=>{
+ const files=Array.from(e.target.files),key=topics[topic][0],seq=importSequence;
+ e.target.value='';
+ if(!files.length)return;
+ importQueue=importQueue.then(async()=>{
+  if(seq!==importSequence)return;
+  try{
+   if(files.length>2||files.some(file=>file.size>65536))throw Error('invalid');
+   const rows=[];
+   for(const file of files){
+    const raw=JSON.parse(await file.text()),batch=Array.isArray(raw)?raw:[raw];
+    if(!batch.length)throw Error('invalid');
+    rows.push(...batch);
+   }
+   if(seq!==importSequence)return;
+   acceptFiles(key,rows);importIssue=false;
+  }catch(error){if(seq!==importSequence)return;importIssue=Object.hasOwn(copy,error.message)?error.message:'invalid'}
+  mode='valid';render();
+ });
+ return importQueue;
+};
+function storedDataset(key){return 'education-v8.dataset/'+key}
+for(const [key] of topics){try{const raw=localStorage.getItem(storedDataset(key));if(raw)imported.set(key,loadEvents(key,JSON.parse(raw)))}catch{}}
+for(const [key] of topics){
+ try{const raw=sessionStorage.getItem('education-v8.pending/'+key);if(raw)pendingReadings.set(key,loadEvents(key,JSON.parse(raw),true)[0])}catch{}
+}
+const savedLesson=JSON.parse(get('savedLesson').textContent);
+if(savedLesson){
+ const selected=topics.findIndex(row=>row[0]===savedLesson.key);
+ if(selected>=0){
+  topic=selected;setPending(savedLesson.key,null);if(languages.includes(savedLesson.lang))lang=savedLesson.lang;
+  try{if(savedLesson.events)imported.set(savedLesson.key,loadEvents(savedLesson.key,savedLesson.events));else imported.delete(savedLesson.key)}catch{importIssue='invalid'}
+ }
+}
+get('waterPair').onclick=()=>{
+ const key='water.consumption.summary';
+ const first=structuredClone(fixtures[key].events[0]),second=structuredClone(first);
+ // Keep the reference reading and generate a labelled second training window.
+ const day=86400000,shift=time=>new Date(Date.parse(time)+day).toISOString();
+ second.message_id=crypto.randomUUID();second.timestamp=shift(first.timestamp);
+ second.payload={...first.payload,dataset_id:'WATER-PRACTICE-02',volume_m3:12,
+  window_start:shift(first.payload.window_start),window_end:shift(first.payload.window_end)};
+ const events=loadEvents(key,[first,second]);importSequence++;setPending(key,null);imported.set(key,events);
+ try{localStorage.setItem(storedDataset(key),JSON.stringify(events))}catch{}
+ importIssue=false;mode='valid';get('incoming').value='';render();
+};
+get('restore').onclick=()=>{importSequence++;setPending(topics[topic][0],null);imported.delete(topics[topic][0]);try{localStorage.removeItem(storedDataset(topics[topic][0]))}catch{}importIssue=false;mode='valid';get('incoming').value='';render()};
+get('lang').onchange=e=>{lang=e.target.value;render()};
+get('sector').onchange=e=>{importSequence++;importIssue=false;get('incoming').value='';topic=Number(e.target.value);mode='valid';render()};
+get('sample').onchange=e=>{mode=e.target.value;render()};
+render();
+</script></body></html>

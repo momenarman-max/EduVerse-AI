@@ -26,6 +26,13 @@ async function packEntry(pattern, loader, renderTag) {
 await packEntry(/<script src="([^"]+)"><\/script>/g, 'js', url => '<script src="' + url + '"></script>');
 await packEntry(/<link rel="stylesheet" href="([^"]+)">/g, 'css', url => '<link rel="stylesheet" href="' + url + '">');
 assets['/index.html'] = html;
+const educationPage = read('education-v8.html');
+assets['/education-offline.html'] = educationPage;
+assets['/education-v8.html'] = educationPage.replace(/<script>([\s\S]+?)<\/script>/, (_, script) => {
+  const path = '/assets/education.' + hash(script).slice(0, 16) + '.js';
+  assets[path] = script;
+  return '<script src="' + path + '"></script>';
+});
 
 // The offline page and its service worker keep a small, stable set of URLs.
 assets['/energy-task.html'] = read('energy-task.html');
@@ -50,8 +57,9 @@ for (const folder of ['activity-images','experiment-report','experiment-report/e
   for (const name of readdirSync(folder).filter(n => /\.(jpg|pdf)$/.test(n))) binary(folder + '/' + name);
 }
 
-const server = ['hebron-rules.js','energy-follow-server.js','signals.js','reading-rules.js','practice-server.js','power-project-server.js','lab-rules.js','room-practice-server.js','sessions-server.js','extension-server.js','sector-inbox-server.js','city-service.js','recall-server.js','asset-server.js','server-access.js','water-hints-server.js','water-study-rules.js','water-study-server.js','server.mjs'];
-const settings = {
+const server = ['hebron-rules.js','energy-follow-server.js','signals.js','reading-rules.js','practice-server.js','power-project-server.js','lab-rules.js','room-practice-server.js','sessions-server.js','extension-server.js','sector-inbox-server.js','city-service.js','recall-server.js','asset-server.js','server-access.js','water-hints-server.js','water-study-rules.js','water-study-server.js','integration/education-hub.js','server.mjs'];
+const eduSchemas = JSON.parse(read('integration/contracts.json')).$defs;
+const settings = {eduSchemas,
   teacherOwnerEmail: (process.env.TEACHER_OWNER_EMAIL || '').trim().toLowerCase(),
   assets, binaryAssets, assetRevision: revision
 };

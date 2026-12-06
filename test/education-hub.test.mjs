@@ -1,0 +1,59 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {writeFileSync,readFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import vm from 'node:vm';
+import {fixtureEvents,mockHub} from '../integration/mock-hub.mjs';
+import {localBucket} from '../dev.mjs';
+
+test('seven education links: registration, scoped polling, rejection, restart-safe delivery and four scenario assignments',async t=>{
+ const fixtures=fixtureEvents();
+ const harvest=structuredClone(fixtures.find(e=>e.source_module==='agriculture'));
+ harvest.message_id=crypto.randomUUID();harvest.correlation_id=crypto.randomUUID();harvest.scenario_id='SCN-harvest-market';
+ fixtures.push(harvest);
+ const incident='INC-20261205-0007';
+ for(const event of fixtures.filter(e=>e.source_module==='energy'||e.source_module==='emergency'))event.incident_id=incident;
+ fixtures.find(e=>e.source_module==='transportation').payload.data_kind='forecast';
+ const wrongIncident={...fixtures[0],incident_id:'free text',message_id:crypto.randomUUID()};
+ const wrongDirections=fixtures.map(e=>({...e,message_id:crypto.randomUUID(),target_module:'platform'}));
+ const invalid=fixtures.map(e=>{const copy=structuredClone(e);copy.message_id=crypto.randomUUID();delete copy.payload[copy.source_module==='emergency'?'approval_ref':'source_ref'];return copy});
+ const unauthorized={...fixtures[0],source_agent_id:'test.other'},stale={...fixtures[0],timestamp:'2026-01-01T00:00:00Z'};
+ const conflict=structuredClone(fixtures[0]);conflict.payload.dataset_id+='-conflict';
+ const batch=[...fixtures,...invalid,...wrongDirections,wrongIncident,fixtures[0],unauthorized,stale,conflict];
+ const hub=mockHub('local-test',batch);await new Promise(r=>hub.server.listen(0,'127.0.0.1',r));t.after(()=>hub.server.close());
+ const dir=mkdtempSync(join(tmpdir(),'education-hub-test-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));
+ const env={BUCKET:localBucket(dir),HUB_URL:'http://127.0.0.1:'+hub.server.address().port,HUB_API_KEY:'local-test',EDUCATION_TEST_CLOCK:'2026-12-05T10:42:00+02:00'};
+ const sandbox=vm.createContext({eduSchemas:JSON.parse(readFileSync('integration/contracts.json')).$defs,crypto,AbortSignal,fetch,URL,setTimeout,json:(v,status=200)=>Response.json(v,{status}),siteOwner:r=>r.headers.get('test-owner')==='true'});
+ vm.runInContext(readFileSync('integration/education-hub.js','utf8'),sandbox);
+ const call=async(path,body,owner=true)=>{
+  const url=new URL(path,'https://edu.test'),req=new Request(url,{method:body?'POST':'GET',headers:{origin:url.origin,'test-owner':String(owner)},body:body&&JSON.stringify(body)});
+  return sandbox.educationIntegration(req,url,env);
+ };
+ const health=await call('/health');assert.equal(health.status,200);assert.equal(hub.agents.size,5);
+ const path='/api/education/hub/sync';assert.equal((await call(path,{},false)).status,403);
+ const result=await(await call(path,{})).json();
+ assert.equal(result.items.length,fixtures.length);assert.equal(result.rejected.length,invalid.length+wrongDirections.length+4);
+ for(const code of ['CONFLICT','UNAUTHORIZED_DIRECTION','STALE_DATA','INVALID_MESSAGE'])assert.ok(result.rejected.some(x=>x.code===code));
+ assert.equal((await(await call(path,{})).json()).received,0);
+ for(const correlation of new Set(fixtures.map(e=>e.correlation_id))){
+  const workflow=fixtures.filter(e=>e.correlation_id===correlation);
+  for(const type of new Set(workflow.map(e=>e.event_type))){
+   const messages=workflow.filter(e=>e.event_type===type),ids=messages.map(e=>e.message_id);
+   for(const step of ['design','guide','assess','assess'])assert.equal((await call('/api/education/hub/step',{ids,step})).status,200);
+  }
+ }
+ const schedules=[...hub.events.values()].filter(e=>e.event_type==='education.facility.context');
+ assert.equal(schedules[0]?.incident_id,incident);
+ assert.ok([...hub.events.values()].some(e=>e.message_type==='agent_activity'&&e.incident_id===incident));
+ assert.equal(schedules.length,1);assert.deepEqual(Object.keys(schedules[0].payload).sort(),['facility_group','schedule_label','source_ref','window_end','window_start']);
+ assert.equal(new Set(fixtures.map(e=>e.relationship_id)).size,7);
+ assert.equal(new Set(fixtures.map(e=>e.scenario_id)).size,4);
+ if(process.env.SAVE_EDUCATION_MOCK_EVIDENCE==='1'){
+  const links=[...new Set(fixtures.map(e=>e.relationship_id))].map(id=>({
+   relationship_id:id,accepted:fixtures.filter(e=>e.relationship_id===id).map(e=>e.message_id),
+   rejected:result.rejected.filter(r=>invalid.some(e=>e.relationship_id===id&&e.message_id===r.message_id)),partner_status:'awaiting_joint_test'
+  }));
+  writeFileSync('integration/evidence/mock-results.json',JSON.stringify({environment:'local mock Hub',clock:env.EDUCATION_TEST_CLOCK,scenarios:[...new Set(fixtures.map(e=>e.scenario_id))],agents:[...hub.agents.values()],links,rejections:result.rejected,trace:[...hub.events.values()]},null,2)+'\n');
+ }
+});
