@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import vm from 'node:vm';
 import { localBucket } from '../dev.mjs';
 
-const source=readFileSync(new URL('../water-hints-server.js',import.meta.url),'utf8');
+const source=readFileSync(new URL('../server/water-hints-server.js',import.meta.url),'utf8');
 const env={OPENAI_API_KEY:'test-only'}, study={id:'pilot-local-test',hintPilot:true,expires:Date.now()+1000000};
 function pilot(t,provider){
   const dir=mkdtempSync(join(tmpdir(),'water-hint-test-'));

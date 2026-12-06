@@ -13,9 +13,12 @@ async function readBinaryAsset(path, file, env) {
     'https://raw.githubusercontent.com/momenarman-max/EduVerse-AI/' + assetRevision + '/',
     'https://cdn.jsdelivr.net/gh/momenarman-max/EduVerse-AI@' + assetRevision + '/'
   ];
-  for (const origin of origins) {
+  // Older asset revisions stored the same files at the repository root.
+  const urls = origins.map(origin => origin + source);
+  if (source.startsWith('web/')) urls.push(...origins.map(origin => origin + source.slice(4)));
+  for (const url of urls) {
     try {
-      const response = await fetch(origin + source, {signal: AbortSignal.timeout(9000)});
+      const response = await fetch(url, {signal: AbortSignal.timeout(9000)});
       if (!response.ok) continue;
       const bytes = await response.arrayBuffer();
       if (bytes.byteLength !== file.size) continue;

@@ -8,6 +8,17 @@ EduVerse-AI is a trilingual smart education platform set in Hebron, Palestine. S
 
 **[افتح رحلة الوكلاء وجرّب «اعرض قصة لينا»](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/#agents)** لتتابع مثال فرز النفايات من بيانات الفريق إلى نتيجة المعلّم. ومن «استكشف الأنشطة» يمكنك تجربة المظلّة والمياه والنفايات والصحة والأزمات والطاقة. تتوفر الواجهة بالعربية والإنجليزية والأوكرانية.
 
+## دليل المستودع
+
+| أين أذهب؟ | ماذا أجد؟ |
+|---|---|
+| [واجهة الموقع](web/) | [الصفحة الرئيسية](web/index.html)، [مختبر التعليم](web/education-v8.html)، [أنشطة المنهاج](web/activities/) وأدوات [الصف والمعلّم](web/classroom/). |
+| [خدمات الخادم](server/) | مسارات API، حفظ الجلسات، متابعة تقدّم الطالب وخدمة ملفات الموقع. تستخدم الواجهة والخادم [قواعد التقييم المشتركة](web/shared/). |
+| [ربط القطاعات](integration/) | دليل تشغيل الربط، عقود JSON وأمثلة رسائل الوكلاء. |
+| [تجربة القطاعات السبعة](docs/education-json-demo/) | [ملفات الرفع](docs/education-json-demo/inputs/) و[نتائج النسخة 71 بالصور](docs/education-json-demo/RESULTS.md). |
+| [مواد المشروع](docs/project-materials/) | ملفات العرض والتقارير واللقطات المؤرشفة. |
+| [الاختبارات](test/) | اختبارات الأنشطة والخادم والتكامل. أوامر التشغيل والبناء متاحة في [التشغيل المحلي](#التشغيل-المحلي). |
+
 ## جرّب قسم التعليم بملفات JSON
 
 1. [نزّل حزمة التجربة](https://raw.githubusercontent.com/momenarman-max/EduVerse-AI/4f2e331b827a68c87bc2ca6aca886a8873de76d5/docs/education-json-demo.zip) وفكّ الضغط عنها. داخل مجلد `inputs` ستجد [أمثلة القطاعات السبعة](docs/education-json-demo/inputs).

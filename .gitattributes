@@ -1,0 +1,6 @@
+# The Worker serves these release files verbatim. Preserve their original bytes
+# on Windows and Linux, including the mixed line endings in the translations.
+/web/*.html -text diff
+/web/locales/*.json -text diff
+/web/paper.css -text diff
+/web/*.js text eol=lf
