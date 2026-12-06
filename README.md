@@ -21,7 +21,7 @@ EduVerse-AI is a trilingual smart education platform set in Hebron, Palestine. S
 
 ## جرّب قسم التعليم بملفات JSON
 
-1. [نزّل حزمة التجربة](https://raw.githubusercontent.com/momenarman-max/EduVerse-AI/4f2e331b827a68c87bc2ca6aca886a8873de76d5/docs/education-json-demo.zip) وفكّ الضغط عنها. داخل مجلد `inputs` ستجد [أمثلة القطاعات السبعة](docs/education-json-demo/inputs).
+1. [نزّل حزمة التجربة](https://raw.githubusercontent.com/momenarman-max/EduVerse-AI/902f46eb8b2fda1bb1d8a38e1e0d3264f716e85e/docs/education-json-demo.zip) وفكّ الضغط عنها. داخل مجلد `inputs` ستجد [أمثلة القطاعات السبعة](docs/education-json-demo/inputs).
 2. في جلسة متصفح خاصة جديدة، [افتح قسم التعليم المنشور](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/education-v8.html)، واضغط **عرض اللجنة** ثم **رفع البيانات**. اختر **النفايات** وارفع `inputs/waste/both.json` لتظهر القراءتان 40 و55 كغ.
 3. من **التحقّق** جرّب اختلاف المادة، وقارن قيمتَي `material`، ثم اضغط **العودة إلى القراءات السليمة**.
 4. افتح **ماذا لو تغيّرت القراءة الثانية؟** وأدخل **40** كتوقّع للفرق إذا أصبحت الثانية 82.5 كغ. بعد المقارنة يظهر الفرق المحسوب **42.5 كغ**.
