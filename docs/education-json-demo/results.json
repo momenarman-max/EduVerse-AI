@@ -1,0 +1,255 @@
+{
+  "site": "https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/education-v8.html",
+  "tested_at": "2026-12-06T11:58:43.242Z",
+  "results": [
+    {
+      "sector": "waste",
+      "mode": "combined",
+      "files": [
+        [
+          "inputs/waste/both.json"
+        ]
+      ],
+      "screenshots": [
+        "screenshots/waste-combined.png"
+      ],
+      "assessment": [
+        "السؤال الأول · 15 · صحيح",
+        "تدريب موجّه · 37.5 · صحيح · اقسم الفرق على القراءة الأولى واضرب في 100.",
+        "اختبار مستقل · 25 · صحيح"
+      ],
+      "status": "passed"
+    },
+    {
+      "sector": "waste",
+      "mode": "sequential",
+      "files": [
+        [
+          "inputs/waste/reading-1.json"
+        ],
+        [
+          "inputs/waste/reading-2.json"
+        ]
+      ],
+      "screenshots": [
+        "screenshots/waste-first-file.png",
+        "screenshots/waste-sequential.png"
+      ],
+      "assessment": [
+        "السؤال الأول · 15 · صحيح",
+        "تدريب موجّه · 37.5 · صحيح · اقسم الفرق على القراءة الأولى واضرب في 100.",
+        "اختبار مستقل · 25 · صحيح"
+      ],
+      "status": "passed"
+    },
+    {
+      "sector": "waste",
+      "mode": "together",
+      "files": [
+        [
+          "inputs/waste/reading-1.json",
+          "inputs/waste/reading-2.json"
+        ]
+      ],
+      "screenshots": [
+        "screenshots/waste-together.png"
+      ],
+      "assessment": [
+        "السؤال الأول · 15 · صحيح",
+        "تدريب موجّه · 37.5 · صحيح · اقسم الفرق على القراءة الأولى واضرب في 100.",
+        "اختبار مستقل · 25 · صحيح"
+      ],
+      "status": "passed"
+    },
+    {
+      "sector": "energy",
+      "mode": "combined",
+      "files": [
+        [
+          "inputs/energy/both.json"
+        ]
+      ],
+      "screenshots": [
+        "screenshots/energy-combined.png"
+      ],
+      "assessment": [
+        "السؤال الأول · 20 · صحيح",
+        "تدريب موجّه · 20 · صحيح · اقسم الفرق على القراءة الأولى واضرب في 100.",
+        "اختبار مستقل · 40 · صحيح"
+      ],
+      "status": "passed"
+    },
+    {
+      "sector": "energy",
+      "mode": "sequential",
+      "files": [
+        [
+          "inputs/energy/reading-1.json"
+        ],
+        [
+          "inputs/energy/reading-2.json"
+        ]
+      ],
+      "screenshots": [
+        "screenshots/energy-first-file.png",
+        "screenshots/energy-sequential.png"
+      ],
+      "assessment": [
+        "السؤال الأول · 20 · صحيح",
+        "تدريب موجّه · 20 · صحيح · اقسم الفرق على القراءة الأولى واضرب في 100.",
+        "اختبار مستقل · 40 · صحيح"
+      ],
+      "status": "passed"
+    },
+    {
+      "sector": "energy",
+      "mode": "together",
+      "files": [
+        [
+          "inputs/energy/reading-1.json",
+          "inputs/energy/reading-2.json"
+        ]
+      ],
+      "screenshots": [
+        "screenshots/energy-together.png"
+      ],
+      "assessment": [
+        "السؤال الأول · 20 · صحيح",
+        "تدريب موجّه · 20 · صحيح · اقسم الفرق على القراءة الأولى واضرب في 100.",
+        "اختبار مستقل · 40 · صحيح"
+      ],
+      "status": "passed"
+    },
+    {
+      "sector": "transportation",
+      "mode": "single",
+      "files": [
+        [
+          "inputs/transportation/reading.json"
+        ]
+      ],
+      "screenshots": [
+        "screenshots/transportation-single.png"
+      ],
+      "assessment": [
+        "السؤال الأول · 2 · صحيح",
+        "تدريب موجّه · 4 · صحيح · الدقيقة تساوي 60 ثانية.",
+        "اختبار مستقل · 6 · صحيح"
+      ],
+      "status": "passed"
+    },
+    {
+      "sector": "healthcare",
+      "mode": "single",
+      "files": [
+        [
+          "inputs/healthcare/reading.json"
+        ]
+      ],
+      "screenshots": [
+        "screenshots/healthcare-single.png"
+      ],
+      "assessment": [
+        "السؤال الأول · 3 · صحيح",
+        "تدريب موجّه · 6 · صحيح · اطرح المحجوز من المتاح.",
+        "اختبار مستقل · 9 · صحيح"
+      ],
+      "status": "passed"
+    },
+    {
+      "sector": "water",
+      "mode": "combined",
+      "files": [
+        [
+          "inputs/water/both.json"
+        ]
+      ],
+      "screenshots": [
+        "screenshots/water-combined.png"
+      ],
+      "assessment": [
+        "السؤال الأول · 4 · صحيح",
+        "تدريب موجّه · 50 · صحيح · اقسم الفرق على القراءة الأولى واضرب في 100.",
+        "اختبار مستقل · 40 · صحيح"
+      ],
+      "status": "passed"
+    },
+    {
+      "sector": "water",
+      "mode": "sequential",
+      "files": [
+        [
+          "inputs/water/reading-1.json"
+        ],
+        [
+          "inputs/water/reading-2.json"
+        ]
+      ],
+      "screenshots": [
+        "screenshots/water-first-file.png",
+        "screenshots/water-sequential.png"
+      ],
+      "assessment": [
+        "السؤال الأول · 4 · صحيح",
+        "تدريب موجّه · 50 · صحيح · اقسم الفرق على القراءة الأولى واضرب في 100.",
+        "اختبار مستقل · 40 · صحيح"
+      ],
+      "status": "passed"
+    },
+    {
+      "sector": "water",
+      "mode": "together",
+      "files": [
+        [
+          "inputs/water/reading-1.json",
+          "inputs/water/reading-2.json"
+        ]
+      ],
+      "screenshots": [
+        "screenshots/water-together.png"
+      ],
+      "assessment": [
+        "السؤال الأول · 4 · صحيح",
+        "تدريب موجّه · 50 · صحيح · اقسم الفرق على القراءة الأولى واضرب في 100.",
+        "اختبار مستقل · 40 · صحيح"
+      ],
+      "status": "passed"
+    },
+    {
+      "sector": "emergency",
+      "mode": "single",
+      "files": [
+        [
+          "inputs/emergency/reading.json"
+        ]
+      ],
+      "screenshots": [
+        "screenshots/emergency-single.png"
+      ],
+      "assessment": [
+        "السؤال الأول · APR-DEMO-01 · صحيح",
+        "تدريب موجّه · APR-DEMO-01 · صحيح · راجع حقل approval_ref.",
+        "اختبار مستقل · رفض · صحيح"
+      ],
+      "status": "passed"
+    },
+    {
+      "sector": "agriculture",
+      "mode": "single",
+      "files": [
+        [
+          "inputs/agriculture/reading.json"
+        ]
+      ],
+      "screenshots": [
+        "screenshots/agriculture-single.png"
+      ],
+      "assessment": [
+        "السؤال الأول · 30000 · صحيح",
+        "تدريب موجّه · 60000 · صحيح · اضرب القيمة في 1000.",
+        "اختبار مستقل · 90000 · صحيح"
+      ],
+      "status": "passed"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "3.0",
+  "message_id": "f8ee7eca-568f-4ceb-ac2b-554c31d30a57",
+  "message_type": "event",
+  "source_module": "transportation",
+  "source_agent_id": "transportation.traffic-prediction",
+  "target_module": "education",
+  "correlation_id": "0e000fe5-58e9-4ebc-bfe7-99fb8ed166d7",
+  "timestamp": "2026-12-05T10:42:00+02:00",
+  "simulated": true,
+  "scenario_id": "SCN-city-learning",
+  "payload": {
+    "dataset_id": "TRANSPORTATION-CLASS-1",
+    "zone_id": "ZONE-DEMO-01",
+    "window_start": "2026-12-05T10:00:00+02:00",
+    "window_end": "2026-12-05T10:52:00+02:00",
+    "mean_delay_s": 120,
+    "source_ref": "FIX-MAP-01",
+    "data_kind": "observed"
+  },
+  "relationship_id": "R04",
+  "event_type": "transportation.delay.summary"
+}

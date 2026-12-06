@@ -1,0 +1,48 @@
+[
+  {
+    "schema_version": "3.0",
+    "message_id": "da924aa3-e848-4c45-b53b-548b2c80f26d",
+    "message_type": "event",
+    "source_module": "energy",
+    "source_agent_id": "energy.energy-analysis",
+    "target_module": "education",
+    "correlation_id": "e6e700cc-47a6-4f40-9966-8d89ef0a2c6e",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-energy-learning",
+    "payload": {
+      "dataset_id": "ENERGY-CLASS-1",
+      "facility_group": "SCHOOL-DEMO",
+      "energy_kwh": 100,
+      "window_start": "2026-12-04T09:00:00+02:00",
+      "window_end": "2026-12-04T10:00:00+02:00",
+      "source_ref": "FIX-LEARN-01",
+      "data_kind": "observed"
+    },
+    "relationship_id": "R15",
+    "event_type": "energy.consumption.summary"
+  },
+  {
+    "schema_version": "3.0",
+    "message_id": "c8b28cd8-9fe0-4940-80b1-7d34b7cbd473",
+    "message_type": "event",
+    "source_module": "energy",
+    "source_agent_id": "energy.energy-analysis",
+    "target_module": "education",
+    "correlation_id": "e6e700cc-47a6-4f40-9966-8d89ef0a2c6e",
+    "timestamp": "2026-12-05T10:42:00+02:00",
+    "simulated": true,
+    "scenario_id": "SCN-energy-learning",
+    "payload": {
+      "dataset_id": "ENERGY-CLASS-2",
+      "facility_group": "SCHOOL-DEMO",
+      "energy_kwh": 120,
+      "window_start": "2026-12-05T09:00:00+02:00",
+      "window_end": "2026-12-05T10:00:00+02:00",
+      "source_ref": "FIX-LEARN-01",
+      "data_kind": "observed"
+    },
+    "relationship_id": "R15",
+    "event_type": "energy.consumption.summary"
+  }
+]

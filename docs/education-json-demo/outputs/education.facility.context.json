@@ -1,0 +1,21 @@
+{
+  "schema_version": "3.0",
+  "message_id": "3ecc25f5-b797-44ea-baaa-0cc086a1fbd4",
+  "message_type": "event",
+  "source_module": "education",
+  "source_agent_id": "education.city-data",
+  "target_module": "energy",
+  "correlation_id": "e6e700cc-47a6-4f40-9966-8d89ef0a2c6e",
+  "timestamp": "2026-12-06T11:58:38.033Z",
+  "simulated": true,
+  "scenario_id": "SCN-energy-learning",
+  "payload": {
+    "facility_group": "SCHOOL-DEMO",
+    "window_start": "2026-12-05T08:00:00.000Z",
+    "window_end": "2026-12-05T08:52:00.000Z",
+    "schedule_label": "class session",
+    "source_ref": "FIX-MAP-01"
+  },
+  "relationship_id": "R15",
+  "event_type": "education.facility.context"
+}

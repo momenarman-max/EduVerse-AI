@@ -1,0 +1,24 @@
+{
+  "schema_version": "3.0",
+  "message_id": "305b72f8-0b1a-4e8d-8ce8-36ce24fc8aea",
+  "message_type": "event",
+  "source_module": "emergency",
+  "source_agent_id": "emergency.public-warning",
+  "target_module": "education",
+  "correlation_id": "1170d884-0c8f-4074-ad1b-3fd1a5475c82",
+  "timestamp": "2026-12-05T10:42:00+02:00",
+  "simulated": true,
+  "scenario_id": "SCN-city-learning",
+  "payload": {
+    "dataset_id": "EMERGENCY-CLASS-1",
+    "category": "road_accident",
+    "window_start": "2026-12-05T10:00:00+02:00",
+    "window_end": "2026-12-05T10:52:00+02:00",
+    "summary": "Synthetic aggregate scenario for learning",
+    "approval_ref": "APR-DEMO-01",
+    "source_ref": "FIX-MAP-01",
+    "data_kind": "observed"
+  },
+  "relationship_id": "R23",
+  "event_type": "emergency.teaching.summary"
+}
