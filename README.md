@@ -18,6 +18,8 @@ EduVerse-AI is a trilingual smart education platform set in Hebron, Palestine. S
 
 يمكن تجربة النفايات أو الطاقة أو المياه بملفين أيضًا. ارفع `reading-1.json` ثم `reading-2.json`، أو اخترهما معًا. يتضمّن [التقرير المصوّر للنسخة 71](docs/education-json-demo/RESULTS.md) صور مسار اللجنة والتشخيص والتوقّع قبل المقارنة وبعدها ودليل المعلّم، ثم نتائج تجارب القطاعات السابقة.
 
+لتكرار تجربتَي **الطاقة والمياه**، ابدأ بجلسة خاصة جديدة لكل قطاع وطريقة رفع. اختر القطاع وارفع `both.json` من مجلده في `inputs`، ثم كرّر التجربة في جلسة أخرى برفع `reading-1.json` ثم `reading-2.json`. بعد اكتمال القراءتين افتح «ماذا لو»، ثم حلّ النشاط وافتح دليل المعلّم. عند تحريك المؤشر إلى **150 kWh** للطاقة أو **16 م³** للمياه، يكون الفرق **50 kWh (50%)** أو **8 م³ (100%)** على الترتيب. [قارن نتيجتك بصور طريقتَي الرفع ودليل المعلّم](docs/education-json-demo/RESULTS.md#الطاقة-والمياه-في-النسخة-71).
+
 ## جرّب حصّة المياه في الخليل
 
 **[جرّب كمعلّم وشاهد مثال الأسبوع كاملًا](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/?study=demo)**. العرض تجريبي ومتاح للجميع. لإنشاء تجربة فعلية، [ادخل من حساب المعلّم](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/?study=teacher). يحصل كل طالب على رمز خاص به يستخدمه [لدخول التجربة](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/?study=student).
