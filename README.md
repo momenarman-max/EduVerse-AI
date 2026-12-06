@@ -8,6 +8,14 @@ EduVerse-AI is a trilingual smart education platform set in Hebron, Palestine. S
 
 **[افتح رحلة الوكلاء وجرّب «اعرض قصة لينا»](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/#agents)** لتتابع مثال فرز النفايات من بيانات الفريق إلى نتيجة المعلّم. ومن «استكشف الأنشطة» يمكنك تجربة المظلّة والمياه والنفايات والصحة والأزمات والطاقة. تتوفر الواجهة بالعربية والإنجليزية والأوكرانية.
 
+## جرّب قسم التعليم بملفات JSON
+
+1. [نزّل حزمة التجربة](https://raw.githubusercontent.com/momenarman-max/EduVerse-AI/main/docs/education-json-demo.zip) وفكّ الضغط عنها. ستجد [أمثلة القطاعات السبعة](docs/education-json-demo/inputs) داخل مجلد `inputs`.
+2. [افتح قسم التعليم المنشور](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/education-v8.html)، واختر **النفايات** من قائمة **مصدر النشاط**، ثم ارفع ملف `inputs/waste/both.json`.
+3. قارن القراءتين: من 40 إلى 55 كغ. أدخل **15** في سؤال الزيادة، ثم **37.5** في سؤال النسبة المئوية. بعد الاختبار المستقل افتح **دليل المعلّم على هذا الجهاز** لمراجعة إجاباتك.
+
+لتجربة النفايات أو الطاقة أو المياه بملفين، ارفع `reading-1.json` ثم `reading-2.json` من مجلد القطاع نفسه، أو اختر الملفين معًا. يعرض [تقرير التجارب بالصور](docs/education-json-demo/RESULTS.md) نتيجة كل طريقة رفع.
+
 ## جرّب حصّة المياه في الخليل
 
 **[جرّب كمعلّم وشاهد مثال الأسبوع كاملًا](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/?study=demo)**. العرض تجريبي ومتاح للجميع. لإنشاء تجربة فعلية، [ادخل من حساب المعلّم](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/?study=teacher). يحصل كل طالب على رمز خاص به يستخدمه [لدخول التجربة](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/?study=student).
