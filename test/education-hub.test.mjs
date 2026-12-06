@@ -9,9 +9,10 @@ import {localBucket} from '../dev.mjs';
 
 test('seven education links: registration, scoped polling, rejection, restart-safe delivery and four scenario assignments',async t=>{
  const fixtures=fixtureEvents();
- const harvest=structuredClone(fixtures.find(e=>e.source_module==='agriculture'));
- harvest.message_id=crypto.randomUUID();harvest.correlation_id=crypto.randomUUID();harvest.scenario_id='SCN-harvest-market';
- fixtures.push(harvest);
+ const harvest=fixtures.find(e=>e.scenario_id==='SCN-harvest-market');
+ assert.equal(harvest.source_agent_id,'agriculture.yield-prediction');
+ assert.equal(harvest.payload.data_kind,'forecast');
+ assert.equal(harvest.payload.harvest_kg,30);
  const incident='INC-20261205-0007';
  for(const event of fixtures.filter(e=>e.source_module==='energy'||e.source_module==='emergency'))event.incident_id=incident;
  fixtures.find(e=>e.source_module==='transportation').payload.data_kind='forecast';
