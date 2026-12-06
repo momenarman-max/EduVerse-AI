@@ -21,6 +21,32 @@ Open the [homepage](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site
 
 Both downloadable fixtures are Education simulations. We also uploaded `education-json-demo/inputs/waste/both.json` from the supplied Smart_City_Integration folder. The 40/55 kg pair was accepted. The folder identifies this as an Education demo import. A Waste-generated export is still needed for the partner run.
 
+## Homepage walkthrough in screenshots
+
+On 6 December 2026, we opened the published homepage in a fresh browser session, kept Arabic selected and followed the R24 link. We downloaded both JSON files from the panel and checked their contents against the repository fixtures before uploading them.
+
+![R24 panel with separate downloads for the accepted and rejected pairs](r24-review/screenshots/download-panel.png)
+
+**Accepted upload.** The lab displayed 40 and 67 kg and confirmed that the readings passed validation. Entering 27 kg advanced the learner to guided practice.
+
+![The two accepted waste readings and the validation message](r24-review/screenshots/accepted.png)
+
+**Rejected upload.** The second reading in the rejected download supplies `weight_g` instead of `weight_kg`. The activity stopped. Its diagnostic table shows 40 for the first reading and a dash for the second reading’s missing kilogram field.
+
+![Unit mismatch with the affected field and both readings](r24-review/screenshots/rejected-unit.png)
+
+**JSON syntax error.** We uploaded a file containing only `[{"payload":`. The parser could not finish reading it. The Arabic message tells the reviewer to check brackets, commas and quotation marks before uploading again.
+
+![Syntax error on a truncated JSON file](r24-review/screenshots/json-syntax.png)
+
+**Contract error.** We copied the accepted download and changed only `schema_version` from `"3.0"` to `"1.0"` in both events. The document parsed successfully. The lab paused the activity and asked the reviewer to check the required event fields and contract version.
+
+![Contract error on a complete JSON document with an unsupported version](r24-review/screenshots/contract-version.png)
+
+**Recovery.** We uploaded the original accepted file again in the same session. The lab resumed guided practice and retained the first answer. The teacher guide recorded **27**, **67.5** and **25** as correct, including the independent check.
+
+![Teacher guide after recovery showing all three correct answers](r24-review/screenshots/recovered-teacher.png)
+
 ## What was verified
 
 The homepage link, both downloads, their JSON contents, the three failure paths, recovery, the timestamped trace and the saved lesson passed in separate Arabic, English and Ukrainian browser sessions. In each language, we also completed eight scenario/source paths: waste, energy, all five city-lab sources, and harvest for market. The 24 runs reached the expected numerical or approval outcomes. The English and Ukrainian homepage dictionaries contain the same 1,659 keys. These checks cover functional parity on the reviewed paths. A full linguistic and accessibility review of every screen remains open.
