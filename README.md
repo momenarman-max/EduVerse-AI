@@ -16,6 +16,8 @@ EduVerse-AI is a trilingual smart education platform set in Hebron, Palestine. S
 
 لتجربة النفايات أو الطاقة أو المياه بملفين، ارفع `reading-1.json` ثم `reading-2.json` من مجلد القطاع نفسه، أو اختر الملفين معًا. يعرض [تقرير التجارب بالصور](docs/education-json-demo/RESULTS.md) نتيجة كل طريقة رفع.
 
+بعد رفع مثال النفايات، افتح «ماذا لو تغيّرت القراءة الثانية؟» وجرّب 60 كغ. قارن النتيجة مع القراءتين الأصليتين، ثم راجع [لقطة المحاكاة](docs/education-json-demo/screenshots/waste-what-if.png) و[لقطة دليل المعلّم](docs/education-json-demo/screenshots/waste-teacher.png).
+
 ## جرّب حصّة المياه في الخليل
 
 **[جرّب كمعلّم وشاهد مثال الأسبوع كاملًا](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/?study=demo)**. العرض تجريبي ومتاح للجميع. لإنشاء تجربة فعلية، [ادخل من حساب المعلّم](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/?study=teacher). يحصل كل طالب على رمز خاص به يستخدمه [لدخول التجربة](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/?study=student).

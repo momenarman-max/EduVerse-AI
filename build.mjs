@@ -26,7 +26,10 @@ async function packEntry(pattern, loader, renderTag) {
 await packEntry(/<script src="([^"]+)"><\/script>/g, 'js', url => '<script src="' + url + '"></script>');
 await packEntry(/<link rel="stylesheet" href="([^"]+)">/g, 'css', url => '<link rel="stylesheet" href="' + url + '">');
 assets['/index.html'] = html;
-const educationPage = read('education-v8.html');
+const coverPhoto=readFileSync('activity-images/energy-scene.jpg').toString('base64');
+const educationPage=read('education-v8.html')
+  .replace('src="activity-images/energy-scene.jpg"', 'src="data:image/jpeg;base64,'+coverPhoto+'"')
+  .replace(/<script>\r?\n/, () => '<script>\n'+read('nm-site.js')+'\n;\n');
 assets['/education-offline.html'] = educationPage;
 assets['/education-v8.html'] = educationPage.replace(/<script>([\s\S]+?)<\/script>/, (_, script) => {
   const path = '/assets/education.' + hash(script).slice(0, 16) + '.js';
