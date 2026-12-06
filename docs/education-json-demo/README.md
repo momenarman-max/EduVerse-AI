@@ -15,15 +15,17 @@
 
 لتجربة الطاقة والمياه، استخدم ملفّي القطاع بالتتابع أو ملفّ القراءتين في جلسة جديدة. [شاهد القراءات ونتائج «ماذا لو» ودليل المعلّم للطريقتين](RESULTS.md#الطاقة-والمياه-في-النسخة-71).
 
+في المواصلات والصحة والطوارئ والزراعة يكفي رفع ملف القطاع `reading.json`. [أعد تجربة النسخة 71 وقارن سجلّ المحاولات بصور دليل المعلّم](RESULTS.md#القطاعات-ذات-القراءة-الواحدة-في-النسخة-71).
+
 | القطاع | ملفات JSON للرفع | النتيجة المتوقعة | لقطة النتيجة |
 |---|---|---|---|
 | النفايات | [القراءتان](inputs/waste/both.json) · [الأولى](inputs/waste/reading-1.json) · [الثانية](inputs/waste/reading-2.json) | من 40 إلى 55 كغ: زيادة 15 كغ (37.5%) | [الصورة](screenshots/waste-combined.png) |
 | الطاقة | [القراءتان](inputs/energy/both.json) · [الأولى](inputs/energy/reading-1.json) · [الثانية](inputs/energy/reading-2.json) | من 100 إلى 120 kWh: زيادة 20 kWh (20%) | [الصورة](screenshots/energy-combined.png) |
 | المياه | [القراءتان](inputs/water/both.json) · [الأولى](inputs/water/reading-1.json) · [الثانية](inputs/water/reading-2.json) | من 8 إلى 12 م³: زيادة 4 م³ (50%) | [الصورة](screenshots/water-combined.png) |
-| الصحة | [القراءة](inputs/healthcare/reading.json) | 4 أسرّة متاحة، وبعد حجز سرير يتبقى 3 | [الصورة](screenshots/healthcare-single.png) |
-| الطوارئ | [القراءة](inputs/emergency/reading.json) | مرجع الموافقة APR-DEMO-01، وقرار الرفض عند غياب الموافقة | [الصورة](screenshots/emergency-single.png) |
-| الزراعة | [القراءة](inputs/agriculture/reading.json) | توقّع حصاد 30 كغ = 30,000 غرام | [الصورة](screenshots/agriculture-single.png) |
-| المواصلات | [القراءة](inputs/transportation/reading.json) | 120 ثانية تأخير = دقيقتان | [الصورة](screenshots/transportation-single.png) |
+| الصحة | [القراءة](inputs/healthcare/reading.json) | 4 أسرّة متاحة، وبعد حجز سرير يتبقى 3 | [الرفع](screenshots/v71-healthcare-upload.png) · [دليل المعلّم](screenshots/v71-healthcare-teacher.png) |
+| الطوارئ | [القراءة](inputs/emergency/reading.json) | مرجع الموافقة APR-DEMO-01، وقرار الرفض عند غياب الموافقة | [الرفع](screenshots/v71-emergency-upload.png) · [دليل المعلّم](screenshots/v71-emergency-teacher.png) |
+| الزراعة | [القراءة](inputs/agriculture/reading.json) | توقّع حصاد 30 كغ = 30,000 غرام | [الرفع](screenshots/v71-agriculture-upload.png) · [دليل المعلّم](screenshots/v71-agriculture-teacher.png) |
+| المواصلات | [القراءة](inputs/transportation/reading.json) | 120 ثانية تأخير = دقيقتان | [الرفع](screenshots/v71-transportation-upload.png) · [دليل المعلّم](screenshots/v71-transportation-teacher.png) |
 
 [تصفّح تقرير التجارب المصوّر](RESULTS.md) أو [افتح سجل النتائج بصيغة JSON](results.json).
 
