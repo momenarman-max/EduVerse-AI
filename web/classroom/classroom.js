@@ -5,10 +5,11 @@ document.querySelector('header .user').replaceWith(profileButton);
 profileButton.onclick=()=>askName();
 function askName(resume){
   show('دخول الطالب',false);
-  el('p','اكتب الاسم الذي سيظهر للمعلّم مع إجاباتك. يمكنك استخدام اسم مستعار.');
-  const form=el('form',''), label=make(form,'label','اسم الطالب'), input=make(label,'input');
+  el('p','يظهر هذا الرمز للمعلّم مع إجاباتك. احتفظ به أو اختر رمزًا مستعارًا آخر، وتجنّب كتابة اسمك الحقيقي.');
+  const form=el('form',''), label=make(form,'label','رمز العرض'), input=make(label,'input');
+  input.value='S-'+crypto.randomUUID().slice(0,8).toUpperCase();
   input.maxLength=60;input.required=true;input.autocomplete='off';input.autofocus=true;
-  make(form,'button','ابدأ باسمي').className='primary-login';
+  make(form,'button','ابدأ بهذا الرمز').className='primary-login';
   const recover=make(form,'details');make(recover,'summary','استرجاع حسابي من جهاز آخر');
   const secret=make(make(recover,'label','رمز الاسترجاع الخاص'),'input');secret.dir='ltr';secret.maxLength=22;secret.autocomplete='off';
   if(learner){const own=el('details','');make(own,'summary','رمزي الخاص للانتقال إلى جهاز آخر');make(own,'p','احتفظ بهذا الرمز لنفسك. يفتح محاولاتك من جهاز آخر.');make(own,'code',recoveryCode(learner.token)).translate=false}

@@ -7,11 +7,19 @@ import {execFileSync} from 'node:child_process';
 import {localBucket} from '../dev.mjs';
 execFileSync(process.execPath,['build.mjs'],{env:{...process.env,TEACHER_OWNER_EMAIL:'owner@example.test'}});
 const worker=(await import('../dist/server/index.js')).default;
-const base='http://127.0.0.1:4173',owner={'oai-authenticated-user-id':'t1','oai-authenticated-user-email':'owner@example.test'},guest={'oai-authenticated-user-id':'t2','oai-authenticated-user-email':'t2@example.test'};
+const gatewaySecret=crypto.randomUUID();
+const gateway={'x-eduverse-gateway-key':gatewaySecret};
+const base='http://127.0.0.1:4173',owner={...gateway,'oai-authenticated-user-id':'t1','oai-authenticated-user-email':'owner@example.test'},guest={...gateway,'oai-authenticated-user-id':'t2','oai-authenticated-user-email':'t2@example.test'};
 test('API responses, room isolation and write limits',async t=>{
   const dir=mkdtempSync(join(tmpdir(),'eduverse-test-'));t.after(()=>rmSync(dir,{force:true,recursive:true}));
-  const env={BUCKET:localBucket(dir)};
+  const env={BUCKET:localBucket(dir),TEACHER_GATEWAY_SECRET:gatewaySecret};
   const req=(url,method='GET',headers={},body)=>worker.fetch(new Request(base+url,{method,headers:{origin:base,...headers},body:body===undefined?undefined:typeof body==='string'?body:JSON.stringify(body)}),env);
+  for(const proof of [undefined,'incorrect']) {
+    const identityHeaders={...owner};
+    delete identityHeaders['x-eduverse-gateway-key'];
+    if(proof)identityHeaders['x-eduverse-gateway-key']=proof;
+    assert.equal((await req('/api/teachers','GET',identityHeaders)).status,403);
+  }
   const list=()=>req('/api/sessions?action=list','GET',guest);
   assert.equal((await list()).status,403);
   assert.equal((await req('/api/teachers','POST',owner,{action:'grant',email:guest['oai-authenticated-user-email']})).status,200);
@@ -30,9 +38,22 @@ test('API responses, room isolation and write limits',async t=>{
   const limit=await req('/api/attempt','POST',learner,answer);assert.equal(limit.status,429);assert.ok(Number(limit.headers.get('retry-after'))>0);
 });
 
+test('runtime owner and the managed Sites origin are deployment-specific',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'eduverse-ingress-'));
+  t.after(()=>rmSync(dir,{force:true,recursive:true}));
+  const env={BUCKET:localBucket(dir),EDUVERSE_SITES_ORIGIN:'https://example.chatgpt.site',TEACHER_OWNER_EMAIL:'runtime@example.test'};
+  const access=(origin,email,config)=>worker.fetch(new Request(origin+'/api/teachers',{
+    headers:{'oai-authenticated-user-id':'fixture-teacher','oai-authenticated-user-email':email}
+  }),config);
+  assert.equal((await access(env.EDUVERSE_SITES_ORIGIN,env.TEACHER_OWNER_EMAIL,env)).status,200);
+  assert.equal((await access(env.EDUVERSE_SITES_ORIGIN,'owner@example.test',env)).status,403);
+  assert.equal((await access(base,env.TEACHER_OWNER_EMAIL,env)).status,403);
+  assert.equal((await access(env.EDUVERSE_SITES_ORIGIN,env.TEACHER_OWNER_EMAIL,{BUCKET:env.BUCKET})).status,403);
+});
+
 test('a scheduled water task retains its exact readings through correction and a second check',async t=>{
   const dir=mkdtempSync(join(tmpdir(),'eduverse-recall-'));t.after(()=>rmSync(dir,{force:true,recursive:true}));
-  const env={BUCKET:localBucket(dir)},token=crypto.randomUUID(),student=Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))).toString('hex');
+  const env={BUCKET:localBucket(dir),TEACHER_GATEWAY_SECRET:gatewaySecret},token=crypto.randomUUID(),student=Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))).toString('hex');
   await env.BUCKET.put('class/'+student+'/water','{}');
   const teacherQuery='?class&activity=water&student='+student,studentQuery='?activity=water';
   async function call(query,method,body){

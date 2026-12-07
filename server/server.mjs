@@ -1,6 +1,6 @@
 const activities = new Set(['shelter','water','waste','health','crisis','energy']);
 const json = (data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
-export default {async fetch(request,env){return secureResponse(await serve(request,env))}};
+export default {async fetch(request,env){return secureResponse(await serve(await gatewayRequest(request,env),env))}};
 async function serve(request,env){
   const url=new URL(request.url), path=url.pathname;
   if(path==='/health'||path.startsWith('/api/education/hub/'))return educationIntegration(request,url,env);

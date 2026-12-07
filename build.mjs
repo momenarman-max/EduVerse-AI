@@ -76,6 +76,7 @@ const server = [
   'server/energy-follow-server.js',
   'web/shared/signals.js',
   'web/shared/reading-rules.js',
+  'server/storage-pages.js',
   'server/practice-server.js',
   'server/power-project-server.js',
   'web/shared/lab-rules.js',

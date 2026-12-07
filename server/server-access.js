@@ -1,6 +1,38 @@
+const ownerRequests = new WeakSet();
+
+// Every route receives identity only after it crosses a configured ingress.
+async function gatewayRequest(request, env) {
+  const headers = new Headers(request.headers);
+  const proof = headers.get('x-eduverse-gateway-key');
+  headers.delete('x-eduverse-gateway-key');
+  const identity = headers.has('oai-authenticated-user-id') || headers.has('oai-authenticated-user-email');
+  if (!identity && proof === null) return request;
+
+  const url = new URL(request.url);
+  const viaSites = url.protocol === 'https:' && url.hostname.endsWith('.chatgpt.site') &&
+    url.origin === env.EDUVERSE_SITES_ORIGIN;
+  let trusted = viaSites;
+  if (!trusted && proof && typeof env.TEACHER_GATEWAY_SECRET === 'string' && env.TEACHER_GATEWAY_SECRET.length >= 32) {
+    // Compare fixed-size digests rather than short-circuiting on a secret prefix.
+    const [received, expected] = await Promise.all([proof, env.TEACHER_GATEWAY_SECRET].map(digestKey));
+    let difference = 0;
+    for (let i = 0; i < expected.length; i++) difference |= expected.charCodeAt(i) ^ received.charCodeAt(i);
+    trusted = difference === 0;
+  }
+  if (!trusted) {
+    headers.delete('oai-authenticated-user-id');
+    headers.delete('oai-authenticated-user-email');
+  }
+  const forwarded = new Request(request, {headers});
+  const owner = (env.TEACHER_OWNER_EMAIL ?? teacherOwnerEmail).trim().toLowerCase();
+  if (trusted && owner && headers.get('oai-authenticated-user-id') &&
+      headers.get('oai-authenticated-user-email')?.toLowerCase() === owner) {
+    ownerRequests.add(forwarded);
+  }
+  return forwarded;
+}
 function siteOwner(req){
-  const email=req.headers.get('oai-authenticated-user-email')?.toLowerCase();
-  return Boolean(req.headers.get('oai-authenticated-user-id')&&email&&teacherOwnerEmail&&email===teacherOwnerEmail);
+  return ownerRequests.has(req);
 }
 async function digestKey(value){
   const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));

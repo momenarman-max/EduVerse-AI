@@ -8,16 +8,12 @@ const recallTasks={
 };
 const waterRepair={prompt:'حديقة الزيتون تستهلك ٣٠٠ لتر وتوفّر ٣٠٪. حديقة الورد تستهلك ٨٠٠ لتر وتوفّر ١٥٪. كم لترًا توفّر كل حديقة؟ اختر الأكبر واشرح.',labels:['الزيتون','الورد'],values:[90,120],choice:1};
 async function recallSummary(bucket){
-  const rows=[];let cursor;
-  do{
-    const page=await bucket.list({prefix:'recall/',cursor,include:['customMetadata']});
-    for(const o of page.objects){
+  const rows=[];
+  for await(const o of storageObjects(bucket,{prefix:'recall/',include:['customMetadata']})){
       const [,student,activity]=o.key.split('/');
       const meta=o.customMetadata?.stages==='1'?o.customMetadata:await (await bucket.get(o.key))?.json();
       if(meta)rows.push({student,activity,status:meta.status,due:Number(meta.due),repair:meta.repair?.status||meta.repair,recheck:meta.recheck?.status||meta.recheck,recheckDue:Number(meta.recheck?.due||meta.recheckDue||0)});
-    }
-    cursor=page.truncated?page.cursor:undefined;
-  }while(cursor);
+  }
   return json(rows);
 }
 const waterCheck={prompt:'حديقة الزيتون تستهلك ٩٠٠ لتر وتوفّر ١٢٪. حديقة الورد تستهلك ٤٠٠ لتر وتوفّر ٢٤٪. كم لترًا توفّر كل حديقة؟ اختر الحديقة التي توفّر أكثر وفسّر اختيارك.',labels:waterRepair.labels,values:[108,96],choice:0};

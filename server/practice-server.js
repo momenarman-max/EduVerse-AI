@@ -95,10 +95,8 @@ function question(id){
   return {id,activity,error,prompt,choices,parent,hint:parent?secondRound[parent].hint:undefined};
 }
 async function listPractice(bucket,prefix){
-  let cursor;const records=[];
-  do{
-    const page=await bucket.list({prefix,cursor,include:['customMetadata']});
-    for(const obj of page.objects){
+  const records=[];
+  for await(const obj of storageObjects(bucket,{prefix,include:['customMetadata']})){
       const [,student,id]=obj.key.split('/');
       const m=obj.customMetadata,base=question(id);
       let q=m.readings&&base.comparison?independentExercise(base,student,JSON.parse(m.readings)):m.variant==='v1'?independentExercise(base,student):base;
@@ -109,9 +107,7 @@ async function listPractice(bucket,prefix){
       }
       const answerText=q.independent?Number(m.answer).toLocaleString('ar-EG')+' كغ':q.choices[Number(m.answer)];
       records.push({...q,student,name:decodeURIComponent(m.name),status:m.status,hint:m.hint?decodeURIComponent(m.hint):q.hint,answerText:m.answer!==undefined?answerText:undefined});
-    }
-    cursor=page.truncated?page.cursor:undefined;
-  }while(cursor);
+  }
   const completed=new Set(records.filter(r=>r.independent).map(r=>r.student));
   for(const r of records.filter(r=>r.id===independentSort.parent&&r.status==='improved'&&!completed.has(r.student))){
     records.push({...independentExercise(independentSort,r.student),student:r.student,name:r.name,status:'pending'});

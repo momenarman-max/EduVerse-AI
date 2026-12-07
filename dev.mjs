@@ -32,7 +32,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const root=fileURLToPath(new URL('.',import.meta.url)),url='http://127.0.0.1:'+port,session=randomUUID();
   execFileSync(process.execPath,['build.mjs'],{cwd:root,env:{...process.env,TEACHER_OWNER_EMAIL:owner},stdio:'inherit'});
   const worker=(await import(new URL('./dist/server/index.js',import.meta.url))).default;
-  const env={BUCKET:localBucket(process.env.DEV_DATA_DIR||join(tmpdir(),'eduverse-dev-'+createHash('sha256').update(root).digest('hex').slice(0,12))),LOCAL_ASSETS:path=>readFileSync(join(root,'web',path.slice(1)))};
+  const env={TEACHER_GATEWAY_SECRET:randomUUID(),BUCKET:localBucket(process.env.DEV_DATA_DIR||join(tmpdir(),'eduverse-dev-'+createHash('sha256').update(root).digest('hex').slice(0,12))),LOCAL_ASSETS:path=>readFileSync(join(root,'web',path.slice(1)))};
   // Optional provider credentials stay in the local Worker runtime.
   for(const key of ['OPENAI_API_KEY','WATER_HINT_MODEL','HUB_URL','HUB_API_KEY','EDUCATION_TEST_CLOCK','EDUCATION_MAX_AGE_SECONDS']){
     if(process.env[key])env[key]=process.env[key];
@@ -45,9 +45,10 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
         res.writeHead(303,{Location:'/?view=class','Set-Cookie':'eduverse-dev='+session+'; HttpOnly; SameSite=Strict; Path=/'}).end();return;
       }
       const headers=new Headers(req.headers);
-      for(const key of [...headers.keys()])if(key.startsWith('oai-')||key==='cf-connecting-ip')headers.delete(key);
+      for(const key of [...headers.keys()])if(key.startsWith('oai-')||key==='cf-connecting-ip'||key==='x-eduverse-gateway-key')headers.delete(key);
       headers.set('cf-connecting-ip',req.socket.remoteAddress||'local');
       if((req.headers.cookie||'').split(/;\s*/).includes('eduverse-dev='+session)){
+        headers.set('x-eduverse-gateway-key',env.TEACHER_GATEWAY_SECRET);
         headers.set('oai-authenticated-user-email',owner);headers.set('oai-authenticated-user-id','local-owner');
       }
       const parts=[];let length=0;for await(const ch of req){length+=ch.length;if(length>1024*1024){res.writeHead(413).end();return}parts.push(ch)}

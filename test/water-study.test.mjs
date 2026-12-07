@@ -9,19 +9,20 @@ import {localBucket} from '../dev.mjs';
 function studyHarness(t){
   const dir=mkdtempSync(join(tmpdir(),'water-study-'));
   t.after(()=>rmSync(dir,{force:true,recursive:true}));
-  const env={BUCKET:localBucket(dir)};
+  const env={BUCKET:localBucket(dir),TEACHER_GATEWAY_SECRET:crypto.randomUUID()};
   let now=Date.UTC(2026,10,1);
-  const context=vm.createContext({crypto,TextEncoder,Date:{now:()=>now},
+  const context=vm.createContext({crypto,TextEncoder,Headers,Request,URL,Date:{now:()=>now},
     json:(data,status=200)=>Response.json(data,{status}),teacherOwnerEmail:'study@example.test',
     waterHintDashboard:async()=>[],waterHintPurge:async()=>{},waterHintForAttempt:async()=>null});
   for(const name of ['web/shared/reading-rules.js','server/server-access.js','web/shared/water-study-rules.js','server/water-study-server.js'])
     vm.runInContext(readFileSync(new URL('../'+name,import.meta.url),'utf8'),context);
-  const origin='http://localhost',owner={'oai-authenticated-user-email':'study@example.test','oai-authenticated-user-id':'teacher-a'};
+  const origin='http://localhost',owner={'x-eduverse-gateway-key':env.TEACHER_GATEWAY_SECRET,'oai-authenticated-user-email':'study@example.test','oai-authenticated-user-id':'teacher-a'};
   async function api(action,headers={},body,id){
     const method=action==='delete'?'DELETE':body?'POST':'GET';
     const url=new URL('/api/water-study',origin);url.searchParams.set('action',action);
     if(id)url.searchParams.set('id',id);
-    return context.waterStudyRequest(new Request(url,{method,headers:{origin,...headers},body:body?JSON.stringify(body):undefined}),url,env);
+    const request=new Request(url,{method,headers:{origin,...headers},body:body?JSON.stringify(body):undefined});
+    return context.waterStudyRequest(await context.gatewayRequest(request,env),url,env);
   }
   return {api,env,owner,context,advance:ms=>{now+=ms}};
 }
@@ -53,7 +54,7 @@ test('school consent, teacher isolation, issued secrets and actual removal',asyn
   const saved=await (await env.BUCKET.get('water-pilot/v1/'+school.id)).text();
   assert.ok(!saved.includes(secret));
   assert.equal((await api('mine',{'X-Study-Code':secret.replace(/.$/,secret.endsWith('0')?'1':'0')})).status,403);
-  const other={'oai-authenticated-user-email':'other@example.test','oai-authenticated-user-id':'teacher-b'};
+  const other={'x-eduverse-gateway-key':env.TEACHER_GATEWAY_SECRET,'oai-authenticated-user-email':'other@example.test','oai-authenticated-user-id':'teacher-b'};
   await env.BUCKET.put('access/teachers/'+await context.digestKey('other@example.test'),JSON.stringify({id:'teacher-b'}));
   assert.deepEqual((await (await api('list',other)).json()).studies,[]);
   assert.equal((await api('review',other,null,school.id)).status,403);
