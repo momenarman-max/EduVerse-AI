@@ -50,7 +50,7 @@ assets['/education-v8.html'] = educationPage.replace(/<script>([\s\S]+?)<\/scrip
 // The offline page and its service worker keep a small, stable set of URLs.
 assets['/energy-task.html'] = readWeb('energy-task.html');
 const offlineScripts = [...assets['/energy-task.html'].matchAll(/<script src="\/?([^"]+)"><\/script>/g)].map(m => m[1]);
-for (const name of new Set([...offlineScripts, 'energy-offline-sw.js', 'paper.css'])) assets['/' + name] = readWeb(name);
+for (const name of new Set([...offlineScripts, 'energy-offline-sw.js', 'paper.css', 'water-field.html', 'water-field.js', 'water-delivery.js'])) assets['/' + name] = readWeb(name);
 if (existsSync('web/locales')) {
   for (const lang of ['en', 'uk']) assets['/locales/' + lang + '.json'] = readWeb('locales/' + lang + '.json');
 }

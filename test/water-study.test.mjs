@@ -108,3 +108,46 @@ test('comparable forms reverse the percentage shortcut in both groups; outcome u
   assert.equal((await mine(0)).stage,'done');
 });
 
+
+test('ten synthetic pupils across a week and class-only field evidence',async t=>{
+  const {api,owner,context,advance}=studyHarness(t);
+  const study=await (await api('create',owner,{consent:true,platform:6,usual:4})).json();
+  const roster=vm.runInContext('waterPilotExample',context);
+  function scripted(q,score){
+    const a=correct(q);
+    if(score===2)return {...a,choice:1-a.choice};
+    return score===0?{...rateError(q),choice:1-a.choice}:a;
+  }
+  const codes=new Map(study.codes.map(s=>[s.label,{'X-Study-Code':s.code}]));
+  for(const [label,group,before] of roster){
+    const h=codes.get(label);
+    const pre=await (await api('mine',h)).json();
+    let next=await (await api('answer',h,scripted(pre,before))).json();
+    if(group==='platform'){
+      next=await (await api('answer',h,scripted(next,0))).json();
+      await api('answer',h,correct(next));
+    }
+  }
+  const activity={id:crypto.randomUUID(),loss:12.1,share:33.3};
+  assert.equal((await api('field-answer',{},activity)).status,403);
+  assert.equal((await api('field-demo',{},activity)).status,200);
+  const h=codes.get('P01');
+  const sent=await (await api('field-answer',h,activity)).json();
+  assert.deepEqual(sent,{saved:true,score:2});
+  assert.equal((await (await api('field-answer',h,activity)).json()).duplicate,false);
+  assert.equal((await (await api('field-answer',h,{...activity,id:crypto.randomUUID(),loss:0})).json()).duplicate,true);
+  advance(7*day);
+  for(const [label,,,after] of roster){
+    if(after===null)continue;
+    const h=codes.get(label),q=await (await api('mine',h)).json();
+    assert.equal(q.stage,'post');
+    await api('answer',h,scripted(q,after));
+  }
+  const report=await (await api('review',owner,null,study.id)).json();
+  assert.equal(report.groups.platform.paired,5);
+  assert.equal(report.groups.usual.paired,3);
+  assert.equal(report.groups.platform.pairedGain,1.6);
+  assert.equal(report.groups.usual.pairedGain,1);
+  assert.equal(report.students.filter(s=>s.field).length,1);
+  assert.equal(report.students.find(s=>s.field).field.score,2);
+});

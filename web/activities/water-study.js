@@ -77,7 +77,7 @@ const waterStudy=(()=>{
     }else stageQuestion(host,state,submit);
   }
   function student(privateCode=''){
-    const host=screen('دخول تجربة المياه');make(host,'p','الصق الرمز الخاص الذي أعطاك إيّاه المعلّم. احتفظ به لمتابعة الأسبوع القادم، ولا تشاركه مع طالب آخر.');privacy(host);
+    const host=screen('دخول تجربة المياه');make(host,'p','الصق الرمز الخاص الذي أعطاك إيّاه المعلّم. احتفظ به لمتابعة الأسبوع القادم، ولا تشاركه مع طالب آخر.');privacy(host);fieldLink(host);
     const form=make(host,'form');form.className='study-form';
     const input=make(make(form,'label','رمز تجربتي الخاص'),'input');input.dir='ltr';input.type='password';input.required=true;input.maxLength=100;input.autocomplete='off';input.spellcheck=false;input.value=privateCode;
     const submit=make(form,'button','افتح تجربتي');submit.type='submit';
@@ -108,7 +108,35 @@ const waterStudy=(()=>{
     if(!student.pre)muted(host,'لم يسلّم الطالب الاختبار القبلي بعد.');
     const rec=make(host,'aside');rec.className='study-hint';make(rec,'strong','اقتراح للحصّة القادمة');make(rec,'p',recommendation(student));
   }
+  function skillChart(host,students){
+    const section=make(host,'section');make(section,'h3','لوحة مهارات الصف');
+    muted(section,'كل شريط يعدّ الطلاب الذين أخطأوا من بين الذين سلّموا في المرحلة المختارة.');
+    const phase=make(make(section,'label','مرحلة القياس'),'select');
+    for(const [value,label] of [['pre','قبل الحصّة'],['post','بعد أسبوع'],['field','نشاط المياه المنشورة']])make(phase,'option',label).value=value;
+    const chart=make(section,'div');chart.setAttribute('aria-live','polite');
+    function draw(){
+      chart.replaceChildren();
+      const field=phase.value==='field',attempts=students.map(s=>s[phase.value]).filter(Boolean);
+      if(!attempts.length){muted(chart,'لم تصل إجابات لهذه المرحلة بعد.');return}
+      const errors=field?[
+        ['حساب فاقد المياه',a=>!a.lossCorrect],
+        ['حساب نسبة الفاقد من التزويد',a=>!a.shareCorrect]
+      ]:[
+        ['تحويل النسبة إلى لترات',a=>a.values.some((v,i)=>v!==a.rows[i][0]*a.rows[i][1]/100)],
+        ['مقارنة الكميّتين',a=>{const [x,y]=a.rows.map(([litres,rate])=>litres*rate/100);return a.choice!==(x>y?0:1)}]
+      ];
+      for(const [label,missed] of errors){
+        const count=attempts.filter(missed).length,box=make(chart,'p');
+        make(box,'strong',label);box.append(document.createElement('br'));
+        const bar=make(box,'progress');bar.max=attempts.length;bar.value=count;bar.setAttribute('aria-label',cityLanguage.translated(label));
+        make(box,'span',' '+number(count)+' / '+number(attempts.length));
+        if(count>attempts.length/2)make(box,'small',' · '+cityLanguage.translated('أغلبية المُسلّمين'));
+      }
+    }
+    phase.onchange=draw;draw();
+  }
   function report(host,r){
+    skillChart(host,r.students);
     const body=table(host,'نتائج المجموعتين',['المؤشّر',groupNames.platform,groupNames.usual]);
     const fields=[['الرموز الموزّعة','count'],['سلّموا الاختبار القبلي','started'],['سلّموا المتابعة','completed'],['لديهم المحاولتان','paired'],['متوسط القبلي من ٣','preMean'],['متوسط البعدي من ٣','postMean'],['متوسط التغيّر للطلاب أنفسهم','pairedGain'],['حلّوا المتابعة باستقلالية','independent'],['متوسط زمن المتابعة بالثواني','postSeconds']];
     for(const [label,key] of fields)row(body,[label,...groups.map(g=>number(r.groups[g]?.[key]))]);
@@ -190,20 +218,24 @@ const waterStudy=(()=>{
       const rows=questions[stage==='retry'?'practice':stage];
       return studyGrade(rows,answer,now-seconds*1000,now);
     }
-    function sample(label,group,retained){
-      const pre=mark('pre',{values:[15,25],choice:1,reason:roses},40),post=mark('post',retained?{values:[120,100],choice:0,reason:byLitres}:{values:[120,100],choice:1,reason:roses},55);
-      const person={label,group,pre,post,example:true};
+    function exampleAnswer(stage,score){
+      const rows=questions[stage],values=rows.map(([litres,rate])=>litres*rate/100);
+      const winner=values[0]>values[1]?0:1;
+      return mark(stage,{values:score===0?rows.map(r=>r[1]):values,choice:score===3?winner:1-winner,reason:score===3?byLitres:roses},stage==='pre'?40:55);
+    }
+    const people=waterPilotExample.map(([label,group,before,after],i)=>{
+      const person={label,group,pre:exampleAnswer('pre',before),post:after===null?null:exampleAnswer('post',after),due:now,example:true};
       if(group==='platform'){
-        person.practice={...mark('practice',{values:[30,20],choice:0,reason:'اعتمدت على النسبة وحدها.'},50),hint:waterRuleHints.percent};
+        person.practice={...mark('practice',{values:[30,20],choice:0,reason:roses},50),hint:waterRuleHints.percent};
         person.retry=mark('retry',{values:[60,100],choice:1,reason:byLitres},35);
       }
+      person.field={lossCorrect:i%3!==0,shareCorrect:i%3===0};
       return person;
-    }
-    const people=[sample('P01','platform',true),sample('P02','platform',false),sample('U01','usual',true),{label:'U02',group:'usual',pre:mark('pre',{values:[90,75],choice:0,reason:byLitres},63),due:now+week,example:true}];
-    const own={label:'P03',group:'platform'},state={label:own.label,group:own.group,stage:'pre',rows:questions.pre};let start=0;
+    });
+    const own={label:'P07',group:'platform'},state={label:own.label,group:own.group,stage:'pre',rows:questions.pre};let start=0;
     const host=screen(demoTitle);
     function overview(){
-      host.replaceChildren();muted(host,'محاكاة تعليمية. الحالات والنتائج التالية أمثلة، ولا تمثّل تجربة ميدانية.');
+      host.replaceChildren();muted(host,'محاكاة صفّ من عشرة رموز. أكمل ثمانية القياس بعد أسبوع محاكى وغاب اثنان. الأرقام تعليمية.');
       make(host,'p','صحّح P01 وP02 الخطأ في الحصّة. بعد أسبوع قارن الأول باللترات، وعاد الثاني إلى اختيار النسبة الأعلى. افتح محاولات كل رمز لرؤية الفرق.');
       button(host,own.post?'إعادة تجربة الطالب':'جرّب دور الطالب',()=>{if(own.post){for(const k of stages)delete own[k];Object.assign(state,{stage:'pre',rows:questions.pre,hint:null})}start=Date.now();draw()});
       const students=own.pre?[...people,own]:people;
@@ -212,6 +244,8 @@ const waterStudy=(()=>{
         stats[g]=studyStats(students.filter(s=>s.group===g));
       }
       report(host,{groups:stats,students});guide(host);
+      make(host,'h3','مثال توضيحي لرأي معلّم');
+      make(host,'p','نصّ افتراضي للعرض. أخطأ سبعة من عشرة في تحويل النسبة إلى لترات قبل الحصّة. في الحصّة القادمة سأطلب من كل طالب حساب اللترات قبل أن يختار الحديقة.');
     }
     function draw(){
       learnerView(host,state,async a=>{
@@ -225,7 +259,11 @@ const waterStudy=(()=>{
     }
     if(openStudent){start=now;draw()}else overview();
   }
+  function fieldLink(host){
+    make(host,'a','نشاط بيانات المياه الحقيقية · متاح دون إنترنت').href='/water-field.html';
+  }
   function guide(host){
+    fieldLink(host);make(host,'br');
     const a=make(host,'a','دليل الحصّة للطباعة (PDF، بالعربية)');a.href='https://github.com/momenarman-max/EduVerse-AI/blob/main/docs/water-study/field-guide-ar.pdf';
   }
   document.addEventListener('DOMContentLoaded',()=>{

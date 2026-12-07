@@ -19,6 +19,12 @@ function studyGrade(rows,body,opened,now){
   const issue=score===3?'correct':percentageMistake?'percent':amounts<2?'calculation':'comparison';
   return {rows,values,choice,reason:reason.trim(),score,correct:score===3,issue,seconds:Math.max(0,Math.round((now-opened)/1000)),submitted:now};
 }
+// Scripted classroom for the public walkthrough. Scores encode the planned answers.
+const waterPilotExample=[
+  ['P01','platform',0,3],['P02','platform',0,2],['P03','platform',3,3],
+  ['P04','platform',0,3],['P05','platform',3,3],['P06','platform',0,null],
+  ['U01','usual',0,3],['U02','usual',3,3],['U03','usual',0,0],['U04','usual',0,null]
+];
 function studyStats(people){
   const started=people.filter(p=>p.pre),paired=started.filter(p=>p.post);
   const mean=(rows,read)=>rows.length?rows.reduce((sum,p)=>sum+read(p),0)/rows.length:null;

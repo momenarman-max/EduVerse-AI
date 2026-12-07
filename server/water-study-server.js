@@ -85,10 +85,10 @@ async function listWaterStudies(bucket,teacher,now){
   return json({studies:rows.sort((a,b)=>b.created-a.created)});
 }
 async function waterStudyRequest(req,url,env){
-  const bucket=env.BUCKET,action=url.searchParams.get('action'),method={create:'POST',list:'GET',review:'GET',delete:'DELETE',mine:'GET',answer:'POST','hint-review':'POST'}[action];
+  const bucket=env.BUCKET,action=url.searchParams.get('action'),method={create:'POST',list:'GET',review:'GET',delete:'DELETE',mine:'GET',answer:'POST','hint-review':'POST','field-answer':'POST','field-demo':'POST'}[action];
   if(!method||req.method!==method)return json({},405);
   if(method!=='GET'&&req.headers.get('Origin')!==url.origin)return json({},403);
-  const teacherAction=action!=='mine'&&action!=='answer';
+  const teacherAction=!['mine','answer','field-answer','field-demo'].includes(action);
   const teacher=teacherAction?await teacherRole(req,bucket):null;
   if(teacherAction&&!teacher)return json({},403);
   let body={};
@@ -96,6 +96,14 @@ async function waterStudyRequest(req,url,env){
     const raw=await req.text();if(raw.length>3500)return json({},413);
     try{body=JSON.parse(raw)}catch{return json({},400)}
     if(!body||typeof body!=='object'||Array.isArray(body))return json({},400);
+  }
+  let field;
+  if(action==='field-answer'||action==='field-demo'){
+    if(typeof body.id!=='string'||!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(body.id)||
+        ![body.loss,body.share].every(n=>Number.isFinite(n)&&n>=0&&n<1000000))return json({},400);
+    const lossCorrect=body.loss===12.1,shareCorrect=body.share===33.3;
+    field={id:body.id,loss:body.loss,share:body.share,lossCorrect,shareCorrect,score:Number(lossCorrect)+Number(shareCorrect)};
+    if(action==='field-demo')return json({saved:true,score:field.score,demo:true});
   }
   const code=(req.headers.get('X-Study-Code')||'').trim().toLowerCase();
   if(!teacherAction&&!/^\d{13}_[a-f0-9]{12}\.[a-f0-9]{16}$/.test(code))return json({},403);
@@ -132,11 +140,17 @@ async function waterStudyRequest(req,url,env){
       return response;
     }
     if(action==='review'){
-      const students=study.people.map(({label,group,due,pre,practice,retry,post})=>({label,group,due,pre,practice,retry,post}));
+      const students=study.people.map(({label,group,due,pre,practice,retry,post,field})=>({label,group,due,pre,practice,retry,post,field}));
       return json({...studySummary(study),students,hintPilot:study.hintPilot,hints:study.hintPilot?await waterHintDashboard(study,bucket):[],
         groups:{platform:studyStats(students.filter(p=>p.group==='platform')),usual:studyStats(students.filter(p=>p.group==='usual'))}});
     }
     const person=study.people.find(p=>p.key===token);if(!person)return json({},403);
+    if(action==='field-answer'){
+      if(person.field)return json({saved:true,score:person.field.score,duplicate:person.field.id!==field.id});
+      person.field=field;
+      if(await bucket.put(key,JSON.stringify(study),{onlyIf:{etagMatches:entry.etag},customMetadata:entry.customMetadata}))return json({saved:true,score:field.score});
+      continue;
+    }
     const stage=studyStage(person,time);
     if(action==='answer'){
       // Network replay returns the current stage without overwriting the first answer.
