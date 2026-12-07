@@ -1,0 +1,112 @@
+{
+  "origin": "https://madinati-city-learning-lab.wael2yasser3.chatgpt.site",
+  "started": "2026-12-07T09:02:15.179Z",
+  "testedLocalCommit": "5b2f60911518e6c324da68674b2b69575f2677f1",
+  "source": "Education fixtures, browser file playback",
+  "runs": [
+    {
+      "relationship": "R24",
+      "file": "integration/review/r24-accepted.json",
+      "sha256": "1a8fc38bc17c18baa4b0b4b10cf6183d36e20f2c58e77733ed2330530a52cced",
+      "schema": "3.0",
+      "messageIds": [
+        "bbd348eb-9ccf-42b4-970e-f6a9bf48e6e8",
+        "09b4d10f-54b7-44a0-ab42-908c74cded17"
+      ],
+      "correlation": "088e913b-ebf7-44f8-9ce6-991cd59dbf20",
+      "readings": "40 kg\nSimulated observation · FIX-LEARN-01\nWASTE-CLASS-1 · organic\n2026-12-04T09:00:00+02:00 → 2026-12-04T10:00:00+02:00\n67 kg\nSimulated observation · FIX-LEARN-01\nWASTE-CLASS-2 · organic\n2026-12-05T09:00:00+02:00 → 2026-12-05T10:00:00+02:00",
+      "notice": "Readings passed validation.",
+      "questions": [
+        {
+          "question": "How much did the reading increase? (kg)",
+          "submitted": 27
+        },
+        {
+          "question": "What is the increase as a percentage of the first reading? (%)",
+          "submitted": 67.5
+        },
+        {
+          "question": "New practice readings (80 → 100 kg). What is the increase as a percentage of the first reading? (%)",
+          "submitted": 25
+        }
+      ],
+      "trace": [
+        "11:02:15 AM · ED1 → ED2 → ED3",
+        "11:02:16 AM · ED3 → ED4",
+        "11:02:16 AM · ED3 → ED4",
+        "11:02:16 AM · ED4 → ED5"
+      ],
+      "assessment": "3Recorded attempts1Hints recordedCorrectIndependent check",
+      "rejection": "FieldFirst readingSecond readingweight_kg40—Use the measurement field and unit in the sector contract.",
+      "negativeCase": "integration/review/r24-rejected.json"
+    },
+    {
+      "relationship": "R15",
+      "file": "integration/fixtures/energy.consumption.summary.json",
+      "sha256": "c284e7400b2aec754ba53ab1112d3354427852a996dbc333b18058f599bd9a64",
+      "schema": "3.0",
+      "messageIds": [
+        "5c291752-f452-4d44-abe0-1f0455b180ff",
+        "c51fcffd-0b28-4dd1-bf51-7511b367e4b5"
+      ],
+      "correlation": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+      "readings": "100 kWh\nSimulated observation · FIX-LEARN-01\nENERGY-DEMO-01 · SCHOOL-DEMO\n2026-12-04T09:00:00+02:00 → 2026-12-04T10:00:00+02:00\n120 kWh\nSimulated observation · FIX-LEARN-01\nENERGY-DEMO-02 · SCHOOL-DEMO\n2026-12-05T09:00:00+02:00 → 2026-12-05T10:00:00+02:00",
+      "notice": "Readings passed validation.",
+      "questions": [
+        {
+          "question": "How much did the reading increase? (kWh)",
+          "submitted": 20
+        },
+        {
+          "question": "What is the increase as a percentage of the first reading? (%)",
+          "submitted": 20
+        },
+        {
+          "question": "New practice readings (80 → 112 kWh). What is the increase as a percentage of the first reading? (%)",
+          "submitted": 40
+        }
+      ],
+      "trace": [
+        "11:02:16 AM · ED1 → ED2 → ED3",
+        "11:02:17 AM · ED3 → ED4",
+        "11:02:17 AM · ED3 → ED4",
+        "11:02:17 AM · ED4 → ED5"
+      ],
+      "assessment": "3Recorded attempts1Hints recordedCorrectIndependent check",
+      "returnMessage": {
+        "schema_version": "3.0",
+        "message_id": "e1763e97-ec5c-4c79-866b-73f72c11f81d",
+        "message_type": "event",
+        "source_module": "education",
+        "source_agent_id": "education.city-data",
+        "target_module": "energy",
+        "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+        "timestamp": "2026-12-07T09:02:17.259Z",
+        "simulated": true,
+        "scenario_id": "SCN-energy-learning",
+        "payload": {
+          "facility_group": "SCHOOL-DEMO",
+          "window_start": "2026-12-05T08:00:00.000Z",
+          "window_end": "2026-12-05T08:52:00.000Z",
+          "schedule_label": "class session",
+          "source_ref": "FIX-MAP-01"
+        },
+        "relationship_id": "R15",
+        "event_type": "education.facility.context"
+      },
+      "rejection": "FieldFirst readingSecond readingenergy_kwh100—Use the measurement field and unit in the sector contract.",
+      "negativeCase": "Same Education pair, replacing energy_kwh:120 with energy_wh:120000 on the second event (file playback only)."
+    }
+  ],
+  "educationHealth": {
+    "path": "/health",
+    "status": 503,
+    "code": "SERVICE_UNAVAILABLE"
+  },
+  "partnerEvidence": {
+    "wasteExport": null,
+    "energyExport": null,
+    "hubReceipt": null,
+    "energyReceipt": null
+  }
+}

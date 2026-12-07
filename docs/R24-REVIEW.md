@@ -67,6 +67,8 @@ The homepage link, both downloads, their JSON contents, the three failure paths,
 
 The 13 repository tests passed, including the local mock-Hub integration suite. The deployed `GET /health` returned **503 SERVICE_UNAVAILABLE** on 6 December. No live Hub exchange or Waste-side delivery acknowledgement was observed.
 
+[7 December · R24 and R15 recipient replay, event IDs and outstanding partner receipts](../integration/evidence/r24-r15-trace.md)
+
 ## Contract decision and joint run
 
 Page 2 of the supplied **01_Shared_Technical_Reference.pdf** specifies the exact string `"3.0"` for this baseline. Page 8 lists the Phase 1 R24 event. Page 3 of both **07_Waste.pdf** and **09_Education.pdf** identifies B5 → ED1, `waste.coordination` → `education.city-data`, event `waste.collection.summary`. The student integration guide describes the pack as a Management proposal and assigns publication of Hub access and fixture IDs to Management. The review note mentions 1.0. Education currently validates 3.0; Management’s release decision is still required. [Implemented schemas](../integration/contracts.json) · [Cross-sector contract checks](../integration/evidence/partner-contracts.md)
