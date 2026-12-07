@@ -8,6 +8,16 @@ EduVerse-AI is a trilingual smart education platform set in Hebron, Palestine. S
 
 **[افتح رحلة الوكلاء وجرّب «اعرض قصة لينا»](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/#agents)** لتتابع مثال فرز النفايات من بيانات الفريق إلى نتيجة المعلّم. ومن «استكشف الأنشطة» يمكنك تجربة المظلّة والمياه والنفايات والصحة والأزمات والطاقة. تتوفر الواجهة بالعربية والإنجليزية والأوكرانية.
 
+## الوضع الداكن في النسخة 75
+
+اختر «مظهر داكن» ثم افتح [رحلة الوكلاء وقصة لينا](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/index.html#agents) أو [إعداد خطة المؤسسة](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/index.html#hebron). هذه اللقطات من الموقع المنشور. اضغط على صورة لفتحها بالحجم الكامل، أو اتبع [خطوات إعادة التجربة في التقرير](docs/EDUCATION-READINESS.md#dark-mode-v75).
+
+| الواجهة | الكمبيوتر | محاكاة الموبايل |
+| --- | --- | --- |
+| بطاقات الوكلاء | [<img src="docs/screenshots/v75/agents-desktop.png" alt="بطاقات الوكلاء على الكمبيوتر" width="280">](docs/screenshots/v75/agents-desktop.png) | [<img src="docs/screenshots/v75/agents-mobile.png" alt="بطاقات الوكلاء على عرض الموبايل" width="114">](docs/screenshots/v75/agents-mobile.png) |
+| قصة لينا | [<img src="docs/screenshots/v75/lina-desktop.png" alt="قصة لينا على الكمبيوتر" width="280">](docs/screenshots/v75/lina-desktop.png) | [<img src="docs/screenshots/v75/lina-mobile.png" alt="قصة لينا على عرض الموبايل" width="114">](docs/screenshots/v75/lina-mobile.png) |
+| قائمة «درس نظري» | [<img src="docs/screenshots/v75/lesson-type-desktop.png" alt="قائمة «درس نظري» على الكمبيوتر" width="280">](docs/screenshots/v75/lesson-type-desktop.png) | [<img src="docs/screenshots/v75/lesson-type-mobile.png" alt="قائمة «درس نظري» على عرض الموبايل" width="114">](docs/screenshots/v75/lesson-type-mobile.png) |
+
 ## دليل المستودع
 
 **جاهزية النسخة 74.** يشمل [سجلّ فحص التعليم](docs/EDUCATION-READINESS.md) نتائج القطاعات السبعة واللغات الثلاث، والدروس التسعة، ومسار اللجنة، والعمل دون اتصال، والتحقّق من رسالة الطاقة عبر مركز المحاكاة. [افتح المختبر المنشور](https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/education-v8.html).
