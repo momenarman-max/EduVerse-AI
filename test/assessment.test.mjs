@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
 const context=vm.createContext({});
-for(const filename of ['signals.js','reading-rules.js','server/practice-server.js','lab-rules.js','server/room-practice-server.js'])vm.runInContext(readFileSync(new URL('../'+filename,import.meta.url),'utf8'),context);
+for(const filename of ['frontend/scripts/signals.js','frontend/scripts/reading-rules.js','server/practice-server.js','frontend/scripts/lab-rules.js','server/room-practice-server.js'])vm.runInContext(readFileSync(new URL('../'+filename,import.meta.url),'utf8'),context);
 const {assessSolo,assessExplanation,learnerReadings,comparisonFacts,scoreRoomSoloEnergy}=context;
 test('original comparison recognises evidence, final weight used as gain, and unclear reasoning',()=>{
   assert.equal(assessExplanation('زاد الورق ٣٠، زاد الزجاج ١٠، وزن الزجاج النهائي ٩٠').kind,'supported');

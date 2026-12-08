@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
 const rules=vm.createContext({});
-for(const file of ['hebron-rules.js','lab-rules.js','server/storage-pages.js']){
+for(const file of ['frontend/scripts/hebron-rules.js','frontend/scripts/lab-rules.js','server/storage-pages.js']){
   vm.runInContext(readFileSync(new URL('../'+file,import.meta.url),'utf8'),rules);
 }
 

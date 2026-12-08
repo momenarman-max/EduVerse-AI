@@ -2,7 +2,13 @@ import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { transform } from 'esbuild';
 
-const read = filename => readFileSync(filename, 'utf8');
+// Public URLs stay at the site root while frontend sources are grouped by type.
+const frontendFolders = {html: 'pages', css: 'styles', js: 'scripts'};
+function read(filename) {
+  const extension = filename.split('.').pop();
+  const folder = !filename.includes('/') && frontendFolders[extension];
+  return readFileSync(folder ? `frontend/${folder}/${filename}` : filename, 'utf8');
+}
 const hash = content => createHash('sha256').update(content).digest('hex');
 const assets = {};
 let html = read('index.html');
