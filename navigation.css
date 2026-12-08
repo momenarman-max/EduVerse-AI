@@ -115,3 +115,8 @@ body:has(#directory) .step h3{color:var(--ink)}
 html[data-theme=dark] body:has(#directory) code{color:#b6dfca}
 html[data-theme=dark] body.landing .atlas-photo a{color:#27392e;background:#fffaf0}
 html:not([data-theme=dark]) body>header .language-picker{color:#526050}
+#institutionRoutes{margin-block:1rem 2rem;color:var(--route-ink)}
+#institutionRoutes nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.55rem}
+#institutionRoutes a{display:grid;gap:.2rem;padding:.7rem 1rem;background:var(--route-surface);color:var(--route-ink);border:1px solid var(--route-line);border-radius:.5rem;text-decoration:none}
+#institutionRoutes a span{color:var(--route-muted)}
+#institutionRoutes a:is(:hover,:focus-visible) strong{text-decoration:underline}

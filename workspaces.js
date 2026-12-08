@@ -14,7 +14,7 @@
    document.body.classList.toggle('landing',!city&&(!hash||hash==='home')&&!location.search);
    const teacher=hash==='teaching',catalog=hash==='lessons';
    get('student-space').hidden=city||teacher;get('city-space').hidden=!city;get('teaching-space').hidden=!teacher;
-   get('welcome').hidden=catalog;get('entryRoutes').hidden=catalog;get('lessons').hidden=!catalog;
+   get('welcome').hidden=catalog;get('entryRoutes').hidden=catalog;get('institutionRoutes').hidden=catalog;get('lessons').hidden=!catalog;
    if(city)get('city-route-hint').textContent={city:'اختر موقعًا على الخريطة لتشاهد كيف تتحوّل بياناته إلى سؤال للطلاب.',hebron:'تابع بلاغات المدينة، ثم راجع خطة المؤسسة وكيف يصل البديل التعليمي للطلاب.',agents:'تتبّع الطلب من فريق المدينة إلى المدرسة، ثم شاهد كيف يستفيد الطالب والمعلّم من الردّ.'}[hash];
    for(const [id,node] of Object.entries(sections))node.hidden=id!==hash;
    document.querySelectorAll('.workspace-nav a,.city-sections a').forEach(a=>{

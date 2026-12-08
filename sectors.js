@@ -39,8 +39,19 @@ const params=new URLSearchParams(location.search);
 const preferred=params.get('lang')||saved('citylab-language');
 const lang=codes.includes(preferred)?preferred:'ar';
 const local=values=>values[codes.indexOf(lang)];
-const sector=sectors.find(entry=>entry.module===params.get('sector'))||sectors[0];
-const scenario=sector.scenarios.includes(params.get('scenario'))?params.get('scenario'):sector.scenarios[0];
+// Institution names provide presentation contexts for the existing V3 cases.
+const cityLearning='SCN-city-learning';
+const institutionCases={
+ '26111016':[['water',cityLearning]], '26111066':[['transportation',cityLearning]],
+ hu:[['agriculture',marketScenario],['agriculture',cityLearning]],
+ ppu:[['energy','SCN-energy-learning']], smart:[['waste','SCN-waste-learning']],
+ qou:[['healthcare',cityLearning],['emergency',cityLearning]]
+};
+const institution=params.get('institution');
+const assigned=Object.hasOwn(institutionCases,institution)?institutionCases[institution]:null;
+const selected=assigned?.find(([m,s])=>m===params.get('sector')&&s===params.get('scenario'))||assigned?.[0];
+const sector=sectors.find(entry=>entry.module===(selected?.[0]||params.get('sector')))||sectors[0];
+const scenario=selected?.[1]||(sector.scenarios.includes(params.get('scenario'))?params.get('scenario'):sector.scenarios[0]);
 function topicFor(entry){return topics.find(([key])=>key.split('.')[0]===entry.module)}
 function caseURL(page,entry,id,mode){
   const query=new URLSearchParams({sector:entry.module,scenario:id,lang});
@@ -254,52 +265,41 @@ async function loadCaseEvidence(){
 evidencePanel.addEventListener('toggle',loadCaseEvidence);
 if(location.hash==='#caseEvidence')evidencePanel.open=true;
 
-// The figures below belong to the exercise, never to an institution's real accounts.
 {
- const picker=get('institutionChoice'),answer=get('institutionAnswer'),result=get('institutionResult');
- const cases={
-  hu:['agriculture','توزيع المحصول','حصد فريق الزراعة في المحاكاة 180 كغم من الخضار. احتفظ بـ60 كغم للتدريب. كم كيلوغرامًا يتبقّى للتوزيع؟',120,'اطرح الكتلة المحجوزة من المحصول.'],
-  ppu:['energy','اختيار زمن تشغيل المختبر','يشغّل فريق الهندسة جهازًا قدرته 3 كيلوواط لمدة 4 ساعات. كم كيلوواط ساعة يطلب من فريق الطاقة؟',12,'اضرب القدرة في زمن التشغيل.'],
-  smart:['waste','قياس أثر الفرز الرقمي','يسجّل نموذج الفرز 45 كغم من الورق هذا الأسبوع مقابل 30 في الأسبوع السابق. كم كيلوغرامًا زادت الكمية؟',15,'احسب الفرق بين الوزنين.'],
-  qou:['transportation','تنسيق موعد اللقاء','تصل الحافلة في المحاكاة الساعة 9:18 ويبدأ اللقاء الساعة 9:30. كم دقيقة تتاح للطلبة قبل اللقاء؟',12,'احسب الفرق بين الدقيقتين في الساعة نفسها.'],
-  '26111016':['water','فريق العلوم ومياه الري','لدى فريق العلوم 240 لترًا في نموذج حديقة المدرسة. خصّص ربع الكمية للريّ. كم لترًا سيستخدم؟',60,'اقسم كمية المياه على أربعة.'],
-  '26111066':['transportation','مقارنة زمن الوصول','قاس فريق الصف زمن رحلة تجريبية قبل تغيير المسار وبعده: 32 دقيقة ثم 24 دقيقة. كم دقيقة وفّر المسار الجديد؟',8,'اطرح زمن الرحلة الجديدة من زمن الرحلة الأولى.']
- };
- const exchange={
-  hu:['الزراعة يرسل كشف الحصاد ويطلب الكمية المتاحة لسوق التدريب.','يتاح للسوق 120 كغم بعد حجز حصة التدريب.','أدرج فريق الزراعة 120 كغم في كشف التوزيع التجريبي.'],
-  ppu:['الطاقة يطلب تقدير استهلاك تجربة هندسية قبل حجز فترة التشغيل.','نطلب تخصيص 12 كيلوواط ساعة للتجربة.','سجّل فريق الطاقة طلب المختبر لتخطيط الحمل خلال فترة التشغيل.'],
-  smart:['فريق التدوير يرسل وزني الورق من أسبوعين ويطلب تحديث خطة الجمع.','زاد الورق المفروز 15 كغم. نطلب مراعاة الزيادة في الجولة التالية.','أضاف فريق التدوير الزيادة إلى تقدير حمولة الجولة القادمة.'],
-  qou:['المواصلات يرسل موعد وصول الحافلة، والفرع يراجع ملاءمته لبدء اللقاء.','الفاصل 12 دقيقة. نوصي بالإبقاء على موعد اللقاء في هذا المثال.','سجّل منسّق النقل توافق موعد الوصول مع موعد اللقاء.'],
-  '26111016':['فريق المياه يرسل قراءة الخزان ويطلب من نادي العلوم تحديد حصة الحديقة.','نطلب تخصيص 60 لترًا لريّ الحديقة.','خصم فريق المياه الحصة من خطة الريّ التجريبية. المتبقّي 180 لترًا.'],
-  '26111066':['فريق المواصلات يرسل زمني رحلتين ويطلب من طلاب المدرسة مقارنة المسارين.','المسار الثاني يوفّر 8 دقائق. نقترح اختباره في رحلة أخرى.','أضاف فريق المواصلات المسار الثاني إلى جدول المقارنة للرحلة التالية.']
- };
- function resetExchange(){
-  get('partnerExchange').hidden=true;get('partnerReceipt').textContent='';
-  get('sendPartnerReply').disabled=false;
+ const picker=get('institutionChoice'),casePicker=get('institutionCase');
+ function visit(id,pair){
+  const url=new URL(location.href);
+  for(const key of ['institution','sector','scenario','activity'])url.searchParams.delete(key);
+  if(id){
+   const [module,scenarioId]=pair||institutionCases[id][0];
+   url.searchParams.set('institution',id);url.searchParams.set('sector',module);url.searchParams.set('scenario',scenarioId);
+  }
+  url.hash='institutions';location.assign(url);
  }
- function renderExercise(){
-  const [module,title,question]=cases[picker.value],entry=sectors.find(s=>s.module===module);
-  get('institutionTitle').textContent=picker.selectedOptions[0].textContent.split(' · 2')[0]+' — '+title;
-  resetExchange();get('partnerBrief').textContent=exchange[picker.value][0];
-  get('institutionQuestion').textContent=question;answer.value='';result.textContent='';
-  get('institutionSector').href=caseURL('sectors.html',entry,module==='agriculture'?marketScenario:entry.scenarios[0]);
+ picker.onchange=()=>visit(picker.value);
+ if(assigned){
+  picker.value=institution;
+  for(const [i,[module,id]] of assigned.entries()){
+   const entry=sectors.find(s=>s.module===module);
+   casePicker.add(new Option(caseFor(topicFor(entry)[0],id).heading[0],String(i)));
+  }
+  casePicker.value=String(assigned.indexOf(selected));
+  casePicker.onchange=()=>visit(institution,assigned[Number(casePicker.value)]);
+  get('institutions').open=true;get('institutionActivity').hidden=false;
+  get('institutionSource').textContent='09_Education.pdf · '+sector.route+' · '+scenario+' · '+key;
+  get('partnerBrief').textContent=item.reading[0];
+  const steps=[
+   ['ED1 · بيانات المدينة',item.reading[0]+' '+item.recovery[0]],
+   ['ED2 · المنهاج',item.lesson[0]],
+   ['ED3 · تصميم النشاط','يبني سؤال «'+item.heading[0]+'» ثم يقدّم تدريبًا ومحاولة مستقلة بأرقام أو حالة جديدة.'],
+   ['ED4 · الإرشاد','يربط تلميح التدريب بالسؤال ومحاولة الطالب. يمكن مراجعة سبب التلميح داخل النشاط.'],
+   ['ED5 · التقييم','يفحص الإجابة المستقلة ويسجّل دليل الفهم للمعلّم. '+item.outcome[0]]
+  ];
+  for(const [name,description] of steps){
+   const li=document.createElement('li'),label=document.createElement('strong'),detail=document.createElement('p');
+   label.textContent=name;detail.textContent=description;li.append(label,detail);get('institutionTrace').append(li);
+  }
+  get('institutionRun').onclick=()=>{openConsole('valid');get('console').scrollIntoView({block:'start'})};
  }
- const initial=params.get('institution');
- if(initial&&Array.from(picker.options).some(o=>o.value===initial))picker.value=initial;
- picker.onchange=()=>{renderExercise();const url=new URL(location.href);url.searchParams.set('institution',picker.value);url.hash='institutions';history.replaceState(history.state,'',url)};
- get('institutionActivity').onsubmit=e=>{
-  e.preventDefault();const [,title,,expected,hint]=cases[picker.value];
-  const input=answer.value.trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace('٫','.');
-  resetExchange();
-  const correct=/^\d+(\.\d+)?$/.test(input)&&Number(input)===expected;
-  get('partnerExchange').hidden=!correct;get('partnerDraft').textContent=exchange[picker.value][1];
-  result.textContent=correct?'إجابة صحيحة · '+title:'راجع حسابك. '+hint;
- };
- answer.addEventListener('input',()=>{result.textContent='';resetExchange()});
- get('sendPartnerReply').onclick=()=>{
-  get('partnerReceipt').textContent='إقرار استلام تجريبي · '+exchange[picker.value][2];
-  get('sendPartnerReply').disabled=true;
- };
- if(location.hash==='#institutions'||initial)get('institutions').open=true;
- renderExercise();
+ if(location.hash==='#institutions')get('institutions').open=true;
 }

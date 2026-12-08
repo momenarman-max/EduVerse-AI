@@ -1,14 +1,14 @@
 {
   "site": "https://madinati-city-learning-lab.wael2yasser3.chatgpt.site",
-  "release": 93,
-  "checked_at": "2026-12-08T15:27:23.781752+00:00",
+  "release": 95,
+  "checked_at": "2026-12-08T15:34:39.925617+00:00",
   "resources": 107,
   "byte_identical": 100,
   "files": [
     {
       "path": "/",
       "comparison": "identical_application_html_with_host_script_before_body_close",
-      "application_sha256": "36fc61b193431a44e0827a1aa453389c4316351500629a853d2c45d37fb18a49"
+      "application_sha256": "be31f9340fd90f4cc2fe3d7d80e146b34aac9ec00f0a9f897f89eac2a42e9cc6"
     },
     {
       "path": "/activity-images/crisis-scene.jpg",
@@ -71,14 +71,14 @@
       "application_sha256": "ed4b9eeb01ed9648cd461c767fee8ab74f914bdc726a7bbf9f7cefb054b82401"
     },
     {
-      "path": "/assets/classroom.2a093c65d45964d9.js",
+      "path": "/assets/classroom.19ccd45ac954a5ae.js",
       "comparison": "byte_identical",
-      "application_sha256": "2a093c65d45964d9bb51c942d26b52b8c721f73eb10f7145d79fb69d8d2c4f12"
+      "application_sha256": "19ccd45ac954a5ae51b1ff3ac73e9bca7048b01bda1390e3da21722a1ae79a01"
     },
     {
-      "path": "/assets/classroom.e98418d16210c2c5.css",
+      "path": "/assets/classroom.4cd0a26c573352ee.css",
       "comparison": "byte_identical",
-      "application_sha256": "e98418d16210c2c583bbfa2d2a3da58f4d7095a8379eca380a2bad6d898b5e23"
+      "application_sha256": "4cd0a26c573352eea6e171f87a043ac51229e26f1a921bf89884bc4ae4b34740"
     },
     {
       "path": "/assets/education.9b37bc7141ad1bbb.js",
@@ -93,12 +93,12 @@
     {
       "path": "/education-offline.html",
       "comparison": "identical_application_html_with_host_script_before_body_close",
-      "application_sha256": "f36e372a4cd4111a865c983362297bb0f4860db4eaaae9ebbb87fecd6ad24b5e"
+      "application_sha256": "8eb5df957e649ebb6c226c354a97f0916604268545606e278c7641e8e617423d"
     },
     {
       "path": "/education-v8.html",
       "comparison": "identical_application_html_with_host_script_before_body_close",
-      "application_sha256": "98ca5ae3d6c16ed4a6352da888f238fcf6548ea2bce78a988e2174e40b6ac239"
+      "application_sha256": "016e593c5136f23a1740bbae2982da102ce2a4ad46543ff9b7d8bb96a5223170"
     },
     {
       "path": "/energy-follow.js",
@@ -433,7 +433,7 @@
     {
       "path": "/index.html",
       "comparison": "identical_application_html_with_host_script_before_body_close",
-      "application_sha256": "36fc61b193431a44e0827a1aa453389c4316351500629a853d2c45d37fb18a49"
+      "application_sha256": "be31f9340fd90f4cc2fe3d7d80e146b34aac9ec00f0a9f897f89eac2a42e9cc6"
     },
     {
       "path": "/integration/RESULTS-ar.pdf",
@@ -478,7 +478,7 @@
     {
       "path": "/navigation.css",
       "comparison": "byte_identical",
-      "application_sha256": "e9efc0fbfd52a4e3f4256e1b750f420b74c10c49b14700569de1f73bf3843615"
+      "application_sha256": "539f7f0821385b75c257e7c1aaab49e09096a2ad193ddee681ea93bf566dc7c6"
     },
     {
       "path": "/nm-site.js",
@@ -503,12 +503,12 @@
     {
       "path": "/sectors.html",
       "comparison": "identical_application_html_with_host_script_before_body_close",
-      "application_sha256": "ac84348d12073bc243d583b14b903c0bab1e497550e85a9b13fd080eb66172d7"
+      "application_sha256": "c468d0f56a10c7f018f0adc874245b242ede905f9ae19c87ea0c7783e62063e6"
     },
     {
       "path": "/sectors.js",
       "comparison": "byte_identical",
-      "application_sha256": "2b4b60dee0fed4b7c5a52d42555eff5a8fd7dd562f9365b0ce896641d4f450c3"
+      "application_sha256": "ccc6de051f1486c6c3e7219d73686a9b2de1dc438bbcace4ae1e361dd9324311"
     },
     {
       "path": "/site-nav.js",
