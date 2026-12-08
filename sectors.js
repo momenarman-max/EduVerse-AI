@@ -265,18 +265,22 @@ if(location.hash==='#caseEvidence')evidencePanel.open=true;
   '26111016':['water','فريق العلوم ومياه الري','لدى فريق العلوم 240 لترًا في نموذج حديقة المدرسة. خصّص ربع الكمية للريّ. كم لترًا سيستخدم؟',60,'اقسم كمية المياه على أربعة.'],
   '26111066':['transportation','مقارنة زمن الوصول','قاس فريق الصف زمن رحلة تجريبية قبل تغيير المسار وبعده: 32 دقيقة ثم 24 دقيقة. كم دقيقة وفّر المسار الجديد؟',8,'اطرح زمن الرحلة الجديدة من زمن الرحلة الأولى.']
  };
- function exercise(id){
-  if(cases[id])return cases[id];
-  const seed=Number(id),n=10+seed%19;
-  switch(seed%3){
-   case 0:return ['water','موازنة خزان المياه',`في تمرين الريّ، يحتاج كل صف إلى ${n} لترًا. كم لترًا تحتاج ثلاثة صفوف؟`,3*n,'اضرب كمية الصف الواحد في ثلاثة.'];
-   case 1:return ['energy','تجربة إنارة الصف',`سجّل عدّاد تجريبي ${2*n} كيلوواط ساعة قبل الترشيد و${n} بعده. كم كيلوواط ساعة وفّر الصف؟`,n,'اطرح القراءة الثانية من الأولى.'];
-   default:return ['waste','تخطيط جمع الورق',`جهّز الصف أربع رزم، كتلة كل منها ${n} كغم. كم كيلوغرامًا يستلم فريق التدوير؟`,4*n,'اضرب عدد الرزم في كتلة الرزمة.'];
-  }
+ const exchange={
+  hu:['الزراعة يرسل كشف الحصاد ويطلب الكمية المتاحة لسوق التدريب.','يتاح للسوق 120 كغم بعد حجز حصة التدريب.','أدرج فريق الزراعة 120 كغم في كشف التوزيع التجريبي.'],
+  ppu:['الطاقة يطلب تقدير استهلاك تجربة هندسية قبل حجز فترة التشغيل.','نطلب تخصيص 12 كيلوواط ساعة للتجربة.','سجّل فريق الطاقة طلب المختبر لتخطيط الحمل خلال فترة التشغيل.'],
+  smart:['فريق التدوير يرسل وزني الورق من أسبوعين ويطلب تحديث خطة الجمع.','زاد الورق المفروز 15 كغم. نطلب مراعاة الزيادة في الجولة التالية.','أضاف فريق التدوير الزيادة إلى تقدير حمولة الجولة القادمة.'],
+  qou:['المواصلات يرسل موعد وصول الحافلة، والفرع يراجع ملاءمته لبدء اللقاء.','الفاصل 12 دقيقة. نوصي بالإبقاء على موعد اللقاء في هذا المثال.','سجّل منسّق النقل توافق موعد الوصول مع موعد اللقاء.'],
+  '26111016':['فريق المياه يرسل قراءة الخزان ويطلب من نادي العلوم تحديد حصة الحديقة.','نطلب تخصيص 60 لترًا لريّ الحديقة.','خصم فريق المياه الحصة من خطة الريّ التجريبية. المتبقّي 180 لترًا.'],
+  '26111066':['فريق المواصلات يرسل زمني رحلتين ويطلب من طلاب المدرسة مقارنة المسارين.','المسار الثاني يوفّر 8 دقائق. نقترح اختباره في رحلة أخرى.','أضاف فريق المواصلات المسار الثاني إلى جدول المقارنة للرحلة التالية.']
+ };
+ function resetExchange(){
+  get('partnerExchange').hidden=true;get('partnerReceipt').textContent='';
+  get('sendPartnerReply').disabled=false;
  }
  function renderExercise(){
-  const [module,title,question]=exercise(picker.value),entry=sectors.find(s=>s.module===module);
+  const [module,title,question]=cases[picker.value],entry=sectors.find(s=>s.module===module);
   get('institutionTitle').textContent=picker.selectedOptions[0].textContent.split(' · 2')[0]+' — '+title;
+  resetExchange();get('partnerBrief').textContent=exchange[picker.value][0];
   get('institutionQuestion').textContent=question;answer.value='';result.textContent='';
   get('institutionSector').href=caseURL('sectors.html',entry,module==='agriculture'?marketScenario:entry.scenarios[0]);
  }
@@ -284,9 +288,17 @@ if(location.hash==='#caseEvidence')evidencePanel.open=true;
  if(initial&&Array.from(picker.options).some(o=>o.value===initial))picker.value=initial;
  picker.onchange=()=>{renderExercise();const url=new URL(location.href);url.searchParams.set('institution',picker.value);url.hash='institutions';history.replaceState(history.state,'',url)};
  get('institutionActivity').onsubmit=e=>{
-  e.preventDefault();const [,title,,expected,hint]=exercise(picker.value);
+  e.preventDefault();const [,title,,expected,hint]=cases[picker.value];
   const input=answer.value.trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace('٫','.');
-  result.textContent=/^\d+(\.\d+)?$/.test(input)&&Number(input)===expected?'إجابة صحيحة · '+title:'راجع حسابك. '+hint;
+  resetExchange();
+  const correct=/^\d+(\.\d+)?$/.test(input)&&Number(input)===expected;
+  get('partnerExchange').hidden=!correct;get('partnerDraft').textContent=exchange[picker.value][1];
+  result.textContent=correct?'إجابة صحيحة · '+title:'راجع حسابك. '+hint;
+ };
+ answer.addEventListener('input',()=>{result.textContent='';resetExchange()});
+ get('sendPartnerReply').onclick=()=>{
+  get('partnerReceipt').textContent='إقرار استلام تجريبي · '+exchange[picker.value][2];
+  get('sendPartnerReply').disabled=true;
  };
  if(location.hash==='#institutions'||initial)get('institutions').open=true;
  renderExercise();

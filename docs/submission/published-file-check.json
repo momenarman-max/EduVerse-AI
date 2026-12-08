@@ -1,7 +1,7 @@
 {
   "site": "https://madinati-city-learning-lab.wael2yasser3.chatgpt.site",
-  "release": 92,
-  "checked_at": "2026-12-08T15:22:53.030481+00:00",
+  "release": 93,
+  "checked_at": "2026-12-08T15:27:23.781752+00:00",
   "resources": 107,
   "byte_identical": 100,
   "files": [
@@ -503,12 +503,12 @@
     {
       "path": "/sectors.html",
       "comparison": "identical_application_html_with_host_script_before_body_close",
-      "application_sha256": "d7b67e09f3430849f6f9ce68e78155ad33a6ad0667b3114e868d9e9e2ad1f1a1"
+      "application_sha256": "ac84348d12073bc243d583b14b903c0bab1e497550e85a9b13fd080eb66172d7"
     },
     {
       "path": "/sectors.js",
       "comparison": "byte_identical",
-      "application_sha256": "f596291e6d57baa1fb5d0d0069da57587b7c7520647cd2e4e152fffbdfb22d16"
+      "application_sha256": "2b4b60dee0fed4b7c5a52d42555eff5a8fd7dd562f9365b0ce896641d4f450c3"
     },
     {
       "path": "/site-nav.js",
