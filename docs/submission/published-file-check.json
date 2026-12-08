@@ -1,14 +1,14 @@
 {
   "site": "https://madinati-city-learning-lab.wael2yasser3.chatgpt.site",
-  "release": 86,
-  "checked_at": "2026-12-08T10:09:08.611Z",
+  "release": 91,
+  "checked_at": "2026-12-08T15:15:51.218296+00:00",
   "resources": 107,
   "byte_identical": 100,
   "files": [
     {
       "path": "/",
       "comparison": "identical_application_html_with_host_script_before_body_close",
-      "application_sha256": "4988aa817f848351cf59edf9ffed12ab85040aedfb30bc2f01920938d2c6a45f"
+      "application_sha256": "a01c22cb12b44804129eff3bc16740e17aabead9bfe0a78d60d2aeeb61c85ea8"
     },
     {
       "path": "/activity-images/crisis-scene.jpg",
@@ -71,19 +71,19 @@
       "application_sha256": "ed4b9eeb01ed9648cd461c767fee8ab74f914bdc726a7bbf9f7cefb054b82401"
     },
     {
-      "path": "/assets/classroom.2ac7bf9531cf1e1a.js",
+      "path": "/assets/classroom.2a093c65d45964d9.js",
       "comparison": "byte_identical",
-      "application_sha256": "2ac7bf9531cf1e1a83e21649cbd6a3583ae46785e6c52edbb3d9e3070a4b8d72"
+      "application_sha256": "2a093c65d45964d9bb51c942d26b52b8c721f73eb10f7145d79fb69d8d2c4f12"
     },
     {
-      "path": "/assets/classroom.81436200046e9347.css",
+      "path": "/assets/classroom.e98418d16210c2c5.css",
       "comparison": "byte_identical",
-      "application_sha256": "81436200046e934795e42163d0874c00d91f4d7b9c3f54914f948f6fdc37fa5d"
+      "application_sha256": "e98418d16210c2c583bbfa2d2a3da58f4d7095a8379eca380a2bad6d898b5e23"
     },
     {
-      "path": "/assets/education.3175cfe1d17ed4ba.js",
+      "path": "/assets/education.9b37bc7141ad1bbb.js",
       "comparison": "byte_identical",
-      "application_sha256": "3175cfe1d17ed4baf9f7f18ca144d6b8224520ea7096529591e47a84548be7e1"
+      "application_sha256": "9b37bc7141ad1bbb12a1fe14cb7ae49cb3114a8d1c83475bf7de125c96487dec"
     },
     {
       "path": "/city-lab-icon.png",
@@ -93,12 +93,12 @@
     {
       "path": "/education-offline.html",
       "comparison": "identical_application_html_with_host_script_before_body_close",
-      "application_sha256": "cfbfeef3190e5b2eabfcece835da8ec0cc451867aa0ae2f20292431e22137c8c"
+      "application_sha256": "f36e372a4cd4111a865c983362297bb0f4860db4eaaae9ebbb87fecd6ad24b5e"
     },
     {
       "path": "/education-v8.html",
       "comparison": "identical_application_html_with_host_script_before_body_close",
-      "application_sha256": "8bcc26a24cb5eda8114b55e71358188f2502239d5fc2047d4cf6c28eae4b9f52"
+      "application_sha256": "98ca5ae3d6c16ed4a6352da888f238fcf6548ea2bce78a988e2174e40b6ac239"
     },
     {
       "path": "/energy-follow.js",
@@ -108,7 +108,7 @@
     {
       "path": "/energy-offline-sw.js",
       "comparison": "byte_identical",
-      "application_sha256": "60580ef9cb6a248603f8bdc72b346992bacb7c67aada611e4312063b7929675c"
+      "application_sha256": "9e8a7e1691403a9e92b51ba0db783026fa477c4cba75385d9cefb8aeb98b232d"
     },
     {
       "path": "/energy-sync.js",
@@ -118,7 +118,7 @@
     {
       "path": "/energy-task.html",
       "comparison": "identical_application_html_with_host_script_before_body_close",
-      "application_sha256": "b2edde7e1ddf5b16f046823c3c3a61eb32ae21c3dfa6fe504184de2b4e93b102"
+      "application_sha256": "015d3b79836ba0fc2fbad67ed2f98cf4685af3632315123b19537c434ebd7a13"
     },
     {
       "path": "/energy-task.js",
@@ -433,7 +433,12 @@
     {
       "path": "/index.html",
       "comparison": "identical_application_html_with_host_script_before_body_close",
-      "application_sha256": "4988aa817f848351cf59edf9ffed12ab85040aedfb30bc2f01920938d2c6a45f"
+      "application_sha256": "a01c22cb12b44804129eff3bc16740e17aabead9bfe0a78d60d2aeeb61c85ea8"
+    },
+    {
+      "path": "/integration/RESULTS-ar.pdf",
+      "comparison": "byte_identical",
+      "application_sha256": "1739f31981a804c65249fba71bd0808f7f8180a01f37f9349fd9eedd0f87f84c"
     },
     {
       "path": "/integration/evidence/classroom-check.json",
@@ -451,11 +456,6 @@
       "application_sha256": "f5c1b07446065a16ad43a25655f6fa12d5ef5eb76d1c6fa445497c9a39245fb7"
     },
     {
-      "path": "/integration/RESULTS-ar.pdf",
-      "comparison": "byte_identical",
-      "application_sha256": "1739f31981a804c65249fba71bd0808f7f8180a01f37f9349fd9eedd0f87f84c"
-    },
-    {
       "path": "/link-cover-v2.png",
       "comparison": "byte_identical",
       "application_sha256": "4c12028d9af0fe4dc6a47bb570cc76a49eb671a52025e5fde58bbd91d05e769f"
@@ -463,12 +463,12 @@
     {
       "path": "/locales/en.json",
       "comparison": "byte_identical",
-      "application_sha256": "b6224c487f9e5bf2f258c32dd6748a9fe35882596885629bccf660bb0f9ea474"
+      "application_sha256": "6c4f0536387350f862ee5d539ae55f580d6f1bbef8057398a7ea9e7a479141b5"
     },
     {
       "path": "/locales/uk.json",
       "comparison": "byte_identical",
-      "application_sha256": "861ac8c402ab6c7faa2f0a268a969323896d3cbf9bf1572c9c89782c02595b50"
+      "application_sha256": "4e4e775258f5481f3018243acdf249ccdb104a97e6aac351d2f6cd5594fa63da"
     },
     {
       "path": "/madinati-tab-32.png",
@@ -478,7 +478,7 @@
     {
       "path": "/navigation.css",
       "comparison": "byte_identical",
-      "application_sha256": "b553de86016cea6f91771939e67fd26eb977c14efb9888d15e719ac283631378"
+      "application_sha256": "e9efc0fbfd52a4e3f4256e1b750f420b74c10c49b14700569de1f73bf3843615"
     },
     {
       "path": "/nm-site.js",
@@ -498,22 +498,22 @@
     {
       "path": "/sectors.css",
       "comparison": "byte_identical",
-      "application_sha256": "46e22eb8acef9beec5c9f007a10a3a1f897f081928af90b9997531c0266f9953"
+      "application_sha256": "cc820aed371d8b3d145756b7f8c7d91dec38741bd913cb3d275be16c32ca7547"
     },
     {
       "path": "/sectors.html",
       "comparison": "identical_application_html_with_host_script_before_body_close",
-      "application_sha256": "3b4c6cdb2b6e50f6c31bac033bfaa1e1ed099e61d58c2d09597816531219fb2f"
+      "application_sha256": "b573ff72a49980db6ad9d2f8bcba3ce967ca940da7bf10472bc4a8471977d3a8"
     },
     {
       "path": "/sectors.js",
       "comparison": "byte_identical",
-      "application_sha256": "993e81be8d296018385bb3455139fa72d3ac161f0e069912bace1525d098f3ca"
+      "application_sha256": "f08ecffcc9d1464b5162dbd687a2bd7121acd9684afff6910b838ffe820c663f"
     },
     {
       "path": "/site-nav.js",
       "comparison": "byte_identical",
-      "application_sha256": "de9cfc9640ac253de22595796f34185c384354656b41380ff8fe49a4f0c42c64"
+      "application_sha256": "2712a4d6f97d1252f34f2d41611e3955c1fe3e062dffdfdda0b6bab3b79e7538"
     },
     {
       "path": "/social-preview.jpg",
@@ -523,7 +523,7 @@
     {
       "path": "/store.js",
       "comparison": "byte_identical",
-      "application_sha256": "fb88e70df66da91c64cb989fbcef3a2e7ede50f67f73b456bf1de0fcfc21e40f"
+      "application_sha256": "b422f26dac6150f92579681d602cb22e1d87712c6f12ddaa6b4fb3bae65eaf01"
     },
     {
       "path": "/water-delivery.js",
@@ -533,12 +533,12 @@
     {
       "path": "/water-field.html",
       "comparison": "identical_application_html_with_host_script_before_body_close",
-      "application_sha256": "188fcdc94acd9b1b71df240108a83daeba1d9e98b04c93d1c206a945a89a7c83"
+      "application_sha256": "143fa14209e2bb881627c5a4c02c039f00ed9e6ec95020b6e325c6062ba13da7"
     },
     {
       "path": "/water-field.js",
       "comparison": "byte_identical",
-      "application_sha256": "e697d3242c80fee408a2a21280727756eeb14536e060c4eb99e05d96d2ef03d2"
+      "application_sha256": "780dd06a5f7e92848f0612f1e75e7445e8f25631ca20b28d14fa87b91fd3fc50"
     }
   ]
 }
