@@ -108,3 +108,10 @@ body:has(#directory) #caseBack{background:var(--ink);color:var(--card);min-heigh
  body:has(#directory) .console-heading h3{font-size:1rem}
  body:has(#directory) #directory a{min-height:44px}
 }
+body.landing .entry-routes a{color:var(--route-ink)}
+body.landing .entry-routes p{color:var(--route-muted)}
+body.landing .entry-routes a:is(:hover,:focus-visible){background:var(--route-surface)}
+body:has(#directory) .step h3{color:var(--ink)}
+html[data-theme=dark] body:has(#directory) code{color:#b6dfca}
+html[data-theme=dark] body.landing .atlas-photo a{color:#27392e;background:#fffaf0}
+html:not([data-theme=dark]) body>header .language-picker{color:#526050}

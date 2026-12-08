@@ -53,7 +53,12 @@ function link(text,url,current){
   return node;
 }
 const theme=saved('citylab-theme')||'light';
-if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme;
+const applySectorTheme=()=>{
+ document.documentElement.dataset.theme=theme==='auto'?(sectorScheme.matches?'dark':'light'):theme;
+};
+const sectorScheme=matchMedia('(prefers-color-scheme:dark)');
+applySectorTheme();
+sectorScheme.addEventListener('change',applySectorTheme);
 document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
 document.title=local(labels.title)+' | '+local(labels.home);
 for(const id of ['home','caseBack','fullLab','title','intro','directoryTitle','run','reject','journey','files','consoleTitle','indexTitle','exchangeTitle','receipt'])get(id).textContent=local(labels[id]);
