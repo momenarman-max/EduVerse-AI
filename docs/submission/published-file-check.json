@@ -1,14 +1,14 @@
 {
   "site": "https://madinati-city-learning-lab.wael2yasser3.chatgpt.site",
-  "release": 99,
-  "checked_at": "2026-12-08T16:01:04.304480+00:00",
+  "release": 100,
+  "checked_at": "2026-12-08T16:04:37.293330+00:00",
   "resources": 107,
   "byte_identical": 100,
   "files": [
     {
       "path": "/",
       "comparison": "identical_application_html_with_host_script_before_body_close",
-      "application_sha256": "75c4e70bb1765e5b1e959359d50743f84199ce90848538185ba6ebefcd8aa3ba"
+      "application_sha256": "d380e3028f2ffdf9dbe30dfec24a12b40762935ce28c17d7300a28b76c1fc2a2"
     },
     {
       "path": "/activity-images/crisis-scene.jpg",
@@ -71,14 +71,14 @@
       "application_sha256": "ed4b9eeb01ed9648cd461c767fee8ab74f914bdc726a7bbf9f7cefb054b82401"
     },
     {
-      "path": "/assets/classroom.576e736d1d8290e0.js",
-      "comparison": "byte_identical",
-      "application_sha256": "576e736d1d8290e0a5d942e03e8662742573afcb1eb256f6f32bb0ceeb833aa0"
-    },
-    {
       "path": "/assets/classroom.6f4a9925f57457c3.css",
       "comparison": "byte_identical",
       "application_sha256": "6f4a9925f57457c3919cd39898914ab5547e2c7625c64284bc812163d4d53615"
+    },
+    {
+      "path": "/assets/classroom.8601b84f53c6c1c4.js",
+      "comparison": "byte_identical",
+      "application_sha256": "8601b84f53c6c1c41ffcd915390601e4dffdbf633c878d90deee9adbd11ef102"
     },
     {
       "path": "/assets/education.cdf46e104cc40c38.js",
@@ -433,7 +433,7 @@
     {
       "path": "/index.html",
       "comparison": "identical_application_html_with_host_script_before_body_close",
-      "application_sha256": "75c4e70bb1765e5b1e959359d50743f84199ce90848538185ba6ebefcd8aa3ba"
+      "application_sha256": "d380e3028f2ffdf9dbe30dfec24a12b40762935ce28c17d7300a28b76c1fc2a2"
     },
     {
       "path": "/integration/RESULTS-ar.pdf",

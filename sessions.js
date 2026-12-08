@@ -51,6 +51,11 @@ async function teacherRooms(){
 async function reviewRoom(code,focusStudent){
   const data=await roomApi('review',code),{room,students,ticket}=data,l=subjectLessons[room.lesson];show('سجلّ الحصّة');const h=el('section','');h.className='room-panel';roomHeading(h,room);
   const share=make(h,'details');share.open=!students.length;make(share,'summary','رابط دعوة الطلاب');const link=make(share,'a',roomUrl(code));link.href=roomUrl(code);link.dir='ltr';
+  const copied=make(share,'p','');copied.setAttribute('role','status');
+  roomButton(share,'نسخ رابط الحصّة',async()=>{
+    try{await navigator.clipboard.writeText(link.href);copied.textContent='نُسخ رابط الحصّة.'}
+    catch{copied.textContent='اضغط مطوّلًا على رابط الدعوة لنسخه.';link.focus()}
+  });
   const count=students.filter(s=>s.initial&&!s.initial.correct);make(h,'h3','محاولات هذه الحصّة · '+students.length);
   if(!students.length)make(h,'p','شارك رابط الحصّة مع الطلاب. يظهر هنا كل طالب بعد انضمامه، وتبقى المحاولات محفوظة للمتابعة.');
   if(count.length)make(h,'p','اختار '+count.length+' إجابة تحتاج مراجعة · '+l.choices[count[0].initial.choice]);
@@ -74,8 +79,26 @@ async function reviewRoom(code,focusStudent){
 async function studentRoom(code,openCheck=false){
   let identity=learner;
   if(!identity){
-    if(!(await roomApi('entry',code)).field){history.replaceState(null,'',roomUrl(code));askName();return}
-    const key='field-guest-'+code;identity=readStore(key,null)||{token:crypto.randomUUID(),name:'مشارك'};appStore.setItem(key,JSON.stringify(identity));
+    const key='field-guest-'+code;
+    identity=readStore(key,null);
+    if(!identity){
+      const {field}=await roomApi('entry',code);
+      if(!field){
+        show('الانضمام إلى الحصّة');
+        const host=el('section','');
+        make(host,'p','اختر اسمًا مستعارًا يظهر للمعلّم مع إجاباتك.');
+        const form=roomForm(host,'ابدأ الدرس',async()=>{
+          const name=input.value.trim();
+          if(!name){input.focus();return}
+          appStore.setItem(key,JSON.stringify({name,token:crypto.randomUUID()}));
+          await studentRoom(code);
+        });
+        const input=roomField(roomInputs(form),'اسم العرض');input.maxLength=60;
+        return;
+      }
+      identity={token:crypto.randomUUID(),name:'مشارك'};
+      appStore.setItem(key,JSON.stringify(identity));
+    }
   }
   await roomApi('join',code,{name:identity.name});appStore.setItem('recent-room-'+identity.token,code);
   const data=await roomApi('mine',code),{room,ticket,initial,exit,notice}=data,l=subjectLessons[room.lesson];show('حصّتي');const h=el('section','');h.className='room-panel';roomHeading(h,room);
