@@ -1,0 +1,224 @@
+'use strict';
+
+const sectors = [
+  {module:'energy', route:'R15', sender:'E2', scene:'energy', scenarios:['SCN-energy-learning']},
+  {module:'waste', route:'R24', sender:'B5', scene:'waste', scenarios:['SCN-waste-learning']},
+  {module:'transportation', route:'R04', sender:'T3', scene:'shelter', scenarios:['SCN-city-learning']},
+  {module:'healthcare', route:'R10', sender:'H2', scene:'health', scenarios:['SCN-city-learning']},
+  {module:'water', route:'R19', sender:'W3', scene:'water', scenarios:['SCN-city-learning']},
+  {module:'emergency', route:'R23', sender:'C5', scene:'crisis', scenarios:['SCN-city-learning']},
+  {module:'agriculture', route:'R25', sender:'A3', scene:'water', scenarios:['SCN-city-learning',marketScenario]}
+];
+const codes=['ar','en','uk'];
+const labels={
+  title:['التعاون مع القطاعات','Sector collaboration','Співпраця із секторами'],
+  caseBack:['العودة إلى شرح الحالة','Back to the case','До опису прикладу'],
+  fullLab:['مختبر بيانات التعليم','Education data lab','Лабораторія освітніх даних'],
+  home:['مدينتي مختبر','City Learning Lab','Міська навчальна лабораторія'],
+  intro:['اختر قطاعًا لتتتبّع رسالته من المصدر إلى نشاط الطالب، وجرّب قبول البيانات أو رفضها.','Choose a sector to follow its data into the classroom and test what happens when a reading is accepted or rejected.','Виберіть сектор, простежте шлях його даних до уроку й перевірте, коли показання приймають або відхиляють.'],
+  directoryTitle:['قطاعات المدينة','City sectors','Сектори міста'],
+  run:['شغّل المثال السليم','Run valid example','Запустити коректний приклад'],
+  reject:['جرّب حالة الرفض','Test rejection','Перевірити відхилення'],
+  indexTitle:['فهرس السيناريوهات الأربعة','Four-scenario index','Покажчик чотирьох сценаріїв'],
+  journey:['تتبّع الوكلاء الخمسة','Trace the five agents','Простежити п’ятьох агентів'],
+  files:['ملفات القطاع وسجلّ التبادل','Sector files and exchange log','Файли сектору та журнал обміну'],
+  consoleTitle:['نشاط التعليم ورسائل القطاع','Learning activity and sector messages','Навчальна вправа й повідомлення сектору'],
+  exchangeTitle:['مصدر البيانات وسجلّ التبادل','Data source and exchange record','Джерело даних та історія обміну'],
+  receipt:['يتأكّد الاستلام عند الشريك بمطابقة معرّف الرسالة مع سجلّه. لا يتوفّر إقرار من الشريك لهذه الحالة في المنصّة.','Partner receipt requires a matching message ID in the partner log. This platform has no partner receipt for this case.','Отримання підтверджують за ідентифікатором повідомлення в журналі партнера. На платформі немає такого підтвердження для цього прикладу.'],
+  language:['لغة الواجهة','Interface language','Мова інтерфейсу'],
+  caseChoices:['حالات القطاع','Sector cases','Приклади сектору'],
+  sample:['مصدر المثال المعروض: بيانات محاكاة تعليمية.','Example source: simulated classroom data.','Джерело прикладу: навчальні модельовані дані.'],
+  recentFile:['آخر بيانات محفوظة لهذه الحالة على جهازك استُوردت من ملف.','The last dataset saved for this case on your device was imported from a file.','Останні дані для цього прикладу на вашому пристрої імпортовано з файлу.'],
+  recentHub:['آخر بيانات محفوظة لهذه الحالة على جهازك وصلت من المركز.','The last dataset saved for this case on your device came from the Hub.','Останні дані для цього прикладу на вашому пристрої отримано з центру.']
+};
+const get=id=>document.getElementById(id);
+function saved(key){
+  try{return localStorage.getItem(key)}catch{return null}
+}
+const params=new URLSearchParams(location.search);
+const preferred=params.get('lang')||saved('citylab-language');
+const lang=codes.includes(preferred)?preferred:'ar';
+const local=values=>values[codes.indexOf(lang)];
+const sector=sectors.find(entry=>entry.module===params.get('sector'))||sectors[0];
+const scenario=sector.scenarios.includes(params.get('scenario'))?params.get('scenario'):sector.scenarios[0];
+function topicFor(entry){return topics.find(([key])=>key.split('.')[0]===entry.module)}
+function caseURL(page,entry,id,mode){
+  const query=new URLSearchParams({sector:entry.module,scenario:id,lang});
+  if(mode)query.set('run',mode);
+  return page+'?'+query+(mode==='valid'?'#source':mode==='reject'?'#notice':'');
+}
+function link(text,url,current){
+  const node=document.createElement('a');node.textContent=text;node.href=url;
+  if(current)node.setAttribute('aria-current','page');
+  return node;
+}
+const theme=saved('citylab-theme');
+if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme;
+document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+document.title=local(labels.title)+' | '+local(labels.home);
+for(const id of ['home','caseBack','fullLab','title','intro','directoryTitle','run','reject','journey','files','consoleTitle','indexTitle','exchangeTitle','receipt'])get(id).textContent=local(labels[id]);
+renderSiteNavigation(get('sectorNav'),lang,'sectors');
+get('language').value=lang;get('language').setAttribute('aria-label',local(labels.language));
+get('language').onchange=event=>{
+  const next=new URL(location.href);next.searchParams.set('lang',event.target.value);
+  try{localStorage.setItem('citylab-language',event.target.value)}catch{}
+  location.assign(next);
+};
+for(const entry of sectors){
+  const name=local(topicFor(entry).slice(1,4));
+  const node=link(name,caseURL('sectors.html',entry,entry.scenarios[0]),entry===sector);
+  const code=document.createElement('bdi');code.textContent=entry.route;node.append(code);get('directory').append(node);
+}
+const row=topicFor(sector),key=row[0],item=caseFor(key,scenario);
+get('fullLab').href=caseURL('education-v8.html',sector,scenario);
+get('caseContext').textContent=local(row.slice(1,4))+' · '+local(scenarioCatalogue[scenario]);
+get('caseTitle').textContent=local(item.heading);
+get('scene').src='activity-images/'+sector.scene+'.jpg';
+get('route').textContent=sector.route+'   ·   '+sector.sender+' → ED1'+(sector.module==='energy'?' → E2':'');
+get('caseChoices').setAttribute('aria-label',local(labels.caseChoices));
+if(sector.scenarios.length>1){
+  get('caseChoices').hidden=false;
+  for(const id of sector.scenarios)get('caseChoices').append(link(local(scenarioCatalogue[id]),caseURL('sectors.html',sector,id),id===scenario));
+}
+for(const [id,title] of Object.entries(scenarioCatalogue)){
+  const group=document.createElement('section'),heading=document.createElement('h3');
+  heading.textContent=local(title);group.append(heading);
+  for(const entry of sectors.filter(s=>s.scenarios.includes(id))){
+    group.append(link(local(topicFor(entry).slice(1,4)),caseURL('sectors.html',entry,id),entry===sector&&scenario===id));
+  }
+  get('scenarioIndex').append(group);
+}
+const frame=get('labFrame'),panel=get('console');
+frame.title=local(labels.consoleTitle)+' · '+local(item.heading);
+let observer,jumpToAgents=false,jumpToProof=false;
+function showProof(doc){
+ const panel=doc?.getElementById('partner-trace');if(!panel)return false;
+ panel.open=true;const title=doc.getElementById('partnerTraceTitle');title.focus({preventScroll:true});title.scrollIntoView({block:'start'});return true;
+}
+function showAgents(doc){
+  const view=doc?.getElementById('agentJourney');
+  if(!view)return false;
+  view.open=true;
+  const summary=doc.getElementById('trace');summary.focus({preventScroll:true});summary.scrollIntoView({block:'start'});
+  return true;
+}
+frame.addEventListener('load',()=>{
+  observer?.disconnect();
+  const doc=frame.contentDocument;
+  if(!doc?.body)return;
+  const resize=()=>{frame.style.height=Math.ceil(doc.body.getBoundingClientRect().height)+2+'px'};
+  observer=new ResizeObserver(resize);observer.observe(doc.body);resize();
+  if(jumpToAgents){showAgents(doc);jumpToAgents=false}
+  if(jumpToProof){showProof(doc);jumpToProof=false}
+});
+function openConsole(mode){
+  panel.hidden=false;
+  jumpToAgents=mode==='agents';jumpToProof=mode==='proof';
+  if(jumpToProof&&showProof(frame.contentDocument)){jumpToProof=false;return}
+  if(jumpToAgents&&showAgents(frame.contentDocument)){jumpToAgents=false;return}
+  const target=new URL('education-v8.html',location.href);
+  target.search=new URLSearchParams({sector:sector.module,scenario,lang,view:'sector',run:mode==='proof'?'files':mode});
+  if(mode==='files'&&frame.contentDocument?.getElementById('incoming')){
+    frame.contentDocument.getElementById('partner-trace').open=true;
+    const field=frame.contentDocument.getElementById('incoming');
+    field.focus();field.scrollIntoView({block:'center'});return;
+  }
+  frame.src=target.href;
+  get('consoleTitle').focus();
+}
+get('caseBack').onclick=()=>{panel.hidden=true;get('run').focus()};
+get('run').onclick=()=>openConsole('valid');
+get('reject').onclick=()=>openConsole('reject');
+get('files').onclick=()=>openConsole('files');
+get('journey').onclick=()=>openConsole('agents');
+for(const [i,field] of ['reading','lesson','outcome','recovery'].entries()){
+  const section=document.createElement('section'),title=document.createElement('h3'),body=document.createElement('p');
+  section.className='step';title.textContent=local(caseLabels[i]);body.textContent=local(item[field]);
+  section.append(title,body);get('steps').append(section);
+}
+if(sector.module==='energy'){
+ get('receipt').textContent=local(['افتح سجلّ التبادل لعرض وقت إرسال القراءات والجدول وإقرارات الطرفين.','Open the exchange log to inspect the readings, schedule, timestamps and both receipts.','Відкрийте журнал обміну, щоб побачити показання, розклад, час і підтвердження сторін.']);
+ const open=link(local(['عرض إقرارات الطرفين','View both receipt logs','Переглянути підтвердження сторін']),'#console');open.onclick=e=>{e.preventDefault();openConsole('proof')};get('receipt').append(' ',open);
+}
+get('eventType').textContent=sector.module==='energy'?key+' / education.facility.context':key;
+function updateOrigin(){
+get('origin').textContent=local(labels.sample);
+try{
+  const dataset=JSON.parse(saved('education-v8.dataset/'+key));
+  if(dataset?.events?.length&&dataset.origins?.length===dataset.events.length&&dataset.events.every(e=>e.scenario_id===scenario&&e.event_type===key)){
+    const origin=dataset.origins.every(v=>v==='hub')?'recentHub':dataset.origins.every(v=>v==='file')?'recentFile':null;
+    if(origin)get('origin').append(' '+local(labels[origin]));
+  }
+}catch{}
+
+}
+updateOrigin();
+window.addEventListener('storage',e=>{if(!e.key||e.key==='education-v8.dataset/'+key)updateOrigin()});
+
+const evidencePanel=get('caseEvidence'), evidenceBody=get('evidenceBody');
+get('evidenceToggle').textContent=local(['دليل اختبار هذه الحالة','Evidence from this case','Результати перевірки цього прикладу']);
+const evidenceLinks=get('evidenceDownloads');
+evidenceLinks.setAttribute('aria-label',local(['ملفات التحقّق','Verification files','Файли перевірки']));
+const downloads=[
+ [local(['تقرير النتائج بالعربية · PDF','Results report in Arabic · PDF','Звіт арабською · PDF']),'integration/RESULTS-ar.pdf'],
+ [local(['سجلّ الحالات الثماني · JSON','Eight-case test log · JSON','Журнал восьми перевірок · JSON']),'integration/evidence/ui-published.json']
+];
+if(sector.module==='energy')downloads.push([local(['سجلّ تبادل الطاقة التجريبي · JSON','Test energy exchange · JSON','Тестовий обмін енергетики · JSON']),'integration/evidence/energy-roundtrip.json']);
+for(const [name,url] of downloads){const a=link(name,url);a.download=url.split('/').pop();evidenceLinks.append(a)}
+function caseFact(parent,title,detail){
+ const block=document.createElement('div'),term=document.createElement('dt'),value=document.createElement('dd');
+ term.textContent=title;value.textContent=detail;block.append(term,value);parent.append(block);
+}
+async function recorded(name){
+ const response=await fetch('integration/evidence/'+name+'.json');
+ if(!response.ok)throw Error('record unavailable');
+ return response.json();
+}
+async function loadCaseEvidence(){
+ if(!evidencePanel.open||evidenceBody.dataset.state==='loaded'||evidenceBody.dataset.state==='loading')return;
+ evidenceBody.dataset.state='loading';
+ evidenceBody.textContent=local(['جارٍ فتح السجلّ…','Opening record…','Відкриваємо журнал…']);
+ try{
+  const energy=sector.module==='energy';
+  const [run,exchange,group]=await Promise.all([recorded('ui-published'),energy&&recorded('energy-roundtrip'),energy&&recorded('classroom-check')]);
+  const test=run.cases.find(r=>r.sector===sector.module&&r.scenario===scenario&&r.route===sector.route);
+  if(!test)throw Error('missing case');
+  const result=document.createDocumentFragment(),date=document.createElement('p');
+  date.textContent=local(['اختبار متصفح على الموقع المنشور','Browser test on the published site','Перевірка браузером на опублікованому сайті'])+' · '+new Intl.DateTimeFormat(lang,{dateStyle:'long',timeZone:'Asia/Hebron'}).format(new Date(run.finished_at));
+  const facts=document.createElement('dl');facts.className='evidence-facts';
+  caseFact(facts,local(['ملف القطاع المختبَر','Sector file tested','Перевірений файл сектору']),test.imported);
+  const pass=test.status==='passed';
+  caseFact(facts,local(['نتيجة النشاط','Activity result','Результат вправи']),pass&&test.recovered?
+   local(['رُفض المثال الخاطئ، ثم اكتمل التدريب والاختبار المستقل بعد التصحيح.','The invalid example was blocked. Practice and the independent check completed after correction.','Хибний приклад відхилено. Після виправлення завершено вправу й самостійну перевірку.']):test.status);
+  result.append(date,facts);
+  if(energy){
+   const trace=exchange.trace,schedule=trace.return_message;
+   const receipt=trace.partner_acknowledgement?.find(r=>r.related_message_id===schedule?.message_id&&r.correlation_id===schedule?.correlation_id&&r.scenario_id===scenario&&r.source_agent_id==='energy.energy-analysis');
+   const title=document.createElement('h3');title.textContent=local(['رحلة جدول الحصص في المحاكاة','The school schedule in the simulation','Шлях шкільного розкладу в симуляції']);
+   const timeline=document.createElement('ol');timeline.className='receipt-path';
+   function step(direction,detail){const li=document.createElement('li'),agent=document.createElement('bdi'),p=document.createElement('span');agent.dir='ltr';agent.textContent=direction;p.textContent=detail;li.append(agent,p);timeline.append(li)}
+   const received=trace.readings.filter(r=>trace.education_receipts?.some(a=>a?.payload?.related_message_id===r.message_id&&a.correlation_id===r.correlation_id));
+   step('E2 → ED1',local(['قراءات استلمها التعليم وتحقّق منها','Readings received and validated by Education','Показання, отримані й перевірені освітою'])+' · '+received.length+' / '+trace.readings.length);
+   if(schedule&&trace.return_status==='hub_ack')step('ED1 → Hub',local(['أقرّ المركز التجريبي جدول الحصص بعد إنجاز النشاط.','The test Hub acknowledged the schedule after the activity.','Тестовий центр підтвердив розклад після виконання вправи.']));
+   if(receipt)step('Hub → E2',local(['طابق سجلّ الطاقة التجريبي معرّفي الجدول والتتبّع.','The test Energy record matched the schedule and correlation IDs.','У тестовому журналі збіглися ідентифікатори розкладу й обміну.']));
+   const counts=group.observed,caption=document.createElement('p');
+   caption.textContent=local(['أدوار تجريبية أجابت عن المقدار والنسبة معًا من أول محاولة','Simulated learners answering both fields correctly on the first try','Тестові учасники з двома правильними відповідями з першої спроби'])+' · '+counts.first_try_both_correct+local([' من أصل ',' of ',' із '])+counts.participants;
+   result.append(title,timeline);
+   if(receipt){
+    const match=document.createElement('details'),summary=document.createElement('summary'),ids=document.createElement('dl');ids.className='evidence-ids';
+    summary.textContent=local(['قارن معرّفي الإرسال والاستلام','Compare sender and receiver identifiers','Звірити ідентифікатори сторін']);
+    caseFact(ids,'ED1 · message_id',schedule.message_id);
+    caseFact(ids,'E2 · related_message_id',receipt.related_message_id);
+    caseFact(ids,'correlation_id',receipt.correlation_id);
+    match.append(summary,ids);result.append(match);
+   }
+   result.append(caption);
+  }
+  evidenceBody.replaceChildren(result);evidenceBody.dataset.state='loaded';
+ }catch{
+  evidenceBody.dataset.state='error';const retry=document.createElement('button');retry.type='button';
+  retry.textContent=local(['تعذّر فتح السجلّ. أعد المحاولة','Could not open record. Retry','Не вдалося відкрити журнал. Повторити']);retry.onclick=loadCaseEvidence;evidenceBody.replaceChildren(retry);
+ }
+}
+evidencePanel.addEventListener('toggle',loadCaseEvidence);
+if(location.hash==='#caseEvidence')evidencePanel.open=true;

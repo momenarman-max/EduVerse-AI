@@ -1,6 +1,12 @@
-# The Worker serves these release files verbatim. Preserve their original bytes
-# on Windows and Linux, including the mixed line endings in the translations.
-/web/*.html -text diff
-/web/locales/*.json -text diff
-/web/paper.css -text diff
-/web/*.js text eol=lf
+# Ship the exact release bytes on Windows, macOS and Linux. The builder hashes its input.
+*.js -text diff
+*.mjs -text diff
+*.html -text diff
+*.css -text diff
+*.json -text diff
+*.pdf binary
+*.zip binary
+*.gz binary
+*.docx binary
+*.jpg binary
+*.png binary

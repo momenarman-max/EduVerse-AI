@@ -1,0 +1,130 @@
+{
+  "environment": "local mock Hub and simulated authenticated Energy partner",
+  "trace": {
+    "captured_at": "2026-12-08T09:19:44.656Z",
+    "relationship_id": "R15",
+    "receiver": "education.city-data",
+    "status": "accepted",
+    "diagnostic": null,
+    "affected_fields": [],
+    "readings": [
+      {
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "scenario_id": "SCN-energy-learning",
+        "message_id": "5c291752-f452-4d44-abe0-1f0455b180ff",
+        "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+        "schema_version": "3.0",
+        "source_agent_id": "energy.energy-analysis",
+        "target_module": "education",
+        "event_type": "energy.consumption.summary",
+        "origin": "hub"
+      },
+      {
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "scenario_id": "SCN-energy-learning",
+        "message_id": "c51fcffd-0b28-4dd1-bf51-7511b367e4b5",
+        "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+        "schema_version": "3.0",
+        "source_agent_id": "energy.energy-analysis",
+        "target_module": "education",
+        "event_type": "energy.consumption.summary",
+        "origin": "hub"
+      }
+    ],
+    "question": "How much did the reading increase? (kWh)",
+    "trace": [
+      "2026-12-05T10:42:00+02:00 · education.activity-design · processing",
+      "11:19:43 AM · ED3 → ED4",
+      "2026-12-05T10:42:00+02:00 · education.curriculum · sending",
+      "2026-12-05T10:42:00+02:00 · education.guidance · processing",
+      "2026-12-05T10:42:00+02:00 · education.activity-design · sending",
+      "2026-12-05T10:42:00+02:00 · education.guidance · processing",
+      "11:19:43 AM · ED3 → ED4",
+      "2026-12-05T10:42:00+02:00 · education.curriculum · sending",
+      "2026-12-05T10:42:00+02:00 · education.guidance · processing",
+      "2026-12-05T10:42:00+02:00 · education.activity-design · sending",
+      "2026-12-05T10:42:00+02:00 · education.guidance · processing",
+      "11:19:44 AM · ED4 → ED5",
+      "2026-12-05T10:42:00+02:00 · education.curriculum · sending",
+      "2026-12-05T10:42:00+02:00 · education.assessment · processing",
+      "2026-12-05T10:42:00+02:00 · education.activity-design · sending",
+      "2026-12-05T10:42:00+02:00 · education.assessment · processing",
+      "2026-12-05T10:42:00+02:00 · education.guidance · sending",
+      "2026-12-05T10:42:00+02:00 · education.assessment · processing",
+      "2026-12-05T10:42:00+02:00 · education.assessment · completed",
+      "2026-12-05T10:42:00+02:00 · education.city-data · education.facility.context"
+    ],
+    "return_message": {
+      "schema_version": "3.0",
+      "message_id": "85d90aeb-3ac1-4e91-aac4-97e9ad637c73",
+      "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+      "message_type": "event",
+      "event_type": "education.facility.context",
+      "relationship_id": "R15",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "energy",
+      "simulated": true,
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "scenario_id": "SCN-energy-learning",
+      "payload": {
+        "facility_group": "SCHOOL-DEMO",
+        "window_start": "2026-12-05T08:00:00.000Z",
+        "window_end": "2026-12-05T08:52:00.000Z",
+        "schedule_label": "class session",
+        "source_ref": "FIX-MAP-01"
+      }
+    },
+    "return_status": "hub_ack",
+    "education_receipts": [
+      {
+        "schema_version": "3.0",
+        "message_type": "agent_activity",
+        "message_id": "9526e8ef-6494-43ee-ac20-a14dcd8863b4",
+        "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+        "scenario_id": "SCN-energy-learning",
+        "source_module": "education",
+        "source_agent_id": "education.city-data",
+        "target_module": "platform",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "status": "processing",
+        "payload": {
+          "action": "validated_dataset",
+          "summary": "validated_dataset",
+          "related_message_id": "5c291752-f452-4d44-abe0-1f0455b180ff"
+        }
+      },
+      {
+        "schema_version": "3.0",
+        "message_type": "agent_activity",
+        "message_id": "23275555-3626-4084-80de-c2dbf6a64f3e",
+        "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+        "scenario_id": "SCN-energy-learning",
+        "source_module": "education",
+        "source_agent_id": "education.city-data",
+        "target_module": "platform",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "simulated": true,
+        "status": "processing",
+        "payload": {
+          "action": "validated_dataset",
+          "summary": "validated_dataset",
+          "related_message_id": "c51fcffd-0b28-4dd1-bf51-7511b367e4b5"
+        }
+      }
+    ],
+    "partner_file_match": null,
+    "partner_acknowledgement": [
+      {
+        "message_id": "e097dc08-0673-4cf2-8dfc-fcf67f8ee5da",
+        "related_message_id": "85d90aeb-3ac1-4e91-aac4-97e9ad637c73",
+        "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
+        "source_agent_id": "energy.energy-analysis",
+        "timestamp": "2026-12-05T10:42:00+02:00",
+        "status": "completed",
+        "scenario_id": "SCN-energy-learning"
+      }
+    ]
+  }
+}

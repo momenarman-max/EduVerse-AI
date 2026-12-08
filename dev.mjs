@@ -32,9 +32,9 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const root=fileURLToPath(new URL('.',import.meta.url)),url='http://127.0.0.1:'+port,session=randomUUID();
   execFileSync(process.execPath,['build.mjs'],{cwd:root,env:{...process.env,TEACHER_OWNER_EMAIL:owner},stdio:'inherit'});
   const worker=(await import(new URL('./dist/server/index.js',import.meta.url))).default;
-  const env={TEACHER_GATEWAY_SECRET:randomUUID(),BUCKET:localBucket(process.env.DEV_DATA_DIR||join(tmpdir(),'eduverse-dev-'+createHash('sha256').update(root).digest('hex').slice(0,12))),LOCAL_ASSETS:path=>readFileSync(join(root,'web',path.slice(1)))};
+  const env={TEACHER_GATEWAY_SECRET:randomUUID(),BUCKET:localBucket(process.env.DEV_DATA_DIR||join(tmpdir(),'eduverse-dev-'+createHash('sha256').update(root).digest('hex').slice(0,12))),LOCAL_ASSETS:path=>readFileSync(join(root,path.slice(1)))};
   // Optional provider credentials stay in the local Worker runtime.
-  for(const key of ['OPENAI_API_KEY','WATER_HINT_MODEL','HUB_URL','HUB_API_KEY','EDUCATION_TEST_CLOCK','EDUCATION_MAX_AGE_SECONDS']){
+  for(const key of ['OPENAI_API_KEY','WATER_HINT_MODEL','HUB_URL','HUB_API_KEY','ENERGY_RECEIPT_KEY','EDUCATION_TEST_CLOCK','EDUCATION_MAX_AGE_SECONDS']){
     if(process.env[key])env[key]=process.env[key];
   }
   http.createServer(async(req,res)=>{

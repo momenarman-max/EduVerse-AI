@@ -32,10 +32,57 @@ function eduActivity(env,base,agent,status,action,to){
 async function eduSend(env,key,create){
  const bucket=env.BUCKET;
  const event=await eduOnce(bucket,'out/'+key,create);
+ if(event.event_type==='education.facility.context')await eduOnce(bucket,'schedule-index/'+event.message_id,()=>key);
  if(await bucket.get(eduPrefix+'ack/'+key))return event;
  const ack=await eduCall(env,'/v1/events',event);
  if(ack.accepted!==true||ack.message_id!==event.message_id)throw eduFault('INVALID_HUB_ACK',503);
  await bucket.put(eduPrefix+'ack/'+key,'true');return event;
+}
+async function energyReceipt(request,env){
+ if(request.method!=='POST')throw eduFault('METHOD_NOT_ALLOWED',405);
+ if(!env.ENERGY_RECEIPT_KEY)throw eduFault('RECEIPT_CHANNEL_UNCONFIGURED',503);
+ if(request.headers.get('Authorization')!=='Bearer '+env.ENERGY_RECEIPT_KEY)throw eduFault('FORBIDDEN',403);
+ const raw=await request.text();
+ if(raw.length>8192)throw eduFault('INVALID_RECEIPT',400);
+ let e;try{e=JSON.parse(raw)}catch{throw eduFault('INVALID_RECEIPT')}
+ const related=e?.payload?.related_message_id;
+ if(!eduUUID.test(related)||!eduUUID.test(e?.message_id)||related===e.message_id||e.schema_version!=='3.0'||
+    e.source_module!=='energy'||e.source_agent_id!=='energy.energy-analysis'||e.target_module!=='platform'||
+    e.message_type!=='agent_activity'||e.simulated!==true||!['active','processing','completed','error'].includes(e.status)||
+    typeof e.payload.action!=='string'||!e.payload.action.trim()||typeof e.payload.summary!=='string'||!e.payload.summary.trim()||
+    !Number.isFinite(Date.parse(e.timestamp)))throw eduFault('INVALID_RECEIPT');
+ const bucket=env.BUCKET,index=await bucket.get(eduPrefix+'schedule-index/'+related);
+ const key=index&&await index.json(),out=key&&await bucket.get(eduPrefix+'out/'+key);
+ if(!out)throw eduFault('UNKNOWN_MESSAGE',404);
+ const schedule=await out.json();
+ if(schedule.correlation_id!==e.correlation_id||schedule.scenario_id!==e.scenario_id||schedule.incident_id!==e.incident_id||
+    Date.parse(e.timestamp)<Date.parse(schedule.timestamp)||Date.parse(e.timestamp)>Date.parse(eduTime(env))+300000)throw eduFault('RECEIPT_MISMATCH',409);
+ // Keep only the identifiers and status needed to demonstrate the handoff.
+ const receipt={message_id:e.message_id,related_message_id:related,correlation_id:e.correlation_id,
+   source_agent_id:e.source_agent_id,timestamp:e.timestamp,status:e.status,scenario_id:e.scenario_id};
+ const saved=await eduOnce(bucket,'energy-log/'+e.message_id,()=>receipt);
+ if(eduStable(saved)!==eduStable(receipt))throw eduFault('CONFLICT',409);
+ // Keep each observation, including a subsequent processing error.
+ await eduOnce(bucket,'receipts/'+related+'/'+e.message_id,()=>receipt);
+ return json({received:true,message_id:e.message_id});
+}
+async function energyEvidence(env,ids){
+ const bucket=env.BUCKET,key=ids.join('_')+'/assess/context';
+ async function acknowledged(k){
+  if(!await bucket.get(eduPrefix+'ack/'+k))return null;
+  return (await bucket.get(eduPrefix+'out/'+k))?.json();
+ }
+ const incoming=await Promise.all(ids.map(id=>acknowledged(id+'/receive')));
+ const event=await acknowledged(key),receipts=[];
+ if(event){
+  await eduOnce(bucket,'schedule-index/'+event.message_id,()=>key);
+  let cursor;
+  do{const page=await bucket.list({prefix:eduPrefix+'receipts/'+event.message_id+'/',cursor});
+   for(const o of page.objects)receipts.push(await (await bucket.get(o.key)).json());
+   cursor=page.truncated?page.cursor:undefined;
+  }while(cursor);
+ }
+ return {event:event||null,incoming,receipts:receipts.sort((a,b)=>Date.parse(a.timestamp)-Date.parse(b.timestamp))};
 }
 let eduRegistration;
 async function eduRegister(env){
@@ -120,15 +167,13 @@ async function educationIntegration(request,url,env){
    if(request.method!=='GET')throw eduFault('METHOD_NOT_ALLOWED',405);
    await eduRegister(env);return json({status:'ok',version:'3.0',time:eduTime(env)});
   }
+  if(url.pathname==='/api/education/hub/energy-receipt')return await energyReceipt(request,env);
   if(!siteOwner(request))throw eduFault('FORBIDDEN',403);
   if(request.method!=='POST'||request.headers.get('origin')!==url.origin)throw eduFault('FORBIDDEN',403);
   if(url.pathname==='/api/education/hub/context'){
    const {ids}=await request.json();
    if(!Array.isArray(ids)||ids.length!==2||!ids.every(id=>typeof id==='string'&&eduUUID.test(id))||ids[0]===ids[1])throw eduFault('INVALID_MESSAGE');
-   const key=ids.join('_')+'/assess/context';
-   const ack=await env.BUCKET.get(eduPrefix+'ack/'+key);
-   const stored=ack&&await env.BUCKET.get(eduPrefix+'out/'+key);
-   return json({event:stored?await stored.json():null});
+   return json(await energyEvidence(env,ids));
   }
   await eduRegister(env);
   if(url.pathname==='/api/education/hub/step')return json({trace:await eduStep(env,await request.json())});

@@ -1,24 +1,19 @@
 {
   "site": "https://madinati-city-learning-lab.wael2yasser3.chatgpt.site/education-v8.html",
-  "tested_at": "2026-12-06T12:14:47.464Z",
+  "tested_at": "2026-12-06T11:58:43.242Z",
   "results": [
     {
       "sector": "waste",
       "mode": "combined",
-      "simulation": "60 kg · الفرق 20 kg (50%)",
-      "summary": "4\nمحاولات مسجّلة\n2\nتلميحات مسجّلة\nصحيح\nالاختبار المستقل",
       "files": [
         [
           "inputs/waste/both.json"
         ]
       ],
       "screenshots": [
-        "screenshots/waste-what-if.png",
-        "screenshots/waste-teacher.png",
         "screenshots/waste-combined.png"
       ],
       "assessment": [
-        "السؤال الأول · 55 · تحتاج الإجابة إلى مراجعة · اطرح القراءة الأولى من الثانية.",
         "السؤال الأول · 15 · صحيح",
         "تدريب موجّه · 37.5 · صحيح · اقسم الفرق على القراءة الأولى واضرب في 100.",
         "اختبار مستقل · 25 · صحيح"
@@ -28,7 +23,6 @@
     {
       "sector": "waste",
       "mode": "sequential",
-      "summary": "3\nمحاولات مسجّلة\n1\nتلميحات مسجّلة\nصحيح\nالاختبار المستقل",
       "files": [
         [
           "inputs/waste/reading-1.json"
@@ -51,7 +45,6 @@
     {
       "sector": "waste",
       "mode": "together",
-      "summary": "3\nمحاولات مسجّلة\n1\nتلميحات مسجّلة\nصحيح\nالاختبار المستقل",
       "files": [
         [
           "inputs/waste/reading-1.json",
@@ -71,15 +64,12 @@
     {
       "sector": "energy",
       "mode": "combined",
-      "simulation": "150 kWh · الفرق 50 kWh (50%)",
-      "summary": "3\nمحاولات مسجّلة\n1\nتلميحات مسجّلة\nصحيح\nالاختبار المستقل",
       "files": [
         [
           "inputs/energy/both.json"
         ]
       ],
       "screenshots": [
-        "screenshots/energy-what-if.png",
         "screenshots/energy-combined.png"
       ],
       "assessment": [
@@ -92,7 +82,6 @@
     {
       "sector": "energy",
       "mode": "sequential",
-      "summary": "3\nمحاولات مسجّلة\n1\nتلميحات مسجّلة\nصحيح\nالاختبار المستقل",
       "files": [
         [
           "inputs/energy/reading-1.json"
@@ -115,7 +104,6 @@
     {
       "sector": "energy",
       "mode": "together",
-      "summary": "3\nمحاولات مسجّلة\n1\nتلميحات مسجّلة\nصحيح\nالاختبار المستقل",
       "files": [
         [
           "inputs/energy/reading-1.json",
@@ -135,7 +123,6 @@
     {
       "sector": "transportation",
       "mode": "single",
-      "summary": "3\nمحاولات مسجّلة\n1\nتلميحات مسجّلة\nصحيح\nالاختبار المستقل",
       "files": [
         [
           "inputs/transportation/reading.json"
@@ -154,7 +141,6 @@
     {
       "sector": "healthcare",
       "mode": "single",
-      "summary": "3\nمحاولات مسجّلة\n1\nتلميحات مسجّلة\nصحيح\nالاختبار المستقل",
       "files": [
         [
           "inputs/healthcare/reading.json"
@@ -173,15 +159,12 @@
     {
       "sector": "water",
       "mode": "combined",
-      "simulation": "16 m³ · الفرق 8 m³ (100%)",
-      "summary": "3\nمحاولات مسجّلة\n1\nتلميحات مسجّلة\nصحيح\nالاختبار المستقل",
       "files": [
         [
           "inputs/water/both.json"
         ]
       ],
       "screenshots": [
-        "screenshots/water-what-if.png",
         "screenshots/water-combined.png"
       ],
       "assessment": [
@@ -194,7 +177,6 @@
     {
       "sector": "water",
       "mode": "sequential",
-      "summary": "3\nمحاولات مسجّلة\n1\nتلميحات مسجّلة\nصحيح\nالاختبار المستقل",
       "files": [
         [
           "inputs/water/reading-1.json"
@@ -217,7 +199,6 @@
     {
       "sector": "water",
       "mode": "together",
-      "summary": "3\nمحاولات مسجّلة\n1\nتلميحات مسجّلة\nصحيح\nالاختبار المستقل",
       "files": [
         [
           "inputs/water/reading-1.json",
@@ -237,7 +218,6 @@
     {
       "sector": "emergency",
       "mode": "single",
-      "summary": "3\nمحاولات مسجّلة\n1\nتلميحات مسجّلة\nصحيح\nالاختبار المستقل",
       "files": [
         [
           "inputs/emergency/reading.json"
@@ -256,7 +236,6 @@
     {
       "sector": "agriculture",
       "mode": "single",
-      "summary": "3\nمحاولات مسجّلة\n1\nتلميحات مسجّلة\nصحيح\nالاختبار المستقل",
       "files": [
         [
           "inputs/agriculture/reading.json"

@@ -1,0 +1,148 @@
+{
+  "base": "http://127.0.0.1:4628",
+  "started_at": "2026-12-08T09:18:57.722Z",
+  "browser": "158.0.4370.45",
+  "cases": [
+    {
+      "sector": "energy",
+      "scenario": "SCN-energy-learning",
+      "route": "R15",
+      "rejection": "badSpan",
+      "recovered": true,
+      "imported": "energy.consumption.summary.json",
+      "answers": [
+        "20",
+        "20",
+        [
+          "20",
+          "25"
+        ]
+      ],
+      "return_status": "local_generation",
+      "independent_check": "passed after a deliberately incorrect first-stage answer",
+      "agents": 5,
+      "offline": "downloaded and solved without network",
+      "status": "passed"
+    },
+    {
+      "sector": "waste",
+      "scenario": "SCN-waste-learning",
+      "route": "R24",
+      "rejection": "badMaterial",
+      "recovered": true,
+      "imported": "waste.collection.summary.json",
+      "answers": [
+        "15",
+        "37.5",
+        "25"
+      ],
+      "return_status": null,
+      "independent_check": "passed after a deliberately incorrect first-stage answer",
+      "agents": 5,
+      "status": "passed"
+    },
+    {
+      "sector": "transportation",
+      "scenario": "SCN-city-learning",
+      "route": "R04",
+      "rejection": "badTime",
+      "recovered": true,
+      "imported": "transportation.delay.summary.json",
+      "answers": [
+        "2",
+        "4",
+        "6"
+      ],
+      "return_status": null,
+      "independent_check": "passed after a deliberately incorrect first-stage answer",
+      "agents": 5,
+      "status": "passed"
+    },
+    {
+      "sector": "healthcare",
+      "scenario": "SCN-city-learning",
+      "route": "R10",
+      "rejection": "badUnit",
+      "recovered": true,
+      "imported": "healthcare.capacity.summary.json",
+      "answers": [
+        "3",
+        "6",
+        "9"
+      ],
+      "return_status": null,
+      "independent_check": "passed after a deliberately incorrect first-stage answer",
+      "agents": 5,
+      "status": "passed"
+    },
+    {
+      "sector": "water",
+      "scenario": "SCN-city-learning",
+      "route": "R19",
+      "rejection": "badUnit",
+      "recovered": true,
+      "imported": "water.consumption.summary.json",
+      "answers": [
+        "8000",
+        "16000",
+        "24000"
+      ],
+      "return_status": null,
+      "independent_check": "passed after a deliberately incorrect first-stage answer",
+      "agents": 5,
+      "status": "passed"
+    },
+    {
+      "sector": "emergency",
+      "scenario": "SCN-city-learning",
+      "route": "R23",
+      "rejection": "badApproval",
+      "recovered": true,
+      "imported": "emergency.teaching.summary.json",
+      "answers": [
+        "APR-DEMO-01",
+        "APR-DEMO-01",
+        "reject"
+      ],
+      "return_status": null,
+      "independent_check": "passed after a deliberately incorrect first-stage answer",
+      "agents": 5,
+      "status": "passed"
+    },
+    {
+      "sector": "agriculture",
+      "scenario": "SCN-city-learning",
+      "route": "R25",
+      "rejection": "badUnit",
+      "recovered": true,
+      "imported": "agriculture.harvest.summary.json",
+      "answers": [
+        "30000",
+        "60000",
+        "90000"
+      ],
+      "return_status": null,
+      "independent_check": "passed after a deliberately incorrect first-stage answer",
+      "agents": 5,
+      "status": "passed"
+    },
+    {
+      "sector": "agriculture",
+      "scenario": "SCN-harvest-market",
+      "route": "R25",
+      "rejection": "badSource",
+      "recovered": true,
+      "imported": "agriculture.harvest-market.json",
+      "answers": [
+        "30000",
+        "60000",
+        "90000"
+      ],
+      "return_status": null,
+      "independent_check": "passed after a deliberately incorrect first-stage answer",
+      "agents": 5,
+      "status": "passed"
+    }
+  ],
+  "finished_at": "2026-12-08T09:19:19.107Z"
+}

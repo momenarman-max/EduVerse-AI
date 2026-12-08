@@ -1,0 +1,10 @@
+{
+  "environment": "local browser, two scripted participants",
+  "observed": {
+    "scope": "supervised_shared_device",
+    "group": "0c6c82ae-31e4-46d3-a163-e3f5f86b73ea",
+    "participants": 2,
+    "submitted": 2,
+    "first_try_both_correct": 1
+  }
+}

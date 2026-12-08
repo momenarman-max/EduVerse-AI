@@ -1,0 +1,421 @@
+{
+  "tested_at": "2026-12-08T09:21:38.648Z",
+  "origin": "https://madinati-city-learning-lab.wael2yasser3.chatgpt.site",
+  "areas": [
+    "lessons",
+    "teaching",
+    "city"
+  ],
+  "pages": [
+    "/",
+    "/sectors.html",
+    "/education-v8.html",
+    "/education-offline.html",
+    "/energy-task.html",
+    "/water-field.html",
+    "/locales/en.json",
+    "/locales/uk.json"
+  ],
+  "languages": [
+    "en",
+    "uk",
+    "ar"
+  ],
+  "assets": [
+    {
+      "file": "activity-images/crisis-scene.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "activity-images/crisis.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "activity-images/energy-scene.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "activity-images/energy.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "activity-images/health-scene.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "activity-images/health.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "activity-images/shelter-scene.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "activity-images/shelter.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "activity-images/waste-scene.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "activity-images/waste.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "activity-images/water-scene.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "activity-images/water.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "city-lab-icon.png",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/cover.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/crisis-final.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/crisis-first.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/crisis-hint.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/en/cover.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/en/crisis-final.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/en/crisis-first.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/en/crisis-hint.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/en/energy-final.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/en/energy-first.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/en/energy-hint.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/en/experiments.pdf",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/en/health-final.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/en/health-first.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/en/health-hint.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/en/shelter-final.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/en/shelter-first.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/en/shelter-hint.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/en/waste-final.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/en/waste-first.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/en/waste-hint.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/en/water-final.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/en/water-first.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/en/water-hint.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/energy-final.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/energy-first.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/energy-hint.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/experiments.pdf",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/health-final.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/health-first.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/health-hint.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/shelter-final.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/shelter-first.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/shelter-hint.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/uk/cover.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/uk/crisis-final.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/uk/crisis-first.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/uk/crisis-hint.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/uk/energy-final.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/uk/energy-first.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/uk/energy-hint.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/uk/experiments.pdf",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/uk/health-final.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/uk/health-first.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/uk/health-hint.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/uk/shelter-final.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/uk/shelter-first.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/uk/shelter-hint.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/uk/waste-final.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/uk/waste-first.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/uk/waste-hint.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/uk/water-final.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/uk/water-first.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/uk/water-hint.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/waste-final.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/waste-first.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/waste-hint.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/water-final.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/water-first.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "experiment-report/water-hint.jpg",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "favicon.ico",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "link-cover-v2.png",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "madinati-tab-32.png",
+      "http": 200,
+      "matches_source": true
+    },
+    {
+      "file": "social-preview.jpg",
+      "http": 200,
+      "matches_source": true
+    }
+  ],
+  "health": {
+    "http": 503,
+    "body": {
+      "error": {
+        "code": "SERVICE_UNAVAILABLE",
+        "message": "SERVICE_UNAVAILABLE",
+        "details": {}
+      }
+    }
+  }
+}

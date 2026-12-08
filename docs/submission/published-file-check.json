@@ -1,0 +1,544 @@
+{
+  "site": "https://madinati-city-learning-lab.wael2yasser3.chatgpt.site",
+  "release": 86,
+  "checked_at": "2026-12-08T10:09:08.611Z",
+  "resources": 107,
+  "byte_identical": 100,
+  "files": [
+    {
+      "path": "/",
+      "comparison": "identical_application_html_with_host_script_before_body_close",
+      "application_sha256": "4988aa817f848351cf59edf9ffed12ab85040aedfb30bc2f01920938d2c6a45f"
+    },
+    {
+      "path": "/activity-images/crisis-scene.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "5a6685d0c5fb70491c929c119dc89b27fc7c3e73389ee7a89919a67518682db9"
+    },
+    {
+      "path": "/activity-images/crisis.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "c46c364c0462c64a6d5b5432536f299c81a0970b9682df34b34df45754cd4fdf"
+    },
+    {
+      "path": "/activity-images/energy-scene.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "bdb2fd3590fe04a7b9035df386b5aad95c2d138e801d8351919054d87d0f2ad5"
+    },
+    {
+      "path": "/activity-images/energy.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "a9c1f1a7b90364b4bc0830de409e53c8b38b2ae806d2cb5ba55424df663a6b06"
+    },
+    {
+      "path": "/activity-images/health-scene.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "5e5de38b99d0398033eaba29f8afd62ea135d18d3684afdbc399de04d1721399"
+    },
+    {
+      "path": "/activity-images/health.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "6c249c5e97c3fe3d2516b8f581d3811cbc91c46da6f77a1a878b66a4519041fa"
+    },
+    {
+      "path": "/activity-images/shelter-scene.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "0273af2cf4d48c0fdc6e6c45b36a39449ebd1e70121910187e18eb9d0634748d"
+    },
+    {
+      "path": "/activity-images/shelter.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "f1af65c688e7ef57a139b6837c0d11e018e516680acfe2de93b5519dac09d486"
+    },
+    {
+      "path": "/activity-images/waste-scene.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "28c77effd93cfa345122c362628290730797e8bc68e72d77cdb5f0fa82d2c690"
+    },
+    {
+      "path": "/activity-images/waste.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "7ba99870b689bff6cee22f354be687feefbceaa7814a836e4a4957f87b6cd9cf"
+    },
+    {
+      "path": "/activity-images/water-scene.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "8afac7d4d53c630a71832db16fdde00d8d848feaedb19c47b8cd22cd0161ae0d"
+    },
+    {
+      "path": "/activity-images/water.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "ed4b9eeb01ed9648cd461c767fee8ab74f914bdc726a7bbf9f7cefb054b82401"
+    },
+    {
+      "path": "/assets/classroom.2ac7bf9531cf1e1a.js",
+      "comparison": "byte_identical",
+      "application_sha256": "2ac7bf9531cf1e1a83e21649cbd6a3583ae46785e6c52edbb3d9e3070a4b8d72"
+    },
+    {
+      "path": "/assets/classroom.81436200046e9347.css",
+      "comparison": "byte_identical",
+      "application_sha256": "81436200046e934795e42163d0874c00d91f4d7b9c3f54914f948f6fdc37fa5d"
+    },
+    {
+      "path": "/assets/education.3175cfe1d17ed4ba.js",
+      "comparison": "byte_identical",
+      "application_sha256": "3175cfe1d17ed4baf9f7f18ca144d6b8224520ea7096529591e47a84548be7e1"
+    },
+    {
+      "path": "/city-lab-icon.png",
+      "comparison": "byte_identical",
+      "application_sha256": "6f4e962e38fae311083dcdb6427292479015dbd8680ced40bb020ad1ebf84ac1"
+    },
+    {
+      "path": "/education-offline.html",
+      "comparison": "identical_application_html_with_host_script_before_body_close",
+      "application_sha256": "cfbfeef3190e5b2eabfcece835da8ec0cc451867aa0ae2f20292431e22137c8c"
+    },
+    {
+      "path": "/education-v8.html",
+      "comparison": "identical_application_html_with_host_script_before_body_close",
+      "application_sha256": "8bcc26a24cb5eda8114b55e71358188f2502239d5fc2047d4cf6c28eae4b9f52"
+    },
+    {
+      "path": "/energy-follow.js",
+      "comparison": "byte_identical",
+      "application_sha256": "63fbfd3231e9a387bd12ddd9248a7c090b664652627f66fa5fc8bcfa9dc35739"
+    },
+    {
+      "path": "/energy-offline-sw.js",
+      "comparison": "byte_identical",
+      "application_sha256": "60580ef9cb6a248603f8bdc72b346992bacb7c67aada611e4312063b7929675c"
+    },
+    {
+      "path": "/energy-sync.js",
+      "comparison": "byte_identical",
+      "application_sha256": "807937fd865aa2261bdaae3c1e724b54336fdd450f8cdf90a792d091a474188f"
+    },
+    {
+      "path": "/energy-task.html",
+      "comparison": "identical_application_html_with_host_script_before_body_close",
+      "application_sha256": "b2edde7e1ddf5b16f046823c3c3a61eb32ae21c3dfa6fe504184de2b4e93b102"
+    },
+    {
+      "path": "/energy-task.js",
+      "comparison": "byte_identical",
+      "application_sha256": "0d55173d4ce09b002986e8b35bca58e1c6afe2862d3b866e8bbfe5b02fe3e8f3"
+    },
+    {
+      "path": "/experiment-report/cover.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "1681c5c5b7b7816d62961904ff152d9a27330ed4df66a14998830bbf185696a1"
+    },
+    {
+      "path": "/experiment-report/crisis-final.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "66fe6614fa41e31ffca58b35c93b6c014d6b4db3d990fe3caf788d1200dcde6b"
+    },
+    {
+      "path": "/experiment-report/crisis-first.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "7eec56fe72b3a9d60aa7244c2be08f6aa7a97a7534e59dee649423b29ef7931a"
+    },
+    {
+      "path": "/experiment-report/crisis-hint.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "427e2decdf6000ef0ddeebbcc410a9aaa8b01ea1a3ded65b0889eaa37953efdf"
+    },
+    {
+      "path": "/experiment-report/en/cover.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "5cf2b08888d2e77f215045a3db5dc551c0ae2e62ad62e34ea659f6d3badcef44"
+    },
+    {
+      "path": "/experiment-report/en/crisis-final.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "fe0877ae692b9e27ce7cea79a3aa0dbbc74e9a9f4231e2ba49321a13b11b29e5"
+    },
+    {
+      "path": "/experiment-report/en/crisis-first.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "6785ee7fe3322541c23c59e7559e600c0a8776a17d8dcdc3a9a9fa85765bfc29"
+    },
+    {
+      "path": "/experiment-report/en/crisis-hint.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "5ed122f8c263fe20833ced51da0a603be1d5c653beedb31ef0f12a86e244a3f7"
+    },
+    {
+      "path": "/experiment-report/en/energy-final.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "6550c1e82052315b7f00c8e721c08cd405758ecf432f455539b18003725bca57"
+    },
+    {
+      "path": "/experiment-report/en/energy-first.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "bad9d35106fe89d450adf4c64d0674cdccb0bdc61b3c460966485aeb53beea68"
+    },
+    {
+      "path": "/experiment-report/en/energy-hint.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "ccbc68b12779a30642284957beb533c22fdeb9375a583eaac28aae51393b3ae1"
+    },
+    {
+      "path": "/experiment-report/en/experiments.pdf",
+      "comparison": "byte_identical",
+      "application_sha256": "f1f19eee9e263eb30ec5884fb39bc11d1f47c769ee629b0c079e9af6ff3bcf35"
+    },
+    {
+      "path": "/experiment-report/en/health-final.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "1066ce40769b546e87d6af3a84f2b3af5dcb09d3ac5e788d290bc43a6d8ef759"
+    },
+    {
+      "path": "/experiment-report/en/health-first.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "d2ff63f20f0b2fe80d8d3311cbedfa9e5f41ddcc31a25bb7707117e6bac2ddc1"
+    },
+    {
+      "path": "/experiment-report/en/health-hint.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "fe6a2793a716dd8284d7636f7931398351afc8ba4722262dae366db190ce596d"
+    },
+    {
+      "path": "/experiment-report/en/shelter-final.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "9b24c397428236915e686b1f60a663bfa90de126b8684b196563c803ab6b9c67"
+    },
+    {
+      "path": "/experiment-report/en/shelter-first.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "6d10c14617e40a195c584b990a0407fd68f8bee5238503e2ffa230de3bb1d533"
+    },
+    {
+      "path": "/experiment-report/en/shelter-hint.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "d87a6b1c3785006c483139dca5317042f53bad2358bd9e35f370dbe9c3927c96"
+    },
+    {
+      "path": "/experiment-report/en/waste-final.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "de45af9fea85dd4fbd80338d21103ace596a4338000814448df55b634299199d"
+    },
+    {
+      "path": "/experiment-report/en/waste-first.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "4bb7761c522bf2fb522f1197e6e28f57ea449c69d8f07d088429069e50e15793"
+    },
+    {
+      "path": "/experiment-report/en/waste-hint.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "edc73ce913f4a88078f88277db33af56ad59f76c1c136286340cb2a2d859fd82"
+    },
+    {
+      "path": "/experiment-report/en/water-final.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "a21ce52476e0ad438969dea8098e35b89bf0aade187a00f50c14c364bcf18be2"
+    },
+    {
+      "path": "/experiment-report/en/water-first.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "01869f31eeb4cdf5349817d16007c0c06c0e76bbbbac3ebd33b61e68b441a0e9"
+    },
+    {
+      "path": "/experiment-report/en/water-hint.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "14a10ee9859f295ca66ee3b2d821447d44551f4954c1d07e7e8f040a8a3dff08"
+    },
+    {
+      "path": "/experiment-report/energy-final.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "4432579b42059343578e2adef7ed404dc1c4471b0dd3f484acaf5161653386d4"
+    },
+    {
+      "path": "/experiment-report/energy-first.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "693a13180e1ab578d858c1c40105bb83f99a208fb5098af17adc7571c1dc9f77"
+    },
+    {
+      "path": "/experiment-report/energy-hint.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "30e2be39284929a031987a48c2a12dc1a82b7423c2052ae85633894fd572fc79"
+    },
+    {
+      "path": "/experiment-report/experiments.pdf",
+      "comparison": "byte_identical",
+      "application_sha256": "0a3817a2ec719acafbb45d338ec2a0519475e211d876bd69d17f8fde2a300e82"
+    },
+    {
+      "path": "/experiment-report/health-final.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "0c9bdf478c33a340e9390a8c0a0e8fc3f046eb2c861c9c61ea6e7f8b8742792a"
+    },
+    {
+      "path": "/experiment-report/health-first.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "cfbad171c580a3fa60e9523408f37ecffc6820c21ac747a4819d207d7dc3a440"
+    },
+    {
+      "path": "/experiment-report/health-hint.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "c299c7634cf92b00d6c35c1e1ba997fa76e0470a821b9e5b8d430d338b5f445a"
+    },
+    {
+      "path": "/experiment-report/shelter-final.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "7148d5ede8b53d25f6db50a1db49203e385525a7cbf2b6f85ea86530102dfa59"
+    },
+    {
+      "path": "/experiment-report/shelter-first.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "e887d9a97f5cbbc16bb56b64b44862929995919621c473003bbead6c825922d8"
+    },
+    {
+      "path": "/experiment-report/shelter-hint.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "9d4d7a1482c79ccc6c8c1481701fada635b99f452345a5ec82608ce883439ce3"
+    },
+    {
+      "path": "/experiment-report/uk/cover.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "73e7e3ae2f849517329f5a973e33ec7b45eb34db8d772dbff6620a77a0eb43f1"
+    },
+    {
+      "path": "/experiment-report/uk/crisis-final.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "02c62b546b82952feff5fa6293a1c9d5b6f88c071bdee3cd99dc2ad4720342c4"
+    },
+    {
+      "path": "/experiment-report/uk/crisis-first.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "8161125dea9188bd7c71baa3b1520cbf4a4e34ca4bcf076258bde869a280792e"
+    },
+    {
+      "path": "/experiment-report/uk/crisis-hint.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "0195acb29307a351d7b15cc1df54a33962c2228fdf5bd7d48a4a66b262c76b3b"
+    },
+    {
+      "path": "/experiment-report/uk/energy-final.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "a557585be564d71dc83ee990c3a229fdbcc27d763cd5db4060a34f71cfedece2"
+    },
+    {
+      "path": "/experiment-report/uk/energy-first.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "fa9fe6e4f29c7d7631bd306d73d35101b3ee1a4e652d13febd7a5deba5eda353"
+    },
+    {
+      "path": "/experiment-report/uk/energy-hint.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "e26c3ed28c0a9cd916c522078eeb9c9eb1d967309c4de47a56b9d7ce6505e6a0"
+    },
+    {
+      "path": "/experiment-report/uk/experiments.pdf",
+      "comparison": "byte_identical",
+      "application_sha256": "86a0ac117db80996748a48cd7d8de971e48369d7fa0c8fd945a60ecf0a1fb45f"
+    },
+    {
+      "path": "/experiment-report/uk/health-final.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "13bfe7a87bbf463d30ee3c58ee96ea31c3ab01d5a079b3259f027c1c5fdfbe2c"
+    },
+    {
+      "path": "/experiment-report/uk/health-first.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "b7322c6d4bc784cb557e20e655c0ec1a79503b4d6f735f4db8db454121f3f5ac"
+    },
+    {
+      "path": "/experiment-report/uk/health-hint.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "6326a475ea74bdc6848f1383c1372494c1fa4404df4de68dd4ac78b373c5ebae"
+    },
+    {
+      "path": "/experiment-report/uk/shelter-final.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "6aca8880a7b5250ededa469c080a0e402f8b129f2d60c2e01a5c37b3b3d380cd"
+    },
+    {
+      "path": "/experiment-report/uk/shelter-first.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "90628a6d383a1e2d2577695e5d18c7dc6128ef8c19741a49504dad85af43f69d"
+    },
+    {
+      "path": "/experiment-report/uk/shelter-hint.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "520f6d81c73dc4089732e5b5f477316a015ac269ee58554b277bcb1ae45ece3e"
+    },
+    {
+      "path": "/experiment-report/uk/waste-final.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "31a745b80b86645ba2468bd437350154b809b61a31505c7092fea434fb21e1bc"
+    },
+    {
+      "path": "/experiment-report/uk/waste-first.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "b5c04c57ef50dbaaee7c626974f6842c7aba847596cdaba94c6a6295979aea87"
+    },
+    {
+      "path": "/experiment-report/uk/waste-hint.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "f499cd648cc429dbab5efae1298ee55f06a6acb3e111261f97b471ef2298c361"
+    },
+    {
+      "path": "/experiment-report/uk/water-final.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "18593b9a3334a893b61662837be86854a65b1a407188da87d27400a1361a44a7"
+    },
+    {
+      "path": "/experiment-report/uk/water-first.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "0e830be66090126c2b44607750d88071bcffc07a0ff9a4a941c70964495290ec"
+    },
+    {
+      "path": "/experiment-report/uk/water-hint.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "9133476f4cbdc224a5151ddb3801ac90aa8f5a60a685f9a1200926158f423c92"
+    },
+    {
+      "path": "/experiment-report/waste-final.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "90d57742ce6ef4669d5334a880299e4dc8342c3cdb3323135e7eac007032ca09"
+    },
+    {
+      "path": "/experiment-report/waste-first.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "150f5b9d79cb9ceefac3c9b248d8b615c26187b4302ecaccb442b38da432ae3a"
+    },
+    {
+      "path": "/experiment-report/waste-hint.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "1912ecb803ba6aacc9d506202fa17bb20f06979473be3ebb8788f1587fccc58a"
+    },
+    {
+      "path": "/experiment-report/water-final.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "cc9023379ff78a94de37769b4602567d029541e591d68d4d8d7cac7c58931528"
+    },
+    {
+      "path": "/experiment-report/water-first.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "f03eea49988b481ad3f95b3fe047af4377240e6203174d0730e3fd51de7fd030"
+    },
+    {
+      "path": "/experiment-report/water-hint.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "f671197316805d14a47f143d145a531c31db14e5e8c8fa50128295639d6b5c51"
+    },
+    {
+      "path": "/favicon.ico",
+      "comparison": "byte_identical",
+      "application_sha256": "0e21512f4ccd771dabdd1e95cce29d0cb7a267502046802c7682b7496767832a"
+    },
+    {
+      "path": "/index.html",
+      "comparison": "identical_application_html_with_host_script_before_body_close",
+      "application_sha256": "4988aa817f848351cf59edf9ffed12ab85040aedfb30bc2f01920938d2c6a45f"
+    },
+    {
+      "path": "/integration/evidence/classroom-check.json",
+      "comparison": "byte_identical",
+      "application_sha256": "19ae25b20a5cb59b21a8b7d04196bdda2f0439ac53f2035c2c54249560fd3e42"
+    },
+    {
+      "path": "/integration/evidence/energy-roundtrip.json",
+      "comparison": "byte_identical",
+      "application_sha256": "2df883516ffff08afaaf9f2d5a81145b024f976e1a436a605e1f37083a944ad5"
+    },
+    {
+      "path": "/integration/evidence/ui-published.json",
+      "comparison": "byte_identical",
+      "application_sha256": "f5c1b07446065a16ad43a25655f6fa12d5ef5eb76d1c6fa445497c9a39245fb7"
+    },
+    {
+      "path": "/integration/RESULTS-ar.pdf",
+      "comparison": "byte_identical",
+      "application_sha256": "1739f31981a804c65249fba71bd0808f7f8180a01f37f9349fd9eedd0f87f84c"
+    },
+    {
+      "path": "/link-cover-v2.png",
+      "comparison": "byte_identical",
+      "application_sha256": "4c12028d9af0fe4dc6a47bb570cc76a49eb671a52025e5fde58bbd91d05e769f"
+    },
+    {
+      "path": "/locales/en.json",
+      "comparison": "byte_identical",
+      "application_sha256": "b6224c487f9e5bf2f258c32dd6748a9fe35882596885629bccf660bb0f9ea474"
+    },
+    {
+      "path": "/locales/uk.json",
+      "comparison": "byte_identical",
+      "application_sha256": "861ac8c402ab6c7faa2f0a268a969323896d3cbf9bf1572c9c89782c02595b50"
+    },
+    {
+      "path": "/madinati-tab-32.png",
+      "comparison": "byte_identical",
+      "application_sha256": "184f7fd828042998fe1ec36dbc3eb3aa9146d036a332b7cf11ee8a412fa2cce7"
+    },
+    {
+      "path": "/navigation.css",
+      "comparison": "byte_identical",
+      "application_sha256": "b553de86016cea6f91771939e67fd26eb977c14efb9888d15e719ac283631378"
+    },
+    {
+      "path": "/nm-site.js",
+      "comparison": "byte_identical",
+      "application_sha256": "af77986940a1c2d270bfae8b053c5968e1297973d921e588a9b8b82ffd5318b2"
+    },
+    {
+      "path": "/paper.css",
+      "comparison": "byte_identical",
+      "application_sha256": "10c4ac2b880ebb2129836967710070e0ab396e2700d9486570454b720c5a953b"
+    },
+    {
+      "path": "/sector-cases.js",
+      "comparison": "byte_identical",
+      "application_sha256": "db02e0caa6dd97f5f0be6bef974cec3b753df52ef6fa205f227826a8b19f3557"
+    },
+    {
+      "path": "/sectors.css",
+      "comparison": "byte_identical",
+      "application_sha256": "46e22eb8acef9beec5c9f007a10a3a1f897f081928af90b9997531c0266f9953"
+    },
+    {
+      "path": "/sectors.html",
+      "comparison": "identical_application_html_with_host_script_before_body_close",
+      "application_sha256": "3b4c6cdb2b6e50f6c31bac033bfaa1e1ed099e61d58c2d09597816531219fb2f"
+    },
+    {
+      "path": "/sectors.js",
+      "comparison": "byte_identical",
+      "application_sha256": "993e81be8d296018385bb3455139fa72d3ac161f0e069912bace1525d098f3ca"
+    },
+    {
+      "path": "/site-nav.js",
+      "comparison": "byte_identical",
+      "application_sha256": "de9cfc9640ac253de22595796f34185c384354656b41380ff8fe49a4f0c42c64"
+    },
+    {
+      "path": "/social-preview.jpg",
+      "comparison": "byte_identical",
+      "application_sha256": "15a077010d51b02ba05df5d01ade0a4cafde333579ff2aea77679b7944a682eb"
+    },
+    {
+      "path": "/store.js",
+      "comparison": "byte_identical",
+      "application_sha256": "fb88e70df66da91c64cb989fbcef3a2e7ede50f67f73b456bf1de0fcfc21e40f"
+    },
+    {
+      "path": "/water-delivery.js",
+      "comparison": "byte_identical",
+      "application_sha256": "f4d58b45272e8108d8469165c92c1c05b25201e7efe10e0c889f2566346a593d"
+    },
+    {
+      "path": "/water-field.html",
+      "comparison": "identical_application_html_with_host_script_before_body_close",
+      "application_sha256": "188fcdc94acd9b1b71df240108a83daeba1d9e98b04c93d1c206a945a89a7c83"
+    },
+    {
+      "path": "/water-field.js",
+      "comparison": "byte_identical",
+      "application_sha256": "e697d3242c80fee408a2a21280727756eeb14536e060c4eb99e05d96d2ef03d2"
+    }
+  ]
+}

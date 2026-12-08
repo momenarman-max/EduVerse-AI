@@ -2,10 +2,10 @@
   "environment": "local mock Hub",
   "clock": "2026-12-05T10:42:00+02:00",
   "scenarios": [
+    "SCN-harvest-market",
     "SCN-city-learning",
     "SCN-energy-learning",
-    "SCN-waste-learning",
-    "SCN-harvest-market"
+    "SCN-waste-learning"
   ],
   "agents": [
     {
@@ -43,16 +43,16 @@
     {
       "relationship_id": "R25",
       "accepted": [
-        "6c5e1220-2da2-4644-8978-55576f89740c",
-        "26efd847-93ad-4a62-b726-5746d01dd757"
+        "a4075854-b9fb-448f-bb9f-42df7f87f2f3",
+        "6c5e1220-2da2-4644-8978-55576f89740c"
       ],
       "rejected": [
         {
-          "message_id": "83131717-6b47-4f3b-b756-2b3d35018eb3",
+          "message_id": "1e29c3f5-c902-4644-ac5c-92d52cbb25ec",
           "code": "INVALID_MESSAGE"
         },
         {
-          "message_id": "03ce2110-fcfc-4238-b95e-4cc8939565bc",
+          "message_id": "39893135-d8f0-42ae-8af5-b58db5a86ae6",
           "code": "INVALID_MESSAGE"
         }
       ],
@@ -65,7 +65,7 @@
       ],
       "rejected": [
         {
-          "message_id": "e0f07df4-32df-4270-8e3f-0ccb4fffc698",
+          "message_id": "c9651955-456b-4ec4-84df-b8df5f5cf933",
           "code": "INVALID_MESSAGE"
         }
       ],
@@ -79,11 +79,11 @@
       ],
       "rejected": [
         {
-          "message_id": "19484eb9-dee2-4acb-8ede-45569c48eda7",
+          "message_id": "de59d3e2-13dc-40ab-9a30-f3d5ddb4a340",
           "code": "INVALID_MESSAGE"
         },
         {
-          "message_id": "225de33b-a0f4-463a-b7a3-8e8ae02574e9",
+          "message_id": "1ebd9ddc-1561-462d-8085-6d9737b09619",
           "code": "INVALID_MESSAGE"
         }
       ],
@@ -96,7 +96,7 @@
       ],
       "rejected": [
         {
-          "message_id": "0ecdd7d9-6ce8-4eaa-88e7-b5d45df19102",
+          "message_id": "a48b4327-c0c4-46bd-81dd-2ea699aa22e8",
           "code": "INVALID_MESSAGE"
         }
       ],
@@ -109,7 +109,7 @@
       ],
       "rejected": [
         {
-          "message_id": "f4a2a5ac-da57-4a95-b60e-ec8f44ce95e4",
+          "message_id": "4b8bbf4a-7332-453d-8d7e-22ffc1668ea3",
           "code": "INVALID_MESSAGE"
         }
       ],
@@ -123,11 +123,11 @@
       ],
       "rejected": [
         {
-          "message_id": "b3312b17-6e10-4baf-92db-ceb5ff40a1b9",
+          "message_id": "308197c6-c40b-4b60-81e8-e4e4b0471ffd",
           "code": "INVALID_MESSAGE"
         },
         {
-          "message_id": "c8e5e9c5-85c7-45d3-859a-3e3a86f6c30b",
+          "message_id": "628ba6be-c003-4a91-a263-df4ed2cd37ef",
           "code": "INVALID_MESSAGE"
         }
       ],
@@ -140,7 +140,7 @@
       ],
       "rejected": [
         {
-          "message_id": "2a516ab6-0c36-4ad3-aa84-b2ff87be2a66",
+          "message_id": "765e2a8e-7c6f-48a2-8af7-4e6c0518e63b",
           "code": "INVALID_MESSAGE"
         }
       ],
@@ -149,99 +149,99 @@
   ],
   "rejections": [
     {
-      "message_id": "83131717-6b47-4f3b-b756-2b3d35018eb3",
+      "message_id": "1e29c3f5-c902-4644-ac5c-92d52cbb25ec",
       "code": "INVALID_MESSAGE"
     },
     {
-      "message_id": "e0f07df4-32df-4270-8e3f-0ccb4fffc698",
+      "message_id": "39893135-d8f0-42ae-8af5-b58db5a86ae6",
       "code": "INVALID_MESSAGE"
     },
     {
-      "message_id": "19484eb9-dee2-4acb-8ede-45569c48eda7",
+      "message_id": "c9651955-456b-4ec4-84df-b8df5f5cf933",
       "code": "INVALID_MESSAGE"
     },
     {
-      "message_id": "225de33b-a0f4-463a-b7a3-8e8ae02574e9",
+      "message_id": "de59d3e2-13dc-40ab-9a30-f3d5ddb4a340",
       "code": "INVALID_MESSAGE"
     },
     {
-      "message_id": "0ecdd7d9-6ce8-4eaa-88e7-b5d45df19102",
+      "message_id": "1ebd9ddc-1561-462d-8085-6d9737b09619",
       "code": "INVALID_MESSAGE"
     },
     {
-      "message_id": "f4a2a5ac-da57-4a95-b60e-ec8f44ce95e4",
+      "message_id": "a48b4327-c0c4-46bd-81dd-2ea699aa22e8",
       "code": "INVALID_MESSAGE"
     },
     {
-      "message_id": "b3312b17-6e10-4baf-92db-ceb5ff40a1b9",
+      "message_id": "4b8bbf4a-7332-453d-8d7e-22ffc1668ea3",
       "code": "INVALID_MESSAGE"
     },
     {
-      "message_id": "c8e5e9c5-85c7-45d3-859a-3e3a86f6c30b",
+      "message_id": "308197c6-c40b-4b60-81e8-e4e4b0471ffd",
       "code": "INVALID_MESSAGE"
     },
     {
-      "message_id": "2a516ab6-0c36-4ad3-aa84-b2ff87be2a66",
+      "message_id": "628ba6be-c003-4a91-a263-df4ed2cd37ef",
       "code": "INVALID_MESSAGE"
     },
     {
-      "message_id": "03ce2110-fcfc-4238-b95e-4cc8939565bc",
+      "message_id": "765e2a8e-7c6f-48a2-8af7-4e6c0518e63b",
       "code": "INVALID_MESSAGE"
     },
     {
-      "message_id": "4a225fd6-8b6e-4e8f-9c23-57c9390bc7e1",
+      "message_id": "b5a1e4c5-46fd-46ea-9c11-0b4a0fce52c8",
       "code": "UNAUTHORIZED_DIRECTION"
     },
     {
-      "message_id": "383e93be-5910-4f21-80f7-e94e4a9799c7",
+      "message_id": "a5795e8c-593f-4344-b196-99aec4279c9d",
       "code": "UNAUTHORIZED_DIRECTION"
     },
     {
-      "message_id": "6f7270ea-b5e7-4ed1-b4b4-675cc06dafd6",
+      "message_id": "63584898-737e-4c0a-a9ab-472ae5216889",
       "code": "UNAUTHORIZED_DIRECTION"
     },
     {
-      "message_id": "bc5e3c77-5eb0-46cf-a01e-d282a88a5c76",
+      "message_id": "f39008b3-50f8-416d-84b5-aa1f89f9cdd4",
       "code": "UNAUTHORIZED_DIRECTION"
     },
     {
-      "message_id": "727832c4-9475-428a-9d62-4f0bb3c7f760",
+      "message_id": "ebf6af95-2fa2-4083-920a-491a56a13b7a",
       "code": "UNAUTHORIZED_DIRECTION"
     },
     {
-      "message_id": "241be8f3-fa55-4894-9522-f3f0b2afc89d",
+      "message_id": "c8190dce-87cf-453b-994d-6f9bcf8b6f90",
       "code": "UNAUTHORIZED_DIRECTION"
     },
     {
-      "message_id": "ea5b53e8-2ae9-47d2-95d3-45221427b1e1",
+      "message_id": "86fce62f-6e6e-4c51-8a40-ca6d3f8efeef",
       "code": "UNAUTHORIZED_DIRECTION"
     },
     {
-      "message_id": "1ae78ea3-c721-4f4a-bf12-c5700374b594",
+      "message_id": "3a9d9ecd-42a0-4c7b-9528-58f85d288c90",
       "code": "UNAUTHORIZED_DIRECTION"
     },
     {
-      "message_id": "1a473f12-d79d-4d04-8472-92868bce0f30",
+      "message_id": "fcb64653-d4a2-4f21-acbd-343d3ba5c111",
       "code": "UNAUTHORIZED_DIRECTION"
     },
     {
-      "message_id": "b28ff5d2-9d13-41ca-8eee-8ab08b3db957",
+      "message_id": "4acfd36a-a785-4be8-a6dd-6db5ca1fcb63",
       "code": "UNAUTHORIZED_DIRECTION"
     },
     {
-      "message_id": "5bc19b2f-ef10-479b-9a77-eb4a2470820b",
+      "message_id": "f954b2c6-e128-4e2a-8c2b-b62b4d1109cd",
       "code": "INVALID_MESSAGE"
     },
     {
-      "message_id": "6c5e1220-2da2-4644-8978-55576f89740c",
+      "message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3",
       "code": "UNAUTHORIZED_DIRECTION"
     },
     {
-      "message_id": "6c5e1220-2da2-4644-8978-55576f89740c",
+      "message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3",
       "code": "STALE_DATA"
     },
     {
-      "message_id": "6c5e1220-2da2-4644-8978-55576f89740c",
+      "message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3",
       "code": "CONFLICT"
     }
   ],
@@ -249,8 +249,8 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "aff3ac9c-dbb6-449e-bc1c-5c8cb57d31b2",
-      "correlation_id": "b033b616-7171-49ed-8e02-1ef1fd501df7",
+      "message_id": "fb899c20-1d41-41e4-a268-49cda88815d0",
+      "correlation_id": "b0880aa2-7c21-4454-8ea8-40227e1414bc",
       "scenario_id": "SCN-education-startup",
       "source_module": "education",
       "source_agent_id": "education.city-data",
@@ -266,8 +266,8 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "0698b246-db3d-402b-99d8-b5102b2d67d8",
-      "correlation_id": "b033b616-7171-49ed-8e02-1ef1fd501df7",
+      "message_id": "cb49a649-46d6-4aae-8ee5-12e16deb9add",
+      "correlation_id": "b0880aa2-7c21-4454-8ea8-40227e1414bc",
       "scenario_id": "SCN-education-startup",
       "source_module": "education",
       "source_agent_id": "education.curriculum",
@@ -283,8 +283,8 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "9e3cce13-531d-45d9-8e4b-571adb6cd149",
-      "correlation_id": "b033b616-7171-49ed-8e02-1ef1fd501df7",
+      "message_id": "7f8ad872-ad2b-4ca0-95ea-456d10b30fd1",
+      "correlation_id": "b0880aa2-7c21-4454-8ea8-40227e1414bc",
       "scenario_id": "SCN-education-startup",
       "source_module": "education",
       "source_agent_id": "education.activity-design",
@@ -300,8 +300,8 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "8868fb5d-fa20-4120-84c7-43d66494233f",
-      "correlation_id": "b033b616-7171-49ed-8e02-1ef1fd501df7",
+      "message_id": "a4075f32-e3d6-42bf-af9e-e092fb61e714",
+      "correlation_id": "b0880aa2-7c21-4454-8ea8-40227e1414bc",
       "scenario_id": "SCN-education-startup",
       "source_module": "education",
       "source_agent_id": "education.guidance",
@@ -317,8 +317,8 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "9dcdeb8e-1d04-4f43-8091-919e89b97732",
-      "correlation_id": "b033b616-7171-49ed-8e02-1ef1fd501df7",
+      "message_id": "d9fefbdb-e652-4ded-8555-be0b52cdb958",
+      "correlation_id": "b0880aa2-7c21-4454-8ea8-40227e1414bc",
       "scenario_id": "SCN-education-startup",
       "source_module": "education",
       "source_agent_id": "education.assessment",
@@ -334,7 +334,25 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "4efdb07c-f8a1-4da3-8c8f-67088016ce2e",
+      "message_id": "e113e4ce-8b89-4d0b-91ff-c169bdbf6396",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "validated_dataset",
+        "summary": "validated_dataset",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "086a76ed-d91b-43ff-835e-30ed75b15b8f",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -352,7 +370,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "077f2b65-7697-4c6e-a10d-636889781aea",
+      "message_id": "d04a8539-ec80-4e32-9f28-ec5eda97e61e",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-city-learning",
@@ -371,7 +389,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "9e4dbc6b-b391-4697-b455-56e9ad56e229",
+      "message_id": "64bf4cb0-f6a1-4152-98d2-d6abab4b1f98",
       "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-energy-learning",
@@ -390,7 +408,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "dd821a3a-8ad3-421c-a5b2-c004974332e6",
+      "message_id": "5e42c921-9a59-4007-ab1d-4127e3205472",
       "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-energy-learning",
@@ -409,7 +427,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "7e2e6b40-0fd4-43c9-ad57-f7bfe64e936a",
+      "message_id": "a628a166-3b7d-4352-9181-7ff83ccba432",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -427,7 +445,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "63b7af04-cb0c-4365-804e-12b362b8e1b8",
+      "message_id": "69d29199-a163-44ea-9f88-349cc287ecfe",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -445,7 +463,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "da0590ea-c424-4d59-845f-d26da8d99b13",
+      "message_id": "d624c79f-eec7-47a1-bf78-432903a671a6",
       "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
       "scenario_id": "SCN-waste-learning",
       "source_module": "education",
@@ -463,7 +481,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "ab919621-8b16-4bf0-af1c-444f51796018",
+      "message_id": "1531d91d-56a1-42bf-802e-c6eb6086ae2e",
       "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
       "scenario_id": "SCN-waste-learning",
       "source_module": "education",
@@ -481,7 +499,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "31a86c10-82cf-4d83-9f5c-fef8fbf12392",
+      "message_id": "ecd585da-b418-4519-84a8-ec925eeea376",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -499,25 +517,329 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "1b23a3a3-9289-4841-b5b6-40b3df994ea4",
-      "correlation_id": "83854821-c5f6-4939-94ef-a5ef0cc61b41",
+      "message_id": "2ccf50f1-8ece-4d0c-91da-ee52d92c62a5",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
       "scenario_id": "SCN-harvest-market",
       "source_module": "education",
       "source_agent_id": "education.city-data",
       "target_module": "platform",
       "timestamp": "2026-12-05T10:42:00+02:00",
       "simulated": true,
-      "status": "processing",
+      "status": "sending",
       "payload": {
-        "action": "validated_dataset",
-        "summary": "validated_dataset",
-        "related_message_id": "26efd847-93ad-4a62-b726-5746d01dd757"
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
       }
     },
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "e79d152c-95c9-4019-97f9-8dc49069be26",
+      "message_id": "83018fce-a003-426e-a6f4-011723f701d4",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.city-data",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "d22dc237-99e3-403a-ad89-c47d0a474d3b",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.city-data",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "c4d1a393-f220-488a-ad1e-3d22968e0272",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.city-data",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "0796b857-dc9a-468f-b828-7d87f75d3980",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "c137ae0e-577b-47e6-a828-f6da9f8a78f2",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "design",
+        "summary": "design",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "4938decb-5dee-4b7f-a70a-f9a1ce1f301b",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "cfc95646-678f-43f5-b6bd-18888a543b61",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "7f17e7ff-9746-41c7-be46-2ff97df8eb50",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "bfef9c39-ad13-4fba-940d-31fffb129818",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "guide",
+        "summary": "guide",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "6b1c53ad-dc5c-43cc-b6c6-a977e45f47c4",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.curriculum",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "7a24eeb8-f4f8-4ceb-a457-2f3cffe68dd8",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.curriculum",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "0ea979ef-713b-4792-8b0f-263b2a302a15",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.activity-design",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "5ae7679d-585d-49a5-96e1-70fd5a67c3b0",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.activity-design",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "f7d49611-1322-4ab4-ba91-ee0b112c5394",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.guidance",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "sending",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.assessment",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "6f6216b5-4c48-43c2-b2aa-172b1f7d4023",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "processing",
+      "payload": {
+        "action": "assess",
+        "summary": "assess",
+        "counterpart_agent_id": "education.guidance",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "6c64fd48-4ed6-4787-8812-aa6300c48425",
+      "correlation_id": "079383e3-f5c7-48ea-964a-dea00730dff3",
+      "scenario_id": "SCN-harvest-market",
+      "source_module": "education",
+      "source_agent_id": "education.assessment",
+      "target_module": "platform",
+      "timestamp": "2026-12-05T10:42:00+02:00",
+      "simulated": true,
+      "status": "completed",
+      "payload": {
+        "action": "independent_check_recorded",
+        "summary": "independent_check_recorded",
+        "related_message_id": "a4075854-b9fb-448f-bb9f-42df7f87f2f3"
+      }
+    },
+    {
+      "schema_version": "3.0",
+      "message_type": "agent_activity",
+      "message_id": "46375f43-8bae-401b-9780-dedb1681e278",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -536,7 +858,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "42971d91-f5c4-4c22-8d50-7567afa55303",
+      "message_id": "5c906602-b40b-489e-aaca-c439c9add4ba",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -555,7 +877,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "aa3803f9-0429-4b9d-b2d6-bfbbdbf125e8",
+      "message_id": "ad7964cd-e19f-4665-aad8-44de541860dd",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -574,7 +896,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "7435c210-e8d5-4a52-b758-063cf5ad86e1",
+      "message_id": "76fd18be-8b95-4242-8db6-988d00468bfe",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -593,7 +915,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "65b10347-44de-436e-92a1-60dfc198eb37",
+      "message_id": "a1c09cd8-6568-4d02-bb9d-85dab89dce4a",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -612,7 +934,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "8f6aa76a-d5d9-4374-97ec-7268e545df78",
+      "message_id": "15c963e4-938a-430f-ba11-a0dd049bed66",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -631,7 +953,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "64592755-ed70-491d-9bcb-ac99bb39c8de",
+      "message_id": "931ee125-152a-498d-8dc4-734cbe59174c",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -650,7 +972,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "78e6736b-813e-431b-a413-c150898193e4",
+      "message_id": "76e48087-9b1e-4794-8d81-ff582f8925cc",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -669,7 +991,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "3e092f9a-15ef-42f9-8eb6-a3a9c466c1e9",
+      "message_id": "259f2ef2-d002-466b-b818-d2a08d382cbe",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -688,7 +1010,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "dddb4f57-241b-4796-8ebc-2e897f9bc27b",
+      "message_id": "b62e1dd9-2445-4ea0-85c8-4eb2fad22bf3",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -707,7 +1029,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "43ae4174-0e27-40cb-a68d-f21544e30a76",
+      "message_id": "9603d2a9-c0d1-4542-85fc-7a5d6c39f5a1",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -726,7 +1048,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "8a0d84e7-83e2-4a8e-9399-8e9dadda8ef6",
+      "message_id": "d0b450f6-47db-4b2c-a010-836c65ebd1eb",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -745,7 +1067,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "c2693d88-1715-4e2f-83b9-8ebcf165c690",
+      "message_id": "3656f6cf-3167-4161-9416-6b9de4aae2a2",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -764,7 +1086,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "a60c82cb-35ea-4045-bb53-86dab303e1ce",
+      "message_id": "6605546e-0e8c-43d1-9b2e-b2455b1820d2",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -783,7 +1105,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "e4d78957-e78f-4de6-a3d6-98b4b7c75514",
+      "message_id": "8a9b4a75-92dd-4801-87e2-32c3479a72c6",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -802,7 +1124,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "2f06fe98-f69f-4a52-82e7-73cb65fce1ce",
+      "message_id": "8f73408a-1d8d-40c7-a430-15805638d1ef",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -821,7 +1143,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "3888188b-7bb1-4a30-88b4-7d8db29de48d",
+      "message_id": "10ca75b9-a9ba-415d-9163-d1223a60b77d",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -839,7 +1161,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "38965078-8c0b-4cae-a984-107f81898489",
+      "message_id": "336c61f8-4235-45c5-9b7a-a896aa733cd5",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-city-learning",
@@ -859,7 +1181,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "f64842ba-5cdd-4799-9b98-e898c5b4620b",
+      "message_id": "a7a3f655-287c-4255-a364-8e37f3afc67a",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-city-learning",
@@ -879,7 +1201,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "269cc835-05b5-4615-80e4-be49cce7d8de",
+      "message_id": "c5ab66ad-b1a6-4b3e-94ca-a30e4b3ede91",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-city-learning",
@@ -899,7 +1221,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "97adb275-c336-4470-9067-90e7b8ab3585",
+      "message_id": "7d8078f3-0be2-4d18-9ed1-268c659ed476",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-city-learning",
@@ -919,7 +1241,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "4b9a8cc3-a0f1-43b1-8dd6-a7c0af5a6f55",
+      "message_id": "17f6d54e-ba2a-4c0b-bc85-d1c7816d78a5",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-city-learning",
@@ -939,7 +1261,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "41e83ca0-15d8-4d3b-81fe-b0aa4bfdfb12",
+      "message_id": "3eff88b7-6f23-4e0e-887f-a84c32229d12",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-city-learning",
@@ -959,7 +1281,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "2b20b69f-de73-4992-b0e3-86e322a21358",
+      "message_id": "6ccf2a4d-2f1e-48ed-91ce-6098fbee9541",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-city-learning",
@@ -979,7 +1301,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "abd2c1fe-2e17-40ae-84fa-3189b9e33a17",
+      "message_id": "f78aea1f-00c3-4429-9258-541fdb43dfb9",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-city-learning",
@@ -999,7 +1321,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "bdf899e0-a3c4-4473-aa3b-ab702ab87659",
+      "message_id": "74ee9385-cf8a-48fc-96ef-1f5863f6a82c",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-city-learning",
@@ -1019,7 +1341,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "86af2e6f-81eb-4fac-9036-29b59e64674e",
+      "message_id": "35bebf59-86db-4dd2-85ab-d18cba62141a",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-city-learning",
@@ -1039,7 +1361,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "1574f38e-c11d-4388-9f87-c3499d377810",
+      "message_id": "8e690950-6936-4c7b-9b57-c2479006166e",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-city-learning",
@@ -1059,7 +1381,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "34a6d6fc-b534-44ef-a665-36508cfc5466",
+      "message_id": "9debc7f0-df83-4a69-ba7e-12a4b73415f4",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-city-learning",
@@ -1079,7 +1401,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "49cf6826-e0e9-42de-b7da-7f8050f1ad4c",
+      "message_id": "afcb07e3-d3da-4804-bd86-98497a4a1166",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-city-learning",
@@ -1099,7 +1421,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "a5f098f8-4183-4b5d-9d79-4b520f9879c6",
+      "message_id": "43e5205e-e766-4702-b7bb-a36148349601",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-city-learning",
@@ -1119,7 +1441,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "326eab16-dbd4-4c63-b6cf-047e07431f7c",
+      "message_id": "f07051ef-b4ed-43d6-9cd7-c57393576ea6",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-city-learning",
@@ -1139,7 +1461,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "cd03a63e-f797-404c-8197-3e44a076115e",
+      "message_id": "61b703e3-eaee-4549-adda-cb673143cef0",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-city-learning",
@@ -1159,7 +1481,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "51b35d0f-a579-4027-9558-bc84539caddf",
+      "message_id": "95057ada-86b6-4cc9-ad76-b5fb5f859cf1",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-city-learning",
@@ -1178,7 +1500,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "2830554a-e07b-40b2-a6ce-a5a1bfb9d065",
+      "message_id": "1fcc839b-3c04-4ac0-86ae-e868acc5028c",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1197,7 +1519,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "b5811b1c-bdcb-441a-a4c0-d72270f111e4",
+      "message_id": "1fef0586-37b7-4747-a6a0-059b670540f1",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1216,7 +1538,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "4f26b9de-c604-4b41-aaaa-7ade4bec6102",
+      "message_id": "eafb06ac-d07b-4dd3-81c9-1a4926f78756",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1235,7 +1557,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "5f36777e-76a6-41bb-872f-3aa0c68abe73",
+      "message_id": "1e059fb9-f8d8-4708-82b6-3fba8245ee8e",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1254,7 +1576,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "bdfe64a7-1319-4905-8b16-45108f42afa7",
+      "message_id": "722d9ff6-88fd-4b82-ae34-71590f08db3d",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1273,7 +1595,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "e8a75e19-878e-47c1-bf76-05f469432786",
+      "message_id": "777cae8d-a0ed-48f1-8997-192b632a0ac1",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1292,7 +1614,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "a6455667-d5a5-4999-ac30-c620ba2959af",
+      "message_id": "549ba0af-2629-4cdc-a864-b5dd3226f507",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1311,7 +1633,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "333b2c85-f68f-442a-93b1-2fe502b75e98",
+      "message_id": "5fb396b3-0689-453f-b0ef-156d3b761c4c",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1330,7 +1652,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "32b4ec3c-5b4f-462e-9506-014a3441e6e2",
+      "message_id": "85703180-4edc-48ee-9ed9-23907db7cc14",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1349,7 +1671,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "dbfbc434-03f7-4831-9423-fb4c58b74570",
+      "message_id": "e73d3dcc-9ed9-4327-8e63-15c5a28b8fec",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1368,7 +1690,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "6e086e63-b503-4235-afbc-c4c6a0883452",
+      "message_id": "f746f494-a0c3-4039-8a7f-f37361b2b5b4",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1387,7 +1709,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "87ab132c-5f26-440a-9fe9-5af387f6da3f",
+      "message_id": "05d4d2bc-e46b-40bd-9b5a-c8d56bad9a54",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1406,7 +1728,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "ab73ca22-504a-4842-88f6-23bc6566c3d9",
+      "message_id": "0899314e-7178-4021-8888-df4b8fa4bea7",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1425,7 +1747,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "843e8dc3-8b1a-4792-99a8-ba065cf10a46",
+      "message_id": "f8342d5d-0a03-49d0-8738-ffcc5da0e3ba",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1444,7 +1766,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "eb7ef90a-750e-42d8-ac69-144a3c61c45f",
+      "message_id": "771e209f-61c3-4279-91a5-75f5265dfdc8",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1463,7 +1785,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "9a2476cd-1ada-421e-956a-03a52b333a17",
+      "message_id": "affb801c-a79b-4a0f-b025-37e82d8cf180",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1482,7 +1804,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "e05d0c05-d6ef-43ea-b66e-f0b3f94a095f",
+      "message_id": "4ff2933c-3dd6-4fea-b20c-c74c28292166",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1500,7 +1822,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "3450c523-7b0f-446d-bafe-b1cf6ce40d45",
+      "message_id": "102ce967-154f-4dc6-bdc1-d4406d8b3c73",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1519,7 +1841,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "a278b9eb-956c-4f5d-b306-aada1a6b0ffa",
+      "message_id": "86a6f50a-ab84-4b09-9e65-ea8c044182c8",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1538,7 +1860,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "95be2cf2-55d4-4130-af9d-1e9d73220124",
+      "message_id": "f352f91e-10bb-40f3-8afa-21cb38ff95a9",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1557,7 +1879,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "f346bec9-bebb-47ff-9785-f7dd3346a09b",
+      "message_id": "69e3784d-eb0e-4f9e-9ef5-daf1931b5c79",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1576,7 +1898,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "52b10b81-bba8-47fc-94b9-9f93424f85b9",
+      "message_id": "2e185727-9fc0-4165-8be2-431e0ce85fc0",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1595,7 +1917,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "4432b3dd-6895-4bc6-8632-0191f27ab204",
+      "message_id": "f9a4b880-cb28-4f75-9e8c-071dc12f0d28",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1614,7 +1936,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "8f8505d9-6ef4-4e9b-bbbe-78298e2cc1a4",
+      "message_id": "d0913d2f-bc79-4404-b41b-aa940e3f8db9",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1633,7 +1955,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "6cd9db53-8c33-456f-b7e2-29e1eb65ecdd",
+      "message_id": "e8dfe608-fafb-418e-8cad-e9736a5b2565",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1652,7 +1974,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "aaf7e4e1-be1c-4a54-8e3b-cc90f5bb270e",
+      "message_id": "47cc9891-12c7-4569-8a98-380400b419dd",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1671,7 +1993,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "cc641b13-93ec-4a86-93a6-4b42cfff0b53",
+      "message_id": "aff0b941-970a-482f-84a4-725fed9b0a68",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1690,7 +2012,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "96e5a3cf-ee2b-46e6-b7df-9d721b99e98a",
+      "message_id": "2589d9c3-2dea-425a-be35-eae6419e6073",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1709,7 +2031,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "bcbc3fee-31b9-4ccb-b0f8-6d9dd0e3e13a",
+      "message_id": "97c1fcfa-715f-43de-8ae3-730acddcdbf8",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1728,7 +2050,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "4901780a-ccf7-49b8-9497-5b0ef7a4b08b",
+      "message_id": "dfca64f6-5139-4360-b56d-df998988f45e",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1747,7 +2069,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "9a8dba83-2ec8-4602-b60a-1a40daa5aac6",
+      "message_id": "2b1736ac-ebaf-4a17-9c2b-5b24aaf0cd54",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1766,7 +2088,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "5514942b-f994-4ce8-a868-fbe89822b20d",
+      "message_id": "602fe129-5b36-4a5a-90f6-b1abe3699502",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1785,7 +2107,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "40097db0-4df9-4df4-904b-53d8f61f5403",
+      "message_id": "c059c3eb-c7c5-40bd-968c-eb34f5a385aa",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1804,7 +2126,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "4f0aa8f7-4923-409c-b90c-25cecd7c2359",
+      "message_id": "35175392-d52b-4a0b-836b-8b8782956cd4",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1822,7 +2144,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "f6bb4737-39f9-433c-bc05-34698ba5acdd",
+      "message_id": "74891f23-2840-4bef-b7a1-33ec435198be",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1841,7 +2163,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "cfde5331-7bb8-4299-86c1-4c21a6f71065",
+      "message_id": "0ae761d4-ad18-4bb4-aab1-037a3769642f",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1860,7 +2182,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "4bd5e7b2-1ece-41a9-b978-2b6b0b263d2f",
+      "message_id": "98132216-2ac1-492d-8bc0-3e8e640e98dc",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1879,7 +2201,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "f11b5f45-8eee-4312-a140-ff856fd8b9a1",
+      "message_id": "ac0adae3-802f-4def-b7d7-2aa3b5e2924f",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1898,7 +2220,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "d01eb567-f98c-4897-915a-a2a27d7130df",
+      "message_id": "e7b747ba-5a8e-4050-aaf3-7cc7d41ed3eb",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1917,7 +2239,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "5e3911e8-4a98-44f1-adb6-ebef7077ff14",
+      "message_id": "f870d2f3-918a-4771-9f93-a83b6cf176a0",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1936,7 +2258,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "a0446356-efe5-43a6-8ef7-8bc7942f4cb4",
+      "message_id": "59272c5c-3667-4901-b984-29c2e71e24dc",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1955,7 +2277,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "c254d0ce-ff4e-405f-bd9e-8acd354cdc10",
+      "message_id": "9f0c7b72-0b78-4c3b-ae68-2c04f5bacb43",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1974,7 +2296,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "1e7a07c8-8fea-41f0-9788-23e173c9f197",
+      "message_id": "68bb6e5c-80e6-4274-be9a-871aa31edd87",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -1993,7 +2315,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "7365cd7b-7c04-47f3-8df9-146b2a9d0009",
+      "message_id": "2a309f47-971d-4903-9d3e-f09c46a71cb8",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -2012,7 +2334,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "a45e4fef-40f3-4d71-a7e3-22d795bab70f",
+      "message_id": "888f6d30-1214-4dae-bfc4-4fa1ee99300d",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -2031,7 +2353,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "8a7a0463-5642-4602-a907-e8b5084cb2f2",
+      "message_id": "8c516655-0501-46c6-b589-b05e888952c9",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -2050,7 +2372,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "fe543075-7071-4e88-9e65-048c4f8adeda",
+      "message_id": "820e31fe-87e0-4b04-bb3a-4df28a54dba6",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -2069,7 +2391,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "9921271d-5cbf-4f33-97e1-e537c40317fb",
+      "message_id": "562f6eda-1c84-477a-956a-0995122948d1",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -2088,7 +2410,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "d3adc81a-60d4-4d35-ac68-e1a37e9cbc4b",
+      "message_id": "0dd57fe0-f5e4-4ffc-be35-99fa29a94c18",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -2107,7 +2429,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "7e510e8c-52c8-471c-9cb2-398bafbe447e",
+      "message_id": "5a54e5d2-6be9-41ba-95cf-6efc249eab60",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -2126,7 +2448,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "2e202841-51b7-47a0-b745-70709c895321",
+      "message_id": "63897a0e-b410-4489-83f6-f6d531d5e76d",
       "correlation_id": "db08d796-6cbc-4b32-9582-0f6751998b38",
       "scenario_id": "SCN-city-learning",
       "source_module": "education",
@@ -2144,7 +2466,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "c486464b-6e39-465b-b38e-610ccb5829e7",
+      "message_id": "155d80a5-2560-4193-a3b0-e600c307960b",
       "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-energy-learning",
@@ -2164,7 +2486,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "7e1745a0-2ca6-4b89-bd9a-49c380fede5c",
+      "message_id": "0705817d-dacf-413c-b3fd-063738cc0813",
       "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-energy-learning",
@@ -2184,7 +2506,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "05105a1d-59b3-42b6-b2ac-73a357706f85",
+      "message_id": "9db83103-f268-4eca-892f-93f1e1af1fa5",
       "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-energy-learning",
@@ -2204,7 +2526,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "c2a0c771-2c27-4e65-8c2d-12dc1d717091",
+      "message_id": "2d4bb279-4878-4402-bb91-278c5d985a56",
       "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-energy-learning",
@@ -2224,7 +2546,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "e6118b1e-3fe4-4b89-8f75-56673641a30f",
+      "message_id": "b5103601-ba9d-4cba-a670-f316097490b8",
       "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-energy-learning",
@@ -2244,7 +2566,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "c81dd21c-963f-4e16-a669-037f4a422eaa",
+      "message_id": "6b6b598f-de26-41a9-aebf-ec1bb474f30c",
       "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-energy-learning",
@@ -2264,7 +2586,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "e3b1a185-cfde-4f78-aaf4-36014487a027",
+      "message_id": "66a90198-f2d7-4254-b380-eb719dce7cfd",
       "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-energy-learning",
@@ -2284,7 +2606,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "bd32934a-b760-4065-93dd-2bb4dedcba42",
+      "message_id": "11cd7171-5526-47cc-8fdd-c6a68a0bb616",
       "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-energy-learning",
@@ -2304,7 +2626,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "a4147b2d-c187-4e25-aa3b-55b259d4ff52",
+      "message_id": "ad25950b-3346-434b-895e-b276436ea352",
       "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-energy-learning",
@@ -2324,7 +2646,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "9eb4c4be-6d3d-4054-8438-a4b18ca1ed75",
+      "message_id": "d1d2a0b7-994f-4537-864e-854b1f58ad56",
       "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-energy-learning",
@@ -2344,7 +2666,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "4ed8ba76-7f4d-448f-b825-34e3e09691db",
+      "message_id": "acc7f777-a551-4cc1-9b81-0aa28991fba7",
       "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-energy-learning",
@@ -2364,7 +2686,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "26013b43-59f1-440c-8725-796abb20d5d2",
+      "message_id": "bf335b89-f0d3-43e8-ad9c-d2a6ccd39968",
       "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-energy-learning",
@@ -2384,7 +2706,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "dbf4ed1f-5a14-4fbb-a880-bba84874605d",
+      "message_id": "4598490e-2a36-43d2-9feb-242b7dde0440",
       "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-energy-learning",
@@ -2404,7 +2726,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "d76a6d95-7beb-4519-8f4f-6f10486b4892",
+      "message_id": "d84e4282-08fc-4e0d-afc2-ec9317162ea5",
       "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-energy-learning",
@@ -2424,7 +2746,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "08ac99bb-c995-476d-b904-4a36f1b72293",
+      "message_id": "f4ef05ec-8fec-4031-b102-adb6fe75abec",
       "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-energy-learning",
@@ -2444,7 +2766,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "8dd43ad2-4aaf-4b00-adcf-9d4119366c15",
+      "message_id": "786d7c2e-5068-4549-b61e-2986b522655f",
       "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-energy-learning",
@@ -2464,7 +2786,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "7605ff17-5007-4e4e-9b5d-7c83778db9de",
+      "message_id": "acafa639-5d21-4370-b3d3-3a433b543800",
       "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
       "incident_id": "INC-20261205-0007",
       "scenario_id": "SCN-energy-learning",
@@ -2482,7 +2804,7 @@
     },
     {
       "schema_version": "3.0",
-      "message_id": "b43ec7d5-b074-4148-b329-5275ef70e14f",
+      "message_id": "8141f595-5e03-4e50-8a48-8b82326769d6",
       "correlation_id": "66c1fd9b-4f4c-4430-880f-ba31c1ea8b9a",
       "incident_id": "INC-20261205-0007",
       "message_type": "event",
@@ -2505,7 +2827,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "34a43f38-3a18-41bd-b217-c3986774a454",
+      "message_id": "8ef9b38c-9555-4ce5-bb97-f5cd65aa400b",
       "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
       "scenario_id": "SCN-waste-learning",
       "source_module": "education",
@@ -2524,7 +2846,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "ec1037e0-3232-4120-85a6-b5c70aec5e06",
+      "message_id": "4282a8bf-1969-45ae-b679-67c2635a68a7",
       "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
       "scenario_id": "SCN-waste-learning",
       "source_module": "education",
@@ -2543,7 +2865,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "c0b10c0f-fde1-473f-98f8-4e01cd115a25",
+      "message_id": "b628cc42-f8f7-43ff-aa20-0ddae5dcc26b",
       "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
       "scenario_id": "SCN-waste-learning",
       "source_module": "education",
@@ -2562,7 +2884,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "339bdd92-2750-45bf-9334-f49cd884d08c",
+      "message_id": "265109fe-192c-4462-beb6-9379f179c8b4",
       "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
       "scenario_id": "SCN-waste-learning",
       "source_module": "education",
@@ -2581,7 +2903,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "8c045ffd-9408-4d30-8971-c8deab7afa1a",
+      "message_id": "8204c17a-d566-4d66-8c06-c57be13dbead",
       "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
       "scenario_id": "SCN-waste-learning",
       "source_module": "education",
@@ -2600,7 +2922,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "15c782ac-d7ac-446d-ba94-94e31feee6b9",
+      "message_id": "967454ff-f6b6-4281-8882-5fc9b2f7698f",
       "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
       "scenario_id": "SCN-waste-learning",
       "source_module": "education",
@@ -2619,7 +2941,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "844d1475-1e03-407a-8158-89aa6472e14e",
+      "message_id": "d4b02b18-1856-40aa-9e8c-c86b456a40ac",
       "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
       "scenario_id": "SCN-waste-learning",
       "source_module": "education",
@@ -2638,7 +2960,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "c8d6589c-a909-4bc8-b9a5-d84e423e1ea4",
+      "message_id": "55849a12-c46e-41df-90de-ed3c2887f234",
       "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
       "scenario_id": "SCN-waste-learning",
       "source_module": "education",
@@ -2657,7 +2979,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "6579c017-6ad7-42bc-b615-b7ef039970da",
+      "message_id": "14aa3370-8f1f-417d-8e4c-86efdae875fc",
       "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
       "scenario_id": "SCN-waste-learning",
       "source_module": "education",
@@ -2676,7 +2998,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "624f2186-3e3d-4452-b392-c184543e2757",
+      "message_id": "cef3cbe8-3ad8-4e94-8175-4a88ad890f4f",
       "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
       "scenario_id": "SCN-waste-learning",
       "source_module": "education",
@@ -2695,7 +3017,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "d39ddf87-a479-4eb5-8358-93678ad54bde",
+      "message_id": "829456a7-f738-42ca-9e5d-ad98e5c64486",
       "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
       "scenario_id": "SCN-waste-learning",
       "source_module": "education",
@@ -2714,7 +3036,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "7ce41939-f0f0-4957-8ba6-c5d42a78f99a",
+      "message_id": "10f21401-3ed6-4ac3-a512-5584bf365601",
       "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
       "scenario_id": "SCN-waste-learning",
       "source_module": "education",
@@ -2733,7 +3055,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "f072ed7b-7fc5-4318-b538-0385715b7711",
+      "message_id": "8f6f26f0-d2b4-4cb5-ac43-2d7ce8474366",
       "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
       "scenario_id": "SCN-waste-learning",
       "source_module": "education",
@@ -2752,7 +3074,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "0b3d2595-3392-4a21-9aa7-5724a7b1257a",
+      "message_id": "3f252aa1-771c-473c-bb9d-53b4421c3bb7",
       "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
       "scenario_id": "SCN-waste-learning",
       "source_module": "education",
@@ -2771,7 +3093,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "8ba02eb2-359b-4079-bd8e-b7002315dd66",
+      "message_id": "1b610007-d927-4882-9527-2d5b4a6ca206",
       "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
       "scenario_id": "SCN-waste-learning",
       "source_module": "education",
@@ -2790,7 +3112,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "64fd278a-3332-4c95-a530-636e98550e20",
+      "message_id": "18d2a872-5a09-40b1-962e-90772ce72d7d",
       "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
       "scenario_id": "SCN-waste-learning",
       "source_module": "education",
@@ -2809,7 +3131,7 @@
     {
       "schema_version": "3.0",
       "message_type": "agent_activity",
-      "message_id": "1553dad6-3af9-4550-8294-8d99f6c95b98",
+      "message_id": "a75625df-e59c-4f8d-b6f2-f6f0bdb5104a",
       "correlation_id": "2ce7cf51-c3d0-4274-b328-74df087d3400",
       "scenario_id": "SCN-waste-learning",
       "source_module": "education",
@@ -2822,328 +3144,6 @@
         "action": "independent_check_recorded",
         "summary": "independent_check_recorded",
         "related_message_id": "80065361-0023-448f-9a4f-27b7219ecbd5"
-      }
-    },
-    {
-      "schema_version": "3.0",
-      "message_type": "agent_activity",
-      "message_id": "4af8aacc-175a-4741-961b-52e7d8239025",
-      "correlation_id": "83854821-c5f6-4939-94ef-a5ef0cc61b41",
-      "scenario_id": "SCN-harvest-market",
-      "source_module": "education",
-      "source_agent_id": "education.city-data",
-      "target_module": "platform",
-      "timestamp": "2026-12-05T10:42:00+02:00",
-      "simulated": true,
-      "status": "sending",
-      "payload": {
-        "action": "design",
-        "summary": "design",
-        "counterpart_agent_id": "education.curriculum",
-        "related_message_id": "26efd847-93ad-4a62-b726-5746d01dd757"
-      }
-    },
-    {
-      "schema_version": "3.0",
-      "message_type": "agent_activity",
-      "message_id": "6930bc91-078a-4c69-ae1e-b6d4f9d3d6f7",
-      "correlation_id": "83854821-c5f6-4939-94ef-a5ef0cc61b41",
-      "scenario_id": "SCN-harvest-market",
-      "source_module": "education",
-      "source_agent_id": "education.curriculum",
-      "target_module": "platform",
-      "timestamp": "2026-12-05T10:42:00+02:00",
-      "simulated": true,
-      "status": "processing",
-      "payload": {
-        "action": "design",
-        "summary": "design",
-        "counterpart_agent_id": "education.city-data",
-        "related_message_id": "26efd847-93ad-4a62-b726-5746d01dd757"
-      }
-    },
-    {
-      "schema_version": "3.0",
-      "message_type": "agent_activity",
-      "message_id": "08996a2d-162e-4e74-a9e7-c6da4075a225",
-      "correlation_id": "83854821-c5f6-4939-94ef-a5ef0cc61b41",
-      "scenario_id": "SCN-harvest-market",
-      "source_module": "education",
-      "source_agent_id": "education.city-data",
-      "target_module": "platform",
-      "timestamp": "2026-12-05T10:42:00+02:00",
-      "simulated": true,
-      "status": "sending",
-      "payload": {
-        "action": "design",
-        "summary": "design",
-        "counterpart_agent_id": "education.activity-design",
-        "related_message_id": "26efd847-93ad-4a62-b726-5746d01dd757"
-      }
-    },
-    {
-      "schema_version": "3.0",
-      "message_type": "agent_activity",
-      "message_id": "8b720fd5-690a-449c-86a1-45f27d79f710",
-      "correlation_id": "83854821-c5f6-4939-94ef-a5ef0cc61b41",
-      "scenario_id": "SCN-harvest-market",
-      "source_module": "education",
-      "source_agent_id": "education.activity-design",
-      "target_module": "platform",
-      "timestamp": "2026-12-05T10:42:00+02:00",
-      "simulated": true,
-      "status": "processing",
-      "payload": {
-        "action": "design",
-        "summary": "design",
-        "counterpart_agent_id": "education.city-data",
-        "related_message_id": "26efd847-93ad-4a62-b726-5746d01dd757"
-      }
-    },
-    {
-      "schema_version": "3.0",
-      "message_type": "agent_activity",
-      "message_id": "5ee2e388-0fe0-4646-879d-aa44099c053b",
-      "correlation_id": "83854821-c5f6-4939-94ef-a5ef0cc61b41",
-      "scenario_id": "SCN-harvest-market",
-      "source_module": "education",
-      "source_agent_id": "education.curriculum",
-      "target_module": "platform",
-      "timestamp": "2026-12-05T10:42:00+02:00",
-      "simulated": true,
-      "status": "sending",
-      "payload": {
-        "action": "design",
-        "summary": "design",
-        "counterpart_agent_id": "education.activity-design",
-        "related_message_id": "26efd847-93ad-4a62-b726-5746d01dd757"
-      }
-    },
-    {
-      "schema_version": "3.0",
-      "message_type": "agent_activity",
-      "message_id": "619d33fc-6d0c-4f2a-b9a5-a1dcaddcd350",
-      "correlation_id": "83854821-c5f6-4939-94ef-a5ef0cc61b41",
-      "scenario_id": "SCN-harvest-market",
-      "source_module": "education",
-      "source_agent_id": "education.activity-design",
-      "target_module": "platform",
-      "timestamp": "2026-12-05T10:42:00+02:00",
-      "simulated": true,
-      "status": "processing",
-      "payload": {
-        "action": "design",
-        "summary": "design",
-        "counterpart_agent_id": "education.curriculum",
-        "related_message_id": "26efd847-93ad-4a62-b726-5746d01dd757"
-      }
-    },
-    {
-      "schema_version": "3.0",
-      "message_type": "agent_activity",
-      "message_id": "1ef5a8fd-2978-48ed-b689-9731288dd0b2",
-      "correlation_id": "83854821-c5f6-4939-94ef-a5ef0cc61b41",
-      "scenario_id": "SCN-harvest-market",
-      "source_module": "education",
-      "source_agent_id": "education.curriculum",
-      "target_module": "platform",
-      "timestamp": "2026-12-05T10:42:00+02:00",
-      "simulated": true,
-      "status": "sending",
-      "payload": {
-        "action": "guide",
-        "summary": "guide",
-        "counterpart_agent_id": "education.guidance",
-        "related_message_id": "26efd847-93ad-4a62-b726-5746d01dd757"
-      }
-    },
-    {
-      "schema_version": "3.0",
-      "message_type": "agent_activity",
-      "message_id": "e4a39846-04de-4615-bca3-72901a8414d9",
-      "correlation_id": "83854821-c5f6-4939-94ef-a5ef0cc61b41",
-      "scenario_id": "SCN-harvest-market",
-      "source_module": "education",
-      "source_agent_id": "education.guidance",
-      "target_module": "platform",
-      "timestamp": "2026-12-05T10:42:00+02:00",
-      "simulated": true,
-      "status": "processing",
-      "payload": {
-        "action": "guide",
-        "summary": "guide",
-        "counterpart_agent_id": "education.curriculum",
-        "related_message_id": "26efd847-93ad-4a62-b726-5746d01dd757"
-      }
-    },
-    {
-      "schema_version": "3.0",
-      "message_type": "agent_activity",
-      "message_id": "5e436f0f-682b-4981-b9e8-c2310677db04",
-      "correlation_id": "83854821-c5f6-4939-94ef-a5ef0cc61b41",
-      "scenario_id": "SCN-harvest-market",
-      "source_module": "education",
-      "source_agent_id": "education.activity-design",
-      "target_module": "platform",
-      "timestamp": "2026-12-05T10:42:00+02:00",
-      "simulated": true,
-      "status": "sending",
-      "payload": {
-        "action": "guide",
-        "summary": "guide",
-        "counterpart_agent_id": "education.guidance",
-        "related_message_id": "26efd847-93ad-4a62-b726-5746d01dd757"
-      }
-    },
-    {
-      "schema_version": "3.0",
-      "message_type": "agent_activity",
-      "message_id": "cf7941fe-c185-46bc-ac63-2c10ff7def25",
-      "correlation_id": "83854821-c5f6-4939-94ef-a5ef0cc61b41",
-      "scenario_id": "SCN-harvest-market",
-      "source_module": "education",
-      "source_agent_id": "education.guidance",
-      "target_module": "platform",
-      "timestamp": "2026-12-05T10:42:00+02:00",
-      "simulated": true,
-      "status": "processing",
-      "payload": {
-        "action": "guide",
-        "summary": "guide",
-        "counterpart_agent_id": "education.activity-design",
-        "related_message_id": "26efd847-93ad-4a62-b726-5746d01dd757"
-      }
-    },
-    {
-      "schema_version": "3.0",
-      "message_type": "agent_activity",
-      "message_id": "3050ac99-0636-40dd-86c9-d7fd19277b19",
-      "correlation_id": "83854821-c5f6-4939-94ef-a5ef0cc61b41",
-      "scenario_id": "SCN-harvest-market",
-      "source_module": "education",
-      "source_agent_id": "education.curriculum",
-      "target_module": "platform",
-      "timestamp": "2026-12-05T10:42:00+02:00",
-      "simulated": true,
-      "status": "sending",
-      "payload": {
-        "action": "assess",
-        "summary": "assess",
-        "counterpart_agent_id": "education.assessment",
-        "related_message_id": "26efd847-93ad-4a62-b726-5746d01dd757"
-      }
-    },
-    {
-      "schema_version": "3.0",
-      "message_type": "agent_activity",
-      "message_id": "0591d518-595b-418b-bfba-89de9052f79b",
-      "correlation_id": "83854821-c5f6-4939-94ef-a5ef0cc61b41",
-      "scenario_id": "SCN-harvest-market",
-      "source_module": "education",
-      "source_agent_id": "education.assessment",
-      "target_module": "platform",
-      "timestamp": "2026-12-05T10:42:00+02:00",
-      "simulated": true,
-      "status": "processing",
-      "payload": {
-        "action": "assess",
-        "summary": "assess",
-        "counterpart_agent_id": "education.curriculum",
-        "related_message_id": "26efd847-93ad-4a62-b726-5746d01dd757"
-      }
-    },
-    {
-      "schema_version": "3.0",
-      "message_type": "agent_activity",
-      "message_id": "a2dbf019-4cc0-4684-afda-4685c782d0fb",
-      "correlation_id": "83854821-c5f6-4939-94ef-a5ef0cc61b41",
-      "scenario_id": "SCN-harvest-market",
-      "source_module": "education",
-      "source_agent_id": "education.activity-design",
-      "target_module": "platform",
-      "timestamp": "2026-12-05T10:42:00+02:00",
-      "simulated": true,
-      "status": "sending",
-      "payload": {
-        "action": "assess",
-        "summary": "assess",
-        "counterpart_agent_id": "education.assessment",
-        "related_message_id": "26efd847-93ad-4a62-b726-5746d01dd757"
-      }
-    },
-    {
-      "schema_version": "3.0",
-      "message_type": "agent_activity",
-      "message_id": "84487062-b438-4d24-ace1-c499988f7959",
-      "correlation_id": "83854821-c5f6-4939-94ef-a5ef0cc61b41",
-      "scenario_id": "SCN-harvest-market",
-      "source_module": "education",
-      "source_agent_id": "education.assessment",
-      "target_module": "platform",
-      "timestamp": "2026-12-05T10:42:00+02:00",
-      "simulated": true,
-      "status": "processing",
-      "payload": {
-        "action": "assess",
-        "summary": "assess",
-        "counterpart_agent_id": "education.activity-design",
-        "related_message_id": "26efd847-93ad-4a62-b726-5746d01dd757"
-      }
-    },
-    {
-      "schema_version": "3.0",
-      "message_type": "agent_activity",
-      "message_id": "8d61ce31-59dd-41f0-ac2e-85013e7a286a",
-      "correlation_id": "83854821-c5f6-4939-94ef-a5ef0cc61b41",
-      "scenario_id": "SCN-harvest-market",
-      "source_module": "education",
-      "source_agent_id": "education.guidance",
-      "target_module": "platform",
-      "timestamp": "2026-12-05T10:42:00+02:00",
-      "simulated": true,
-      "status": "sending",
-      "payload": {
-        "action": "assess",
-        "summary": "assess",
-        "counterpart_agent_id": "education.assessment",
-        "related_message_id": "26efd847-93ad-4a62-b726-5746d01dd757"
-      }
-    },
-    {
-      "schema_version": "3.0",
-      "message_type": "agent_activity",
-      "message_id": "f61cf849-6531-4f4a-974a-37739cb38099",
-      "correlation_id": "83854821-c5f6-4939-94ef-a5ef0cc61b41",
-      "scenario_id": "SCN-harvest-market",
-      "source_module": "education",
-      "source_agent_id": "education.assessment",
-      "target_module": "platform",
-      "timestamp": "2026-12-05T10:42:00+02:00",
-      "simulated": true,
-      "status": "processing",
-      "payload": {
-        "action": "assess",
-        "summary": "assess",
-        "counterpart_agent_id": "education.guidance",
-        "related_message_id": "26efd847-93ad-4a62-b726-5746d01dd757"
-      }
-    },
-    {
-      "schema_version": "3.0",
-      "message_type": "agent_activity",
-      "message_id": "2eeabd67-477b-495b-8325-f88e683a6ce0",
-      "correlation_id": "83854821-c5f6-4939-94ef-a5ef0cc61b41",
-      "scenario_id": "SCN-harvest-market",
-      "source_module": "education",
-      "source_agent_id": "education.assessment",
-      "target_module": "platform",
-      "timestamp": "2026-12-05T10:42:00+02:00",
-      "simulated": true,
-      "status": "completed",
-      "payload": {
-        "action": "independent_check_recorded",
-        "summary": "independent_check_recorded",
-        "related_message_id": "26efd847-93ad-4a62-b726-5746d01dd757"
       }
     }
   ]

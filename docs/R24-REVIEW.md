@@ -88,7 +88,7 @@ The homepage gives proposed roles for five people. Public GitHub history at the 
 | Member | Role shown on the site | Artifact and attribution |
 | --- | --- | --- |
 | مؤمن · Momen | Cross-sector integration | Git records Momen.N.Arman as author of the [four-scenario integration change](https://github.com/momenarman-max/EduVerse-AI/commit/6b6f889debba4bd1bfe2c79b01b8064bff4097df). |
-| وديع | Curriculum | [Subject lesson definitions](../web/activities/subject-lessons.js). Individual authorship pending evidence. |
-| محمود | Activity design | [Interactive lesson activities](../web/activities/lesson-labs.js). Individual authorship pending evidence. |
-| محمد | Guidance | [Guidance and hints](../web/activities/water-hints.js). Individual authorship pending evidence. |
-| محيي | Assessment and teacher view | [Teacher report implementation](../web/activities/report.js). Individual authorship pending evidence. |
+| وديع | Curriculum | [Subject lesson definitions](../subject-lessons.js). Individual authorship pending evidence. |
+| محمود | Activity design | [Interactive lesson activities](../lesson-labs.js). Individual authorship pending evidence. |
+| محمد | Guidance | [Guidance and hints](../water-hints.js). Individual authorship pending evidence. |
+| محيي | Assessment and teacher view | [Teacher report implementation](../report.js). Individual authorship pending evidence. |
