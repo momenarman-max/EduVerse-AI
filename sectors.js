@@ -253,3 +253,41 @@ async function loadCaseEvidence(){
 }
 evidencePanel.addEventListener('toggle',loadCaseEvidence);
 if(location.hash==='#caseEvidence')evidencePanel.open=true;
+
+// The figures below belong to the exercise, never to an institution's real accounts.
+{
+ const picker=get('institutionChoice'),answer=get('institutionAnswer'),result=get('institutionResult');
+ const cases={
+  hu:['agriculture','توزيع المحصول','حصد فريق الزراعة في المحاكاة 180 كغم من الخضار. احتفظ بـ60 كغم للتدريب. كم كيلوغرامًا يتبقّى للتوزيع؟',120,'اطرح الكتلة المحجوزة من المحصول.'],
+  ppu:['energy','اختيار زمن تشغيل المختبر','يشغّل فريق الهندسة جهازًا قدرته 3 كيلوواط لمدة 4 ساعات. كم كيلوواط ساعة يطلب من فريق الطاقة؟',12,'اضرب القدرة في زمن التشغيل.'],
+  smart:['waste','قياس أثر الفرز الرقمي','يسجّل نموذج الفرز 45 كغم من الورق هذا الأسبوع مقابل 30 في الأسبوع السابق. كم كيلوغرامًا زادت الكمية؟',15,'احسب الفرق بين الوزنين.'],
+  qou:['transportation','تنسيق موعد اللقاء','تصل الحافلة في المحاكاة الساعة 9:18 ويبدأ اللقاء الساعة 9:30. كم دقيقة تتاح للطلبة قبل اللقاء؟',12,'احسب الفرق بين الدقيقتين في الساعة نفسها.'],
+  '26111016':['water','فريق العلوم ومياه الري','لدى فريق العلوم 240 لترًا في نموذج حديقة المدرسة. خصّص ربع الكمية للريّ. كم لترًا سيستخدم؟',60,'اقسم كمية المياه على أربعة.'],
+  '26111066':['transportation','مقارنة زمن الوصول','قاس فريق الصف زمن رحلة تجريبية قبل تغيير المسار وبعده: 32 دقيقة ثم 24 دقيقة. كم دقيقة وفّر المسار الجديد؟',8,'اطرح زمن الرحلة الجديدة من زمن الرحلة الأولى.']
+ };
+ function exercise(id){
+  if(cases[id])return cases[id];
+  const seed=Number(id),n=10+seed%19;
+  switch(seed%3){
+   case 0:return ['water','موازنة خزان المياه',`في تمرين الريّ، يحتاج كل صف إلى ${n} لترًا. كم لترًا تحتاج ثلاثة صفوف؟`,3*n,'اضرب كمية الصف الواحد في ثلاثة.'];
+   case 1:return ['energy','تجربة إنارة الصف',`سجّل عدّاد تجريبي ${2*n} كيلوواط ساعة قبل الترشيد و${n} بعده. كم كيلوواط ساعة وفّر الصف؟`,n,'اطرح القراءة الثانية من الأولى.'];
+   default:return ['waste','تخطيط جمع الورق',`جهّز الصف أربع رزم، كتلة كل منها ${n} كغم. كم كيلوغرامًا يستلم فريق التدوير؟`,4*n,'اضرب عدد الرزم في كتلة الرزمة.'];
+  }
+ }
+ function renderExercise(){
+  const [module,title,question]=exercise(picker.value),entry=sectors.find(s=>s.module===module);
+  get('institutionTitle').textContent=picker.selectedOptions[0].textContent.split(' · 2')[0]+' — '+title;
+  get('institutionQuestion').textContent=question;answer.value='';result.textContent='';
+  get('institutionSector').href=caseURL('sectors.html',entry,module==='agriculture'?marketScenario:entry.scenarios[0]);
+ }
+ const initial=params.get('institution');
+ if(initial&&Array.from(picker.options).some(o=>o.value===initial))picker.value=initial;
+ picker.onchange=()=>{renderExercise();const url=new URL(location.href);url.searchParams.set('institution',picker.value);url.hash='institutions';history.replaceState(history.state,'',url)};
+ get('institutionActivity').onsubmit=e=>{
+  e.preventDefault();const [,title,,expected,hint]=exercise(picker.value);
+  const input=answer.value.trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace('٫','.');
+  result.textContent=/^\d+(\.\d+)?$/.test(input)&&Number(input)===expected?'إجابة صحيحة · '+title:'راجع حسابك. '+hint;
+ };
+ if(location.hash==='#institutions'||initial)get('institutions').open=true;
+ renderExercise();
+}

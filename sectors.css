@@ -42,3 +42,9 @@ aside{border-top:3px solid var(--leaf)}aside h2{font-size:1rem;margin:.8rem .65r
 #steps{margin-bottom:1rem}
 #steps .step:first-child{border-top:0;padding-top:0}
 #exchange .actions{margin-block:1rem}
+#institutions{margin:0 0 1.4rem;padding:1rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:.65rem}
+#institutions select,#institutionAnswer{max-width:100%;font:inherit}
+#institutions select{display:block;margin:.4rem 0 1rem}
+#institutionActivity label{display:block;margin:.5rem 0}
+#institutionActivity button,#institutionAnswer{padding:.45rem .75rem;margin:.2rem;border-radius:.45rem}
+#institutionSector{display:inline-block;margin-block:.75rem}
