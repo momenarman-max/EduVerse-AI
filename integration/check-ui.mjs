@@ -56,6 +56,8 @@ try {
     try {
       const school={energy:'ppu',waste:'smart',transportation:'26111066',healthcare:'qou',water:'26111016',emergency:'qou',agriculture:'hu'}[sector];
       assert.equal((await page.goto(base)).status(),200);
+      await page.locator('.welcome .route-primary').click();
+      assert.equal(new URL(page.url()).hash,'#institutionRoutes');
       await page.locator('#institutionRoutes a[href*="institution='+school+'#"]').click();
       await page.locator('#institutionActivity').waitFor();
       const source=page.locator('#institutionSource');
@@ -75,6 +77,7 @@ try {
       await activity.locator('form').waitFor();
       const agents=lab.locator('#agents details');
       const states=()=>agents.evaluateAll(nodes=>Object.fromEntries(nodes.map(n=>[n.dataset.agent,n.dataset.state])));
+      assert.ok((await lab.locator('#lessonReadingsSummary').innerText()).includes('·'));
       const start=await states();
       for(const id of ['ED1','ED2','ED3'])assert.equal(start[id],'done',id);
       await answer(activity,sector==='emergency'?'FIX-MAP-01':'-999');

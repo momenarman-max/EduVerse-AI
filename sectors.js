@@ -124,6 +124,7 @@ frame.addEventListener('load',()=>{
   if(!doc?.body)return;
   const resize=()=>{frame.style.height=Math.ceil(doc.body.getBoundingClientRect().height)+2+'px'};
   observer=new ResizeObserver(resize);observer.observe(doc.body);resize();
+  if(!panel.hidden&&doc.getElementById('lessonReadingsSummary'))panel.scrollIntoView({block:'start',behavior:'instant'});
   if(jumpToAgents){showAgents(doc);jumpToAgents=false}
   if(jumpToProof){showProof(doc);jumpToProof=false}
 });
@@ -144,6 +145,7 @@ function openConsole(mode,record=true){
   if(jumpToAgents&&showAgents(frame.contentDocument)){jumpToAgents=false;return}
   const target=new URL('education-v8.html',location.href);
   target.search=new URLSearchParams({sector:sector.module,scenario,lang,view:'sector',run:mode==='proof'?'files':mode});
+  if(assigned&&mode==='valid')target.searchParams.set('institutionLesson','1');
   if(mode==='files'&&frame.contentDocument?.getElementById('incoming')){
     frame.contentDocument.getElementById('partner-trace').open=true;
     const field=frame.contentDocument.getElementById('incoming');
@@ -290,6 +292,7 @@ if(location.hash==='#caseEvidence')evidencePanel.open=true;
   get('institutionCaseChoices').hidden=assigned.length===1;
   get('institutionCaseHeading').hidden=assigned.length>1;
   get('institutionCaseHeading').textContent=item.heading[0];
+  get('institutionPartner').textContent=item.reading[0];
   const steps=[
    ['ED1 · بيانات المدينة',item.reading[0]+' '+item.recovery[0]+(sector.module==='energy'?' بعد التقييم يجهّز ED1 رسالة جدول الحصص للطاقة، ويعرض السجل حالة الإرسال والإقرار عند توفره.':'')],
    ['ED2 · المنهاج',item.lesson[0]],

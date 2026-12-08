@@ -118,3 +118,10 @@ html:not([data-theme=dark]) body>header .language-picker{color:#526050}
 #institutionRoutes a{display:grid;gap:.2rem;padding:.7rem 1rem;background:var(--route-surface);color:var(--route-ink);border:1px solid var(--route-line);border-radius:.5rem;text-decoration:none}
 #institutionRoutes a span{color:var(--route-muted)}
 #institutionRoutes a:is(:hover,:focus-visible) strong{text-decoration:underline}
+@media(max-width:600px){
+ body.landing .welcome{grid-template-columns:minmax(0,1fr);gap:.5rem;padding:.75rem 0}
+ body.landing .welcome .atlas-photo{min-height:7rem;grid-row:auto}
+ body.landing .atlas-photo img{border-radius:.7rem;object-position:50% 52%}
+ #institutionRoutes nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #institutionRoutes a{padding:.6rem;overflow-wrap:anywhere}
+}

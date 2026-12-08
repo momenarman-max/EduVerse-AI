@@ -726,6 +726,8 @@ function render(){
   if(p.summary)row.append(el('p',p.summary));
   readings.append(row);
  }
+ const brief=get('lessonReadingsSummary');
+ if(brief)brief.textContent=local('قراءات القطاع','Sector readings','Показання сектору')+' · '+Array.from(readings.querySelectorAll('strong'),node=>node.textContent).join(' / ');
  get('notice').dataset.hold=String(!!failure);
  get('notice').textContent=[failure?t('hold')+' · '+t(failure):'',pending?t(waiting?'waiting':'waterSingle'):''].filter(Boolean).join(' ')||t('ready');
  const rows=history(key),evidence=get('evidence');
@@ -1013,6 +1015,11 @@ if(!savedLesson&&launch.has('sector')){
    if(pendingReadings.get(key)?.scenario_id!==scenario)pendingReadings.delete(key);
    if(embeddedSector){
     document.documentElement.classList.add('embedded-sector');
+    if(launch.get('institutionLesson')==='1'){
+     const lesson=document.createElement('details'),summary=document.createElement('summary');
+     summary.id='lessonReadingsSummary';lesson.append(summary,get('source'),get('readings'));
+     document.querySelector('main').prepend(lesson,get('activity'),get('agentJourney'));
+    }
     get('r24').hidden=selected!==0;
     get('embedTools').hidden=false;
     get('caseFixture').textContent=local('تنزيل بيانات هذه الحالة','Download this case’s sample data','Завантажити дані цього прикладу');

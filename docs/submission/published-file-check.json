@@ -1,14 +1,14 @@
 {
   "site": "https://madinati-city-learning-lab.wael2yasser3.chatgpt.site",
-  "release": 97,
-  "checked_at": "2026-12-08T15:44:27.891641+00:00",
+  "release": 98,
+  "checked_at": "2026-12-08T15:52:10.865063+00:00",
   "resources": 107,
   "byte_identical": 100,
   "files": [
     {
       "path": "/",
       "comparison": "identical_application_html_with_host_script_before_body_close",
-      "application_sha256": "46fded469003a1be972264b495220e14e6978af3a32ff24ed253ff91ea572097"
+      "application_sha256": "edac72f71bcab3bc78255c1ad906a466d9baabf0a35742503d26f6637c657387"
     },
     {
       "path": "/activity-images/crisis-scene.jpg",
@@ -71,19 +71,19 @@
       "application_sha256": "ed4b9eeb01ed9648cd461c767fee8ab74f914bdc726a7bbf9f7cefb054b82401"
     },
     {
-      "path": "/assets/classroom.19ccd45ac954a5ae.js",
+      "path": "/assets/classroom.6f4a9925f57457c3.css",
       "comparison": "byte_identical",
-      "application_sha256": "19ccd45ac954a5ae51b1ff3ac73e9bca7048b01bda1390e3da21722a1ae79a01"
+      "application_sha256": "6f4a9925f57457c3919cd39898914ab5547e2c7625c64284bc812163d4d53615"
     },
     {
-      "path": "/assets/classroom.e65ea570d1ba8f77.css",
+      "path": "/assets/classroom.c8ac95cee38b011e.js",
       "comparison": "byte_identical",
-      "application_sha256": "e65ea570d1ba8f778009b771d936f14424ab7d5fa664382d833c85fe5f0f3c16"
+      "application_sha256": "c8ac95cee38b011ef36a58232983eeab2ccf41e983b72eaf9856da0c8a5561df"
     },
     {
-      "path": "/assets/education.9b37bc7141ad1bbb.js",
+      "path": "/assets/education.cdf46e104cc40c38.js",
       "comparison": "byte_identical",
-      "application_sha256": "9b37bc7141ad1bbb12a1fe14cb7ae49cb3114a8d1c83475bf7de125c96487dec"
+      "application_sha256": "cdf46e104cc40c38d52f5bc9001ab17998d2a580a1ef06675e857f7d71f42322"
     },
     {
       "path": "/city-lab-icon.png",
@@ -93,12 +93,12 @@
     {
       "path": "/education-offline.html",
       "comparison": "identical_application_html_with_host_script_before_body_close",
-      "application_sha256": "9d8735cddcfa64dc5d87377639d1464c142f099a269b65a5de79a45d4abccf7e"
+      "application_sha256": "de81725ba5a285e680520e2d5e746283bc2b7ae7043eb5d271776f385291dd2a"
     },
     {
       "path": "/education-v8.html",
       "comparison": "identical_application_html_with_host_script_before_body_close",
-      "application_sha256": "d41987ad4d12049bb3d3b431d45f7f83df2be08e1b6ab1862067b98c494bd4bb"
+      "application_sha256": "7528c2d1435dd28ce29cb905b04f59b5db86908ee9e972c91bda222554a8ed8d"
     },
     {
       "path": "/energy-follow.js",
@@ -433,7 +433,7 @@
     {
       "path": "/index.html",
       "comparison": "identical_application_html_with_host_script_before_body_close",
-      "application_sha256": "46fded469003a1be972264b495220e14e6978af3a32ff24ed253ff91ea572097"
+      "application_sha256": "edac72f71bcab3bc78255c1ad906a466d9baabf0a35742503d26f6637c657387"
     },
     {
       "path": "/integration/RESULTS-ar.pdf",
@@ -463,12 +463,12 @@
     {
       "path": "/locales/en.json",
       "comparison": "byte_identical",
-      "application_sha256": "6c4f0536387350f862ee5d539ae55f580d6f1bbef8057398a7ea9e7a479141b5"
+      "application_sha256": "739b416c92eeed5c5a9f43580eb9257fb17d76e83b4ae436ddd6f352d0cd68c3"
     },
     {
       "path": "/locales/uk.json",
       "comparison": "byte_identical",
-      "application_sha256": "4e4e775258f5481f3018243acdf249ccdb104a97e6aac351d2f6cd5594fa63da"
+      "application_sha256": "e9f4ab91ba9c9d967f3544cf375ae61a55050d5de4745025d8350c62b147eb31"
     },
     {
       "path": "/madinati-tab-32.png",
@@ -478,7 +478,7 @@
     {
       "path": "/navigation.css",
       "comparison": "byte_identical",
-      "application_sha256": "b90608ff3119037e2f387e3dbc27db063443fedbdb483a4b722cc403d308f2db"
+      "application_sha256": "b9835d3ba1e32bf1ffcd44bce4c36b030faa825e4da6ccc301467dd7210fca27"
     },
     {
       "path": "/nm-site.js",
@@ -503,12 +503,12 @@
     {
       "path": "/sectors.html",
       "comparison": "identical_application_html_with_host_script_before_body_close",
-      "application_sha256": "6db1515a1530a7b9b75e20b80efcdbfccb6651168274328cbce1072d0fbbd30a"
+      "application_sha256": "ff02e8119c415ca9b4c46d53217edbbdeec0791d15819cba10e31255c70eb9d8"
     },
     {
       "path": "/sectors.js",
       "comparison": "byte_identical",
-      "application_sha256": "ef6b2524911c05f1d27456f2820ace1bae18ba3bcaf5bf294cff01b68c1dbb05"
+      "application_sha256": "dacde5481a862f18bced40dc573847bcd8965af3c4a4ed0f87ff2abd0fad7855"
     },
     {
       "path": "/site-nav.js",
