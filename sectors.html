@@ -10,17 +10,15 @@
 <body>
 <header><div class="top"><a id="home" href="index.html#home">مدينتي مختبر</a><nav class="site-nav" id="sectorNav" aria-label="Navigation"></nav><select id="language" aria-label="لغة الواجهة"><option value="ar">العربية</option><option value="en">English</option><option value="uk">Українська</option></select></div></header>
 <main>
-  <div class="introduction"><h1 id="title">التعاون مع القطاعات</h1><p id="intro">اختر قطاعًا لتتبع رسالته من المصدر إلى نشاط الطالب، وجرّب قبول البيانات أو رفضها.</p></div>
+  <div class="introduction"><h1 id="title">التعاون مع القطاعات</h1><p id="intro">اختر قطاعًا وشاهد كيف يستخدم الطالب بياناته في درس.</p></div>
   <div class="layout">
     <aside><h2 id="directoryTitle">قطاعات المدينة</h2><nav id="directory" aria-labelledby="directoryTitle"></nav><details class="scenario-index"><summary id="indexTitle"></summary><nav id="scenarioIndex" aria-labelledby="indexTitle"></nav></details></aside>
     <section class="workspace" aria-labelledby="caseTitle">
-      <div class="case-cover"><img id="scene" alt=""><div class="cover-copy"><p id="caseContext"></p><h2 id="caseTitle"></h2><div id="route" dir="ltr"></div></div></div>
+      <div class="case-cover"><img id="scene" alt=""><div class="cover-copy"><p id="caseContext"></p><h2 id="caseTitle"></h2></div></div>
       <nav id="caseChoices" aria-label="حالات القطاع" hidden></nav>
-      <div class="case-body"><div class="actions"><button type="button" id="run" class="primary" aria-controls="console"></button><button type="button" id="reject" class="secondary" aria-controls="console"></button><button type="button" id="journey" class="secondary" aria-controls="console"></button><button type="button" id="files" class="secondary" aria-controls="console"></button></div>
-      <section id="console" hidden aria-labelledby="consoleTitle"><div class="console-heading"><h3 id="consoleTitle" tabindex="-1"></h3><button type="button" id="caseBack"></button></div><iframe id="labFrame" title="نشاط التعليم" referrerpolicy="same-origin"></iframe></section>
+      <div class="case-body"><div id="steps"></div><div class="actions"><button type="button" id="run" class="primary" aria-controls="console"></button></div><section id="console" hidden aria-labelledby="consoleTitle"><div class="console-heading"><h3 id="consoleTitle" tabindex="-1"></h3><button type="button" id="caseBack"></button></div><iframe id="labFrame" title="نشاط التعليم" referrerpolicy="same-origin"></iframe></section>
       <details id="caseEvidence" class="case-evidence"><summary id="evidenceToggle"></summary><div id="evidenceBody" aria-live="polite"></div><nav id="evidenceDownloads"></nav></details>
-      <div id="steps"></div>
-      <details id="exchange"><summary id="exchangeTitle"></summary><p id="origin"></p><p id="receipt"></p><code id="eventType" dir="ltr"></code><p><a id="fullLab" href="education-v8.html"></a></p></details></div>
+      <details id="exchange"><summary id="exchangeTitle"></summary><div id="route" dir="ltr"></div><div id="recovery"></div><div class="actions"><button type="button" id="reject" class="secondary" aria-controls="console"></button><button type="button" id="journey" class="secondary" aria-controls="console"></button><button type="button" id="files" class="secondary" aria-controls="console"></button></div><p id="origin"></p><p id="receipt"></p><code id="eventType" dir="ltr"></code><p><a id="fullLab" href="education-v8.html"></a></p></details></div>
     </section>
   </div>
 </main></body></html>

@@ -15,9 +15,9 @@ const labels={
   caseBack:['العودة إلى شرح الحالة','Back to the case','До опису прикладу'],
   fullLab:['مختبر بيانات التعليم','Education data lab','Лабораторія освітніх даних'],
   home:['مدينتي مختبر','City Learning Lab','Міська навчальна лабораторія'],
-  intro:['اختر قطاعًا لتتتبّع رسالته من المصدر إلى نشاط الطالب، وجرّب قبول البيانات أو رفضها.','Choose a sector to follow its data into the classroom and test what happens when a reading is accepted or rejected.','Виберіть сектор, простежте шлях його даних до уроку й перевірте, коли показання приймають або відхиляють.'],
+  intro:['اختر قطاعًا وشاهد كيف يستخدم الطالب بياناته في درس.','Choose a sector to see how students use its data in a lesson.','Оберіть сектор і подивіться, як учні використовують його дані на уроці.'],
   directoryTitle:['قطاعات المدينة','City sectors','Сектори міста'],
-  run:['شغّل المثال السليم','Run valid example','Запустити коректний приклад'],
+  run:['جرّب النشاط','Try the activity','Спробувати вправу'],
   reject:['جرّب حالة الرفض','Test rejection','Перевірити відхилення'],
   indexTitle:['فهرس السيناريوهات الأربعة','Four-scenario index','Покажчик чотирьох сценаріїв'],
   journey:['تتبّع الوكلاء الخمسة','Trace the five agents','Простежити п’ятьох агентів'],
@@ -67,7 +67,7 @@ get('language').onchange=event=>{
 for(const entry of sectors){
   const name=local(topicFor(entry).slice(1,4));
   const node=link(name,caseURL('sectors.html',entry,entry.scenarios[0]),entry===sector);
-  const code=document.createElement('bdi');code.textContent=entry.route;node.append(code);get('directory').append(node);
+  get('directory').append(node);
 }
 const row=topicFor(sector),key=row[0],item=caseFor(key,scenario);
 get('fullLab').href=caseURL('education-v8.html',sector,scenario);
@@ -134,7 +134,7 @@ get('journey').onclick=()=>openConsole('agents');
 for(const [i,field] of ['reading','lesson','outcome','recovery'].entries()){
   const section=document.createElement('section'),title=document.createElement('h3'),body=document.createElement('p');
   section.className='step';title.textContent=local(caseLabels[i]);body.textContent=local(item[field]);
-  section.append(title,body);get('steps').append(section);
+  section.append(title,body);get(field==='recovery'?'recovery':'steps').append(section);
 }
 if(sector.module==='energy'){
  get('receipt').textContent=local(['افتح سجلّ التبادل لعرض وقت إرسال القراءات والجدول وإقرارات الطرفين.','Open the exchange log to inspect the readings, schedule, timestamps and both receipts.','Відкрийте журнал обміну, щоб побачити показання, розклад, час і підтвердження сторін.']);
