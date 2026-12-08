@@ -131,7 +131,7 @@ const activityModes=['valid','reject','agents','files','proof'];
 const triggers={valid:'run',reject:'reject',agents:'journey',files:'files',proof:'run'};
 let lastTrigger='run';
 function openConsole(mode,record=true){
-  lastTrigger=triggers[mode];
+  lastTrigger=mode==='valid'&&document.activeElement===get('institutionRun')?'institutionRun':triggers[mode];
   if(record){
     const url=new URL(location.href);
     const alreadyOpen=url.searchParams.has('activity');
@@ -155,7 +155,7 @@ function openConsole(mode,record=true){
 function closeConsole(){
  panel.hidden=true;
  const trigger=get(lastTrigger);
- trigger.focus({preventScroll:true});trigger.scrollIntoView({block:'center'});
+ setTimeout(()=>{if(panel.hidden){trigger.focus({preventScroll:true});trigger.scrollIntoView({block:'center'})}},0);
 }
 function restoreActivity(){
  const mode=new URL(location.href).searchParams.get('activity');
@@ -287,13 +287,15 @@ if(location.hash==='#caseEvidence')evidencePanel.open=true;
   casePicker.onchange=()=>visit(institution,assigned[Number(casePicker.value)]);
   get('institutions').open=true;get('institutionActivity').hidden=false;
   get('institutionSource').textContent='09_Education.pdf · '+sector.route+' · '+scenario+' · '+key;
-  get('partnerBrief').textContent=item.reading[0];
+  get('institutionCaseChoices').hidden=assigned.length===1;
+  get('institutionCaseHeading').hidden=assigned.length>1;
+  get('institutionCaseHeading').textContent=item.heading[0];
   const steps=[
-   ['ED1 · بيانات المدينة',item.reading[0]+' '+item.recovery[0]],
+   ['ED1 · بيانات المدينة',item.reading[0]+' '+item.recovery[0]+(sector.module==='energy'?' بعد التقييم يجهّز ED1 رسالة جدول الحصص للطاقة، ويعرض السجل حالة الإرسال والإقرار عند توفره.':'')],
    ['ED2 · المنهاج',item.lesson[0]],
    ['ED3 · تصميم النشاط','يبني سؤال «'+item.heading[0]+'» ثم يقدّم تدريبًا ومحاولة مستقلة بأرقام أو حالة جديدة.'],
    ['ED4 · الإرشاد','يربط تلميح التدريب بالسؤال ومحاولة الطالب. يمكن مراجعة سبب التلميح داخل النشاط.'],
-   ['ED5 · التقييم','يفحص الإجابة المستقلة ويسجّل دليل الفهم للمعلّم. '+item.outcome[0]]
+   ['ED5 · التقييم','يفحص الإجابة المستقلة ويسجّل دليل الفهم للمعلّم. '+(sector.module==='energy'?'يتحقق من مقدار التغيّر ونسبته معًا.':item.outcome[0])]
   ];
   for(const [name,description] of steps){
    const li=document.createElement('li'),label=document.createElement('strong'),detail=document.createElement('p');

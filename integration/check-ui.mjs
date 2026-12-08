@@ -43,10 +43,10 @@ async function trace(page,lab) {
 }
 
 const browser = await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE || undefined});
-const report = {base,started_at:new Date().toISOString(),browser:browser.version(),cases:[]};
+const report = {base,started_at:new Date().toISOString(),browser:browser.version(),viewport_width:Number(process.argv[4]||390),cases:[]};
 try {
   for (const [sector,scenario,route,diagnostic,answers] of cases) {
-    const ctx = await browser.newContext({viewport:{width:390,height:844}});
+    const ctx = await browser.newContext({viewport:{width:Number(process.argv[4]||390),height:844}});
     const page = await ctx.newPage();
     page.setDefaultTimeout(12000);
     const errors = [];
@@ -54,9 +54,53 @@ try {
     const row = {sector,scenario,route};
     report.cases.push(row);
     try {
-      const url = new URL('/sectors.html',base);
-      url.search = new URLSearchParams({sector,scenario,lang:'ar'});
-      assert.equal((await page.goto(url.href)).status(),200);
+      const school={energy:'ppu',waste:'smart',transportation:'26111066',healthcare:'qou',water:'26111016',emergency:'qou',agriculture:'hu'}[sector];
+      assert.equal((await page.goto(base)).status(),200);
+      await page.locator('#institutionRoutes a[href*="institution='+school+'#"]').click();
+      await page.locator('#institutionActivity').waitFor();
+      const source=page.locator('#institutionSource');
+      const alternatives=await page.locator('#institutionCase option').count();
+      assert.equal(await page.locator('#institutionCase').isVisible(),alternatives>1);
+      const match=async()=>{const text=await source.textContent();return text.includes(scenario)&&text.includes(route)};
+      if(!await match())await page.locator('#institutionCase').selectOption('1');
+      await page.waitForFunction(([scenario,route])=>{
+        const text=document.querySelector('#institutionSource')?.textContent||'';
+        return text.includes(scenario)&&text.includes(route);
+      },[scenario,route]);
+      const url=new URL(page.url());
+      await openDetails(page.locator('#institutionAgents summary'));
+      assert.equal(await page.locator('#institutionTrace li').count(),5);
+      await page.locator('#institutionRun').click();
+      const lab=page.frameLocator('#labFrame'),activity=lab.locator('#activity');
+      await activity.locator('form').waitFor();
+      const agents=lab.locator('#agents details');
+      const states=()=>agents.evaluateAll(nodes=>Object.fromEntries(nodes.map(n=>[n.dataset.agent,n.dataset.state])));
+      const start=await states();
+      for(const id of ['ED1','ED2','ED3'])assert.equal(start[id],'done',id);
+      await answer(activity,sector==='emergency'?'FIX-MAP-01':'-999');
+      assert.equal((await states()).ED4,'guiding');
+      await answer(activity,answers[0]);
+      await answer(activity,answers[1]);
+      assert.notEqual((await states()).ED4,'guiding');
+      await answer(activity,sector==='emergency'?'allow':sector==='energy'?['20','20']:'-999');
+      assert.equal((await states()).ED5,'review');
+      assert.notEqual((await states()).ED4,'guiding');
+      await answer(activity,answers[2]);
+      await activity.locator('button').filter({hasText:'ED5'}).waitFor();
+      const finish=await states();
+      assert.deepEqual(Object.values(finish),Array(5).fill('done'));
+      row.institution=school;row.agent_states={initial:start,after_incorrect_first:'ED4 guiding',independent:'no guidance',completed:finish};
+      const completed=await trace(page,lab);
+      if(sector==='energy'){
+        assert.equal(completed.return_message.event_type,'education.facility.context');
+        assert.equal(completed.return_message.target_module,'energy');
+      }else assert.ok(!completed.return_message);
+      row.sector_return=completed.return_status;
+      row.independent_retry='incorrect independent answer recorded for review, corrected without a hint';
+      row.agent_outputs=await agents.evaluateAll(nodes=>Object.fromEntries(nodes.map(n=>[n.dataset.agent,n.querySelectorAll('dd')[2]?.textContent])));
+      assert.ok(Object.values(row.agent_outputs).every(Boolean));
+      await page.locator('#caseBack').click();
+      await page.waitForFunction(()=>document.activeElement?.id==='institutionRun');
       assert.equal(await page.locator('#scenarioIndex a').count(),8);
       await page.locator('#evidenceToggle').click();
       await page.locator('#evidenceBody[data-state="loaded"]').waitFor();
@@ -75,8 +119,8 @@ try {
       assert.equal(await standalone.locator('html').getAttribute('lang'),'ar');
       await standalone.close();
       row.case_evidence_and_navigation='passed';
+      await openDetails(page.locator('#exchangeTitle'));
       await page.locator('#reject').click();
-      const lab = page.frameLocator('#labFrame'), activity = lab.locator('#activity');
       await lab.locator('#notice[data-hold="true"]').waitFor();
       assert.equal(await activity.isVisible(),false);
       const rejected = await trace(page,lab);
@@ -84,12 +128,9 @@ try {
       assert.equal(rejected.status,'rejected');
       row.rejection = diagnostic;
       await lab.locator('#diagnosis button').click();
-      await activity.locator('form').waitFor();
+      // Restoring the reference dataset also restores its completed assessment.
+      await activity.locator('button').filter({hasText:'ED5'}).waitFor();
       row.recovered = true;
-      if(sector==='energy'){
-        for(const value of answers) await answer(activity,value);
-        await activity.locator('button').filter({hasText:'ED5'}).waitFor();
-      }
 
       // Import the checked-in exchange file through the same control used in class.
       const file = scenario==='SCN-harvest-market'?'agriculture.harvest-market.json':rejected.readings[0].event_type+'.json';
@@ -138,7 +179,7 @@ try {
       row.status = 'passed';
     } catch (error) {
       row.status = 'failed';
-      row.error = error.message;
+      row.error = error.stack;
       process.exitCode = 1;
     } finally {
       console.log(sector,scenario,row.status,row.error||'');

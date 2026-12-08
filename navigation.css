@@ -78,9 +78,7 @@ body .site-nav a[aria-current=page]{text-decoration:underline;text-underline-off
  body.landing .atlas-photo{min-height:13rem;grid-row:auto}
 }
 @media(prefers-reduced-motion:no-preference){
- @view-transition{navigation:auto}
- ::view-transition-old(root){animation-duration:120ms}
- ::view-transition-new(root){animation-duration:190ms}
+ .introduction,.teacher-intro,.city-heading{animation:atlas-arrival .19s ease-out}
  .entry-routes a,.site-nav a{transition:background-color .18s}
  .atlas-photo{animation:atlas-arrival .4s ease-out}
  @keyframes atlas-arrival{from{opacity:.55;transform:translateY(.6rem)}}
