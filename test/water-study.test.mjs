@@ -14,7 +14,7 @@ function studyHarness(t){
   const context=vm.createContext({crypto,TextEncoder,Headers,Request,URL,Date:{now:()=>now},
     json:(data,status=200)=>Response.json(data,{status}),teacherOwnerEmail:'study@example.test',
     waterHintDashboard:async()=>[],waterHintPurge:async()=>{},waterHintForAttempt:async()=>null});
-  for(const name of ['reading-rules.js','server-access.js','water-study-rules.js','water-study-server.js'])
+  for(const name of ['reading-rules.js','server/server-access.js','water-study-rules.js','server/water-study-server.js'])
     vm.runInContext(readFileSync(new URL('../'+name,import.meta.url),'utf8'),context);
   const origin='http://localhost',owner={'x-eduverse-gateway-key':env.TEACHER_GATEWAY_SECRET,'oai-authenticated-user-email':'study@example.test','oai-authenticated-user-id':'teacher-a'};
   async function api(action,headers={},body,id){

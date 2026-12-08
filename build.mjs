@@ -85,7 +85,7 @@ for (const folder of ['activity-images','experiment-report','experiment-report/e
   for (const name of readdirSync(folder).filter(n => /\.(jpg|pdf)$/.test(n))) binary(folder + '/' + name);
 }
 
-const server = ['hebron-rules.js','energy-follow-server.js','signals.js','reading-rules.js','storage-pages.js','practice-server.js','power-project-server.js','lab-rules.js','room-practice-server.js','sessions-server.js','extension-server.js','sector-inbox-server.js','city-service.js','recall-server.js','asset-server.js','server-access.js','water-hints-server.js','water-study-rules.js','water-study-server.js','integration/education-hub.js','server.mjs'];
+const server = ['hebron-rules.js','server/energy-follow-server.js','signals.js','reading-rules.js','server/storage-pages.js','server/practice-server.js','server/power-project-server.js','lab-rules.js','server/room-practice-server.js','server/sessions-server.js','server/extension-server.js','server/sector-inbox-server.js','city-service.js','server/recall-server.js','server/asset-server.js','server/server-access.js','server/water-hints-server.js','water-study-rules.js','server/water-study-server.js','integration/education-hub.js','server/server.mjs'];
 const eduSchemas = JSON.parse(read('integration/contracts.json')).$defs;
 const settings = {eduSchemas,
   teacherOwnerEmail: (process.env.TEACHER_OWNER_EMAIL || '').trim().toLowerCase(),
