@@ -23,6 +23,12 @@ function renderSiteNavigation(nav,language,active,localIndex=false,sectorHref='s
    toggle.setAttribute('aria-expanded',String(open));
   };
   setOpen(false);
+  document.addEventListener('pointerdown',event=>{
+   if(nav.classList.contains('menu-open')&&!nav.contains(event.target)&&!toggle.contains(event.target))setOpen(false);
+  });
+  document.addEventListener('focusin',event=>{
+   if(nav.classList.contains('menu-open')&&!nav.contains(event.target)&&event.target!==toggle)setOpen(false);
+  });
   toggle.onclick=()=>setOpen(!nav.classList.contains('menu-open'));
   nav.addEventListener('click',event=>{if(event.target.closest('a'))setOpen(false)});
   document.addEventListener('keydown',event=>{

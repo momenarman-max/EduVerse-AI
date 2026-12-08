@@ -125,3 +125,5 @@ html:not([data-theme=dark]) body>header .language-picker{color:#526050}
  #institutionRoutes nav{grid-template-columns:repeat(2,minmax(0,1fr))}
  #institutionRoutes a{padding:.6rem;overflow-wrap:anywhere}
 }
+
+.atlas-menu:focus-visible{outline:3px solid currentColor;outline-offset:3px}
