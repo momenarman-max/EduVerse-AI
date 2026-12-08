@@ -12,6 +12,25 @@ function renderSiteNavigation(nav,language,active,localIndex=false,sectorHref='s
  if(nav.dataset.navigation===signature)return;
  nav.dataset.navigation=signature;
  nav.setAttribute('aria-label',['مساحات المنصّة','Site navigation','Навігація сайтом'][index<0?0:index]);
+ let toggle=document.getElementById(nav.id+'Toggle');
+ if(!toggle){
+  toggle=document.createElement('button');
+  toggle.type='button';toggle.id=nav.id+'Toggle';toggle.className='atlas-menu';
+  toggle.setAttribute('aria-controls',nav.id);
+  nav.before(toggle);
+  const setOpen=open=>{
+   nav.classList.toggle('menu-open',open);
+   toggle.setAttribute('aria-expanded',String(open));
+  };
+  setOpen(false);
+  toggle.onclick=()=>setOpen(!nav.classList.contains('menu-open'));
+  nav.addEventListener('click',event=>{if(event.target.closest('a'))setOpen(false)});
+  document.addEventListener('keydown',event=>{
+   if(event.key==='Escape'&&nav.classList.contains('menu-open')){setOpen(false);toggle.focus()}
+  });
+  matchMedia('(max-width:800px)').addEventListener('change',()=>setOpen(false));
+ }
+ toggle.textContent=['القائمة','Menu','Меню'][index<0?0:index];
  nav.replaceChildren(...labels.map(([id,destination,...names])=>{
   const a=document.createElement('a');
   a.href=destination.startsWith('#')&&!localIndex?'index.html'+destination:destination;

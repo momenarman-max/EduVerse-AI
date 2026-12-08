@@ -56,3 +56,33 @@ body.landing .entry-routes a{background:white;color:#193e36}
 body.landing .entry-routes p{color:#435f57}
 body.landing .entry-routes a:hover{background:#eff8f3}
 body .site-nav a:focus-visible,body.landing main a:focus-visible{outline:3px solid #a05a17;outline-offset:3px}
+
+/* A field-guide cover and shared navigation for the classroom and sector directory. */
+.atlas-menu{display:none}
+body.landing .welcome{background:#f7f2e7;color:#303e34;border:0;border-block:1px solid #cbbda5;border-radius:0;padding:clamp(1rem,3vw,2.5rem) 0;gap:clamp(1rem,3vw,3rem)}
+body.landing .welcome h1{font-family:Georgia,'Traditional Arabic',serif;font-size:clamp(2.6rem,5vw,5rem);line-height:1.23}
+body.landing .welcome-copy{padding:clamp(1rem,3vw,3rem)}
+body.landing .welcome .route-primary{background:#344b3b;border-radius:2rem;padding-inline:1.6rem}
+.atlas-photo{position:relative;margin:0;align-self:stretch;min-height:17rem}
+.atlas-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;border-radius:48% 48% .3rem .3rem}
+.atlas-photo figcaption{position:absolute;bottom:1rem;inset-inline-start:1rem}
+.atlas-photo a{display:block;color:#27392e;background:#fffaf0;padding:.5rem 1rem;border-radius:2rem;text-underline-offset:.25em}
+body.landing .entry-routes a{border:0;border-block-start:2px solid #9e8465;border-radius:0;background:transparent}
+html:not([data-theme=dark]) body.landing{background:#f7f2e7}
+body .site-nav a[aria-current=page]{text-decoration:underline;text-underline-offset:.35em}
+@media(max-width:800px){
+ body header:has(.atlas-menu),body header .top:has(.atlas-menu){height:auto;min-height:3.75rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+ body header .atlas-menu{display:inline-flex;align-items:center;min-height:2.75rem;border:1px solid #998d76;border-radius:2rem;padding:.35rem 1rem;background:#fffaf0;color:#303e34;font:600 1rem Tahoma,sans-serif;cursor:pointer}
+ body header nav.site-nav:not(.menu-open){display:none!important}
+ body header nav.site-nav.menu-open,body.landing header #mainNav.menu-open{display:flex;order:10;flex:1 0 100%;flex-wrap:wrap;justify-content:start;padding:.6rem 0}
+ body.landing .atlas-photo{min-height:13rem;grid-row:auto}
+}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-old(root){animation-duration:120ms}
+ ::view-transition-new(root){animation-duration:190ms}
+ .entry-routes a,.site-nav a{transition:background-color .18s}
+ .atlas-photo{animation:atlas-arrival .4s ease-out}
+ @keyframes atlas-arrival{from{opacity:.55;transform:translateY(.6rem)}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
