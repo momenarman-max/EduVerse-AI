@@ -52,7 +52,7 @@ const catalogue = [
   {id:'crisis', group:'حساب ومقارنة'},
   {id:'energy', group:'حساب ومقارنة'}
 ];
-const catalogueActions = [];
+
 function photoVisit(log,stage,name){
   log.photoVisits ||= {};
   const trail=log.photoVisits[stage] ||= [];
@@ -105,19 +105,12 @@ function lessonCard(entry){
   make(card,'small',subjectNames[subjectLessons[id].sub]+' · '+domain);make(card,'h3',title);make(card,'p',skill);
   const actions=make(card,'div');actions.className='lesson-actions';
   const button=make(actions,'button');
-  function refreshAction(){
-    const writing=id==='shelter', log=state.lessons[id];
-    const completed=writing?Boolean(independentShelter()):Boolean(log?.transfer);
-    const started=writing?Boolean(state.draft):Boolean(log?.first);
-    button.textContent=completed?'اعرض نتيجتي':started?'تابع النشاط':'ابدأ الدرس';
-    button.onclick=completed?()=>teacherView(id):started?(writing?run:()=>startCase(id)):()=>openSubjectLesson(id);
-  }
-  refreshAction();
+  button.textContent='ابدأ الدرس';
+  button.onclick=()=>openSubjectLesson(id);
   make(actions,'button','رابط النشاط').onclick=()=>shareActivity(id);
-  catalogueActions.push(refreshAction);
 }
 catalogue.forEach(lessonCard);
-modal.addEventListener('close',()=>catalogueActions.forEach(update=>update()));
+
 const lessonList=document.querySelector('#lesson-list');
 const filters=document.createElement('div');
 filters.className='lesson-filters';

@@ -1,5 +1,5 @@
 (() => {
-  const host=document.querySelector('#hebron'), notices=document.querySelector('#hebron-notice');
+  const host=document.querySelector('#hebron');
   const el=(parent,tag,value)=>{const n=document.createElement(tag);if(value)n.textContent=value;parent.append(n);return n};
   const sectors={
     transport:['المواصلات','إغلاق طريق الوصول وتأخّر الطلبة'],
@@ -151,34 +151,15 @@
     if(owner){const send=el(coord,'button',txt.publish);send.onclick=async()=>{
       send.disabled=true;
       try{const res=await fetch('/api/hebron-notice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)});
-        if(!res.ok)throw Error();notice(feedback,input,txt.shared);readNotice();
+        if(!res.ok)throw Error();feedback.textContent='تم حفظ خطة المؤسسة.';
       }catch{el(feedback,'p',txt.fail);send.disabled=false}
     }}
   }
   scenario.onclick=()=>{for(const k of hebronSectors)checks[k].checked=['transport','energy'].includes(k);place.value='university';slot.value='10';format.value='theory';subject.value='energy';arrival.value='0';connected.checked=false;room.checked=false;draw()};
   place.onchange=()=>{room.checked=false;connected.checked=false;arrival.value='0';for(const k of hebronSectors)checks[k].checked=false;receipt.textContent=''};
   host.addEventListener('change',draw);draw();
-  let requestNumber=0,lastNotice='';
-  async function readNotice(){const current=++requestNumber;try{
-    const res=await fetch('/api/hebron-notice');if(!res.ok)return;
-    const data=await res.json();if(current!==requestNumber)return;if(data.owner!==owner){owner=data.owner;draw()}
-    const published=(data.notices||(data.input?[data.input]:[])).filter(validHebronInputs);
-    const signature=JSON.stringify([document.documentElement.lang,published,published.map(i=>Date.now()>=i.approvedAt+i.review*60000)]);
-    if(lastNotice===signature)return;lastNotice=signature;
-    notices.replaceChildren();notices.hidden=!published.length;
-    for(const input of published){const card=el(notices,'article'),active=notice(card,input,txt.shared);
-      if(active&&learner){const code=appStore.getItem('recent-room-'+learner.token);if(code){roomApi('mine',code).then(d=>{if(d.room.place===input.place&&card.isConnected)roomButton(card,'تأكيد الخطة في حصّتي',()=>studentRoom(code))}).catch(()=>{})}}
-      if(active&&hebronDecision(input).mode==='offline'&&(!input.subject||input.subject==='energy')){
-        const link=el(card,'a','افتح مهمّة الطاقة التعويضية');link.href='/energy-task.html';
-        const note=el(card,'p','جارٍ تجهيز المهمّة للاستخدام دون اتصال…');
-        (async()=>{try{
-          await navigator.serviceWorker.register('/energy-offline-sw.js');
-          await navigator.serviceWorker.ready;
-          note.textContent='المهمّة جاهزة للفتح والحلّ دون اتصال على هذا الجهاز.';
-        }catch{note.textContent='افتح المهمّة الآن واتركها مفتوحة قبل انقطاع الاتصال.'}})();
-      }
-    }
-  }catch{}}
-  readNotice();window.addEventListener('focus',readNotice);window.addEventListener('city-language-change',readNotice);setInterval(()=>{if(!document.hidden)readNotice()},60000);
+  fetch('/api/hebron-notice').then(res=>res.ok?res.json():null).then(data=>{
+    if(data?.owner){owner=true;draw()}
+  }).catch(()=>{});
   document.querySelector('dialog')?.addEventListener('close',draw);
 })();

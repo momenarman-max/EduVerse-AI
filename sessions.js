@@ -13,7 +13,7 @@ const roomActions={ready:'وصلتني وبقدر أنفّذها',paper:'بحا�
 async function roomApi(action,code='',body){
   const identity=learner||(!learner&&code&&readStore('field-guest-'+code,null));
   const response=await fetch('/api/sessions?'+new URLSearchParams({action,code}),{cache:'no-store',method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(identity?{'X-Learner-Key':identity.token}:{})},body:body?JSON.stringify(body):undefined});
-  if(!response.ok)throw Error(response.status===404?'رمز الحصّة غير موجود.':response.status===403?'تحقّق من حساب الدخول.':response.status===409?'تغيّرت الحالة. حدّث الحصّة للاطّلاع على آخر تسليم.':'تعذّر الحفظ أو التحميل. راجع الحقول والاتصال.');return response.json();
+  if(!response.ok)throw Error(response.status===404?'رابط الحصّة غير صالح.':response.status===403?'تحقّق من حساب الدخول.':response.status===409?'تغيّرت الحالة. حدّث الحصّة للاطّلاع على آخر تسليم.':'تعذّر الحفظ أو التحميل. راجع الحقول والاتصال.');return response.json();
 }
 function roomButton(host,title,fn){
   const b=make(host,'button',title);b.type='button';b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){make(host,'p',e.message).setAttribute('role','alert')}finally{b.disabled=false}};return b;
@@ -39,27 +39,20 @@ async function curriculumCard(host,id,teacher){
   const f=roomInputs(form),g=roomField(f,'الصفّ',saved?.grade||grade),u=roomField(f,'الوحدة في الكتاب',saved?.unit||unit),b=roomField(f,'اسم الكتاب والطبعة',saved?.book||''),p=roomField(f,'صفحات الدرس',saved?.page||'');
 }
 const roomUrl=code=>location.origin+'/?room='+encodeURIComponent(code);
-function roomJoin(){
-  show('انضمّ إلى حصّة');const h=el('section','');const guide=make(h,'p','أدخل الرمز المكوّن من ٧ خانات الذي أعطاك إيّاه المعلّم. إذا وصلك رابط الحصّة، افتحه مباشرة.');guide.id='join-guide';const form=roomForm(h,'افتح حصّتي',()=>{const code=input.value.trim().toUpperCase();location.assign(roomUrl(code))});
-  const input=roomField(roomInputs(form),'رمز الحصّة');input.pattern='[a-fA-F0-9]{7}';input.maxLength=7;input.dir='ltr';input.setAttribute('aria-describedby','join-guide');input.autocapitalize='characters';input.addEventListener('input',()=>{input.value=labDigits(input.value).toUpperCase()});input.focus();
-  make(h,'a','تصفّح الأنشطة بدون رمز').href='/#lessons';h.lastElementChild.onclick=()=>modal.close();
-  const recent=learner&&appStore.getItem('recent-room-'+learner.token);if(recent)roomButton(h,'العودة إلى حصّتي · '+recent,()=>studentRoom(recent));
-}
-function roomHeading(host,room){make(host,'h3',subjectLessons[room.lesson].title);make(host,'p',(room.place==='university'?'جامعة في الخليل':'مدرسة في الخليل')+' · '+new Date(room.time).toLocaleDateString()+' · '+room.code)}
+function roomHeading(host,room){make(host,'h3',subjectLessons[room.lesson].title);make(host,'p',(room.place==='university'?'جامعة في الخليل':'مدرسة في الخليل')+' · '+new Date(room.time).toLocaleDateString() )}
 async function teacherRooms(){
   show('حصصي');const h=el('section','');h.className='room-panel';const form=roomForm(h,'ابدأ حصّة',async()=>{const r=await roomApi('create','',{lesson:lesson.value,place:place.value,field:lesson.value==='crisis'&&field.checked});await reviewRoom(r.code)});
   const f=roomInputs(form),lesson=pickField(f,'درس الحصّة',Object.entries(subjectLessons).map(([k,l])=>[k,l.title])),place=pickField(f,'المؤسسة',[['school','مدرسة في الخليل'],['university','جامعة في الخليل']]);
   const fieldLabel=make(f,'label','تجربة ميدانية في الخليل · رموز طلاب ومتابعة بعد يومين'),field=make(fieldLabel,'input');field.type='checkbox';
   const toggleField=()=>{fieldLabel.hidden=lesson.value!=='crisis';if(fieldLabel.hidden)field.checked=false};lesson.addEventListener('change',toggleField);toggleField();
-  make(h,'h3','الحصص المحفوظة');const rooms=await roomApi('list');if(!rooms.length)make(h,'p','ابدأ حصّتك الأولى ليظهر رمز الطلاب هنا.');
-  for(const r of rooms)roomButton(h,subjectLessons[r.lesson].title+' · '+r.code+' · '+new Date(r.time).toLocaleDateString(),()=>reviewRoom(r.code));
+  make(h,'h3','الحصص المحفوظة');const rooms=await roomApi('list');if(!rooms.length)make(h,'p','ابدأ حصّتك الأولى ليظهر رابط الدعوة هنا.');
+  for(const r of rooms)roomButton(h,subjectLessons[r.lesson].title+' · '+new Date(r.time).toLocaleString(),()=>reviewRoom(r.code));
 }
 async function reviewRoom(code,focusStudent){
   const data=await roomApi('review',code),{room,students,ticket}=data,l=subjectLessons[room.lesson];show('سجلّ الحصّة');const h=el('section','');h.className='room-panel';roomHeading(h,room);
-  const share=make(h,'details');share.open=!students.length;make(share,'summary','دعوة الطلاب · '+code);const link=make(share,'a',roomUrl(code));link.href=roomUrl(code);link.dir='ltr';
-  const qr=qrcode(0,'M');qr.addData(link.href);qr.make();const img=make(share,'img');img.src=qr.createDataURL(4,8);img.alt='رمز QR لدخول الحصّة';
+  const share=make(h,'details');share.open=!students.length;make(share,'summary','رابط دعوة الطلاب');const link=make(share,'a',roomUrl(code));link.href=roomUrl(code);link.dir='ltr';
   const count=students.filter(s=>s.initial&&!s.initial.correct);make(h,'h3','محاولات هذه الحصّة · '+students.length);
-  if(!students.length)make(h,'p','اعرض الرمز على الصف. يظهر هنا كل طالب بعد انضمامه، وتبقى المحاولات محفوظة للمتابعة.');
+  if(!students.length)make(h,'p','شارك رابط الحصّة مع الطلاب. يظهر هنا كل طالب بعد انضمامه، وتبقى المحاولات محفوظة للمتابعة.');
   if(count.length)make(h,'p','اختار '+count.length+' إجابة تحتاج مراجعة · '+l.choices[count[0].initial.choice]);
   if(data.notice)make(h,'p','خطة المؤسسة · '+new Date(data.notice.approvedAt).toLocaleString()+(data.active?'':' · انتهى موعد المراجعة'));
   for(const s of students){const card=make(h,'article');const name=make(card,'h4',s.name);name.translate=false;
@@ -135,4 +128,4 @@ async function studentRoom(code,openCheck=false){
     },5000);
   }
 }
-document.addEventListener('DOMContentLoaded',()=>{roomButton(document.querySelector('#student-actions'),'معي رمز حصّة',roomJoin);const code=new URLSearchParams(location.search).get('room')?.toUpperCase();if(code)setTimeout(()=>studentRoom(code).catch(e=>{show('انضمّ إلى حصّة');el('p',e.message);action('أدخل رمزًا آخر',roomJoin)}),0)});
+document.addEventListener('DOMContentLoaded',()=>{const code=new URLSearchParams(location.search).get('room')?.toUpperCase();if(code)setTimeout(()=>studentRoom(code).catch(e=>{show('انضمّ إلى حصّة');el('p',e.message);action('تصفّح الدروس',()=>{modal.close();location.assign('/#lessons')})}),0)});

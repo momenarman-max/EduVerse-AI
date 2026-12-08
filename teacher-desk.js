@@ -77,14 +77,14 @@ function mountTeacherDesk(host,begin){
         const rooms=await roomApi('list');if(stale())return;
         const key=JSON.stringify(rooms.map(r=>r.code));if(key!==optionsKey){
           optionsKey=key;select.replaceChildren();
-          for(const r of rooms){const opt=make(select,'option',subjectLessons[r.lesson].title+' · '+r.code);opt.value=r.code}
+          for(const r of rooms){const opt=make(select,'option',subjectLessons[r.lesson].title+' · '+new Date(r.time).toLocaleString());opt.value=r.code}
           if(!rooms.some(r=>r.code===selected))selected=rooms[0]?.code||'';select.value=selected;pendingCode=selected;
         }
         lastList=Date.now();roomLabel.hidden=!rooms.length;
       }
-      if(!selected){source.textContent='ما عندك حصص محفوظة بعد.';if(version!=='empty'){version='empty';render([],'اختر درسًا واعرض رمز الحصّة لطلابك.',begin,'ابدأ حصّة')}return}
+      if(!selected){source.textContent='ما عندك حصص محفوظة بعد.';if(version!=='empty'){version='empty';render([],'اختر درسًا وشارك رابط الحصّة مع طلابك.',begin,'ابدأ حصّة')}return}
       const data=await roomApi('review',selected);if(stale())return;
-      source.textContent='رمز الحصّة · '+selected;
+      source.textContent=subjectLessons[data.room.lesson].title;
       const next=data.students.map(s=>{const [state,label,step]=roomLearnerState(s,!!data.ticket);
         return {id:s.id,name:s.name,state,label,step,canHint:s.practice?.energy&&s.practice.result&&!s.practice.result.correct&&!s.practice.follow,open:()=>reviewRoom(data.room.code,s.id)}});
       next.sort((a,b)=>({review:0,waiting:1,done:2}[a.state]-{review:0,waiting:1,done:2}[b.state])||a.name.localeCompare(b.name));
@@ -94,7 +94,7 @@ function mountTeacherDesk(host,begin){
       const tally=new Map();for(const r of next)if(r.step)tally.set(r.step,(tally.get(r.step)||0)+1);
       const topStep=[...tally].sort((a,b)=>b[1]-a[1])[0]?.[0];
       const first=topStep?next.find(r=>r.step===topStep):null;
-      render(next,topStep||(next.length?(data.ticket?'راجع إجابات سؤال الخروج.':'افتح سجلّ الحصّة لتحضير النقاش وسؤال الخروج.'):'شارك الرمز مع طلابك لبدء النشاط.'),()=>reviewRoom(selected,first?.id),topStep?'راجع المحاولة':'فتح سجلّ الحصّة');
+      render(next,topStep||(next.length?(data.ticket?'راجع إجابات سؤال الخروج.':'افتح سجلّ الحصّة لتحضير النقاش وسؤال الخروج.'):'شارك رابط الحصّة مع طلابك لبدء النشاط.'),()=>reviewRoom(selected,first?.id),topStep?'راجع المحاولة':'فتح سجلّ الحصّة');
       const repeated=data.issues.find(i=>data.students.some(s=>s.mistake===i.key&&!s.practice));
       if(repeated){advice.textContent=repeated.label;go.textContent='افتح الغلطة المتكرّرة';go.onclick=()=>{const detail=targeted.querySelector('details[data-key="'+repeated.key+'"]');if(detail){detail.open=true;detail.querySelector('summary').focus();detail.scrollIntoView({block:'center'})}}}
     }catch{if(!stale()){version='';targeted.hidden=true;source.textContent='تعذّر جلب تحديث الحصّة.';stats.forEach(n=>n.textContent='—');rows=[];list.replaceChildren();toolbar.hidden=true;advice.textContent='أعد المحاولة لقراءة آخر التسليمات.';go.hidden=false;go.textContent='إعادة المحاولة';go.onclick=()=>refresh(true);priority.hidden=false}}finally{if(run===request)pendingCode=null}
