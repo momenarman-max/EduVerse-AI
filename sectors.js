@@ -111,7 +111,17 @@ frame.addEventListener('load',()=>{
   if(jumpToAgents){showAgents(doc);jumpToAgents=false}
   if(jumpToProof){showProof(doc);jumpToProof=false}
 });
-function openConsole(mode){
+const activityModes=['valid','reject','agents','files','proof'];
+const triggers={valid:'run',reject:'reject',agents:'journey',files:'files',proof:'run'};
+let lastTrigger='run';
+function openConsole(mode,record=true){
+  lastTrigger=triggers[mode];
+  if(record){
+    const url=new URL(location.href);
+    const alreadyOpen=url.searchParams.has('activity');
+    url.searchParams.set('activity',mode);
+    history[alreadyOpen?'replaceState':'pushState']({sectorActivity:true},'',url);
+  }
   panel.hidden=false;
   jumpToAgents=mode==='agents';jumpToProof=mode==='proof';
   if(jumpToProof&&showProof(frame.contentDocument)){jumpToProof=false;return}
@@ -123,10 +133,26 @@ function openConsole(mode){
     const field=frame.contentDocument.getElementById('incoming');
     field.focus();field.scrollIntoView({block:'center'});return;
   }
-  frame.src=target.href;
+  frame.contentWindow.location.replace(target.href);
   get('consoleTitle').focus();
 }
-get('caseBack').onclick=()=>{panel.hidden=true;get('run').focus()};
+function closeConsole(){
+ panel.hidden=true;
+ const trigger=get(lastTrigger);
+ trigger.focus({preventScroll:true});trigger.scrollIntoView({block:'center'});
+}
+function restoreActivity(){
+ const mode=new URL(location.href).searchParams.get('activity');
+ if(activityModes.includes(mode))openConsole(mode,false);
+ else if(!panel.hidden)closeConsole();
+}
+get('caseBack').onclick=()=>{
+ if(history.state?.sectorActivity){history.back();return}
+ const url=new URL(location.href);url.searchParams.delete('activity');
+ history.replaceState(null,'',url);closeConsole();
+};
+window.addEventListener('popstate',restoreActivity);
+restoreActivity();
 get('run').onclick=()=>openConsole('valid');
 get('reject').onclick=()=>openConsole('reject');
 get('files').onclick=()=>openConsole('files');

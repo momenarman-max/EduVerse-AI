@@ -86,3 +86,25 @@ body .site-nav a[aria-current=page]{text-decoration:underline;text-underline-off
  @keyframes atlas-arrival{from{opacity:.55;transform:translateY(.6rem)}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+/* Carry the atlas typography and paper palette through the learning spaces. */
+html:not([data-theme=dark]) body:has(#directory),
+html:not([data-theme=dark]) body:has(#workbench),
+html:not([data-theme=dark]) body:has(#entryRoutes),
+html:not([data-theme=dark]) body.field-notebook{
+ --paper:#f7f2e7;--route-paper:#f7f2e7;--route-line:#d3c5b2;
+ --selected:#ede5d5;--line:#d3c5b2;--ink:#303e34;background:#f7f2e7
+}
+body :is(.introduction,.cover-copy,.teacher-intro,.city-heading,.cover) :is(h1,h2),
+body #lessons>h1,.field-notebook h1{font-family:Georgia,'Traditional Arabic',serif;line-height:1.3}
+body:has(#directory) .workspace{overflow:clip}
+body:has(#directory) .case-cover img{border-start-start-radius:52%}
+body:has(#directory) #directory a[aria-current]{font-weight:bold}
+body:has(#directory) .console-heading{position:sticky;top:0;z-index:3;background:var(--card);padding:.6rem;border-block-end:1px solid var(--line)}
+body:has(#directory) #caseBack{background:var(--ink);color:var(--card);min-height:44px;padding:.45rem 1rem;border-radius:2rem}
+.field-notebook main>a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.25em}
+@media(max-width:600px){
+ body:has(#directory) .console-heading{gap:.3rem}
+ body:has(#directory) .console-heading h3{font-size:1rem}
+ body:has(#directory) #directory a{min-height:44px}
+}
