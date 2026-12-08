@@ -31,12 +31,12 @@ function recoveryToken(code){
 }
 
 const darkPreference=matchMedia('(prefers-color-scheme:dark)');
-function applyTheme(){const value=appStore.getItem('citylab-theme')||'auto';document.documentElement.dataset.theme=value==='auto'?(darkPreference.matches?'dark':'light'):value}
+function applyTheme(){const value=appStore.getItem('citylab-theme')||'light';document.documentElement.dataset.theme=value==='auto'?(darkPreference.matches?'dark':'light'):value}
 applyTheme();darkPreference.addEventListener('change',applyTheme);
 document.addEventListener('DOMContentLoaded',()=>{
   const host=document.querySelector('header');if(!host)return;
   const select=document.createElement('select');select.className='theme-choice';select.setAttribute('aria-label','مظهر الموقع');
   for(const [value,title] of [['auto','مظهر الجهاز'],['light','مظهر فاتح'],['dark','مظهر داكن']])select.add(new Option(title,value));
-  select.value=appStore.getItem('citylab-theme')||'auto';select.onchange=()=>{appStore.setItem('citylab-theme',select.value);applyTheme()};
+  select.value=appStore.getItem('citylab-theme')||'light';select.onchange=()=>{appStore.setItem('citylab-theme',select.value);applyTheme()};
   host.append(select);
 });

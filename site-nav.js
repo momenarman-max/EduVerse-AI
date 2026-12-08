@@ -1,6 +1,7 @@
 // Main destinations are shared by the catalogue, sector directory and data lab.
 function renderSiteNavigation(nav,language,active,localIndex=false,sectorHref='sectors.html'){
  const labels=[
+  ['home','#home','الرئيسية','Home','Головна'],
   ['student','#lessons','الطالب','Student','Учень'],
   ['teacher','#teaching','المعلّم','Teacher','Учитель'],
   ['sectors',sectorHref,'القطاعات','Sectors','Сектори'],

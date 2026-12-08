@@ -52,7 +52,7 @@ function link(text,url,current){
   if(current)node.setAttribute('aria-current','page');
   return node;
 }
-const theme=saved('citylab-theme');
+const theme=saved('citylab-theme')||'light';
 if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme;
 document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
 document.title=local(labels.title)+' | '+local(labels.home);

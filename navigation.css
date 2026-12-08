@@ -45,3 +45,14 @@ html[data-theme=dark] .site-nav a[aria-current]{background:#314f41;color:#f0f5e9
  .entry-routes h2{margin-bottom:.1rem}.tool-rows{grid-template-columns:1fr}.top .site-nav,header #labNav{justify-content:space-evenly}
 }
 @media print{.site-nav,#caseBack{display:none}}
+
+/* On arrival, the introduction and three paths carry all navigation. */
+body.landing header #mainNav,body.landing header .user{display:none}
+body.landing header .theme-choice{margin-inline-start:auto}
+body.landing .welcome{background:#e7f2ed;color:#163e36;border:1px solid #c7ded2;border-radius:1.4rem}
+body.landing .welcome p{color:#365951}
+body.landing .welcome .route-primary{background:#12604d;color:white}
+body.landing .entry-routes a{background:white;color:#193e36}
+body.landing .entry-routes p{color:#435f57}
+body.landing .entry-routes a:hover{background:#eff8f3}
+body .site-nav a:focus-visible,body.landing main a:focus-visible{outline:3px solid #a05a17;outline-offset:3px}

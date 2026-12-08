@@ -11,6 +11,7 @@
  renderSiteNavigation(get('mainNav'),'ar','',true);
  function route(move){
    const hash=location.hash.slice(1),city=Object.hasOwn(sections,hash);
+   document.body.classList.toggle('landing',!city&&(!hash||hash==='home')&&!location.search);
    const teacher=hash==='teaching',catalog=hash==='lessons';
    get('student-space').hidden=city||teacher;get('city-space').hidden=!city;get('teaching-space').hidden=!teacher;
    get('welcome').hidden=catalog;get('entryRoutes').hidden=catalog;get('lessons').hidden=!catalog;

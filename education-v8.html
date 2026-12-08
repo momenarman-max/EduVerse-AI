@@ -332,7 +332,7 @@ html[data-theme=dark] :is(.reading:nth-child(2) .meter i,.trial-meter i){backgro
 
 const themePreference=matchMedia('(prefers-color-scheme: dark)');
 function updateLabTheme(){
- let mode='auto';
+ let mode='light';
  try{mode=localStorage.getItem('citylab-theme')||mode}catch{}
  document.documentElement.dataset.theme=mode==='auto'?(themePreference.matches?'dark':'light'):mode;
 }
